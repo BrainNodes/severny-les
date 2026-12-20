@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="−34°">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>−34° · Ралли и спринт · v89 · Pioneer</title>
+<title>−34° · Ралли и спринт · v90 · Pioneer</title>
 <script>
 // Set up touch handling before parsing the game bundle and compiling shaders.
 (()=>{
@@ -1079,6 +1079,30 @@ html body.north.home:not(.driverPage) #intro h1[dir]{
 @media(max-height:710px){.north #driverLayer #rankingScroll{max-height:29vh}.north #driverLayer #rankScope{margin-top:5px}.north #shareBox{margin-top:10px}}
 
 
+.north #rankWindow{--rank-h:clamp(195px,40vh,630px);--pin-h:64px;--rank-size:clamp(14px,1.15vw,20px)}
+.north #rankWindow.hasPin{height:var(--rank-h);display:flex;flex-direction:column;margin:1vh 0}
+.north #driverLayer #rankWindow.hasPin #rankingScroll{max-height:none;min-height:0;flex:1;margin:0}
+.north #records #rankPin{box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) max-content 16px;align-items:center;text-align:start;gap:clamp(12px,2vw,28px);width:100%;margin:0;padding:0 12px;border:0;border-radius:0;color:#ffbaa4;background:linear-gradient(90deg,#ae503b3b,#ac54432b 56%,#ac544319),#0b1019bd;box-shadow:inset 0 1px #ff967bb0,inset 0 -1px #ffb59b28;overflow:hidden;font:500 var(--rank-size)/1.2 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:normal;text-transform:none;white-space:nowrap;cursor:pointer;flex:none;height:0;opacity:0;transition:opacity .16s ease,height .2s ease}
+.north #records .showPin #rankPin{height:var(--pin-h);opacity:1}
+.north #records #rankPin:is(:hover,:focus-visible){background-color:#502923c7;color:#ffd9ca}
+.north #records #rankPin[hidden],.north #rankScope #rankTop[hidden]{display:none}
+.north #records #rankPin svg{fill:none;width:16px;height:16px;stroke:currentColor;stroke-width:1.75}
+.north #driverLayer[dir=rtl] #rankPin svg{transform:scaleX(-1)}
+.north .rankPosition{display:grid;gap:1px}
+.north #rankLabel{font-size:.7em;font-weight:550;letter-spacing:.065em;text-transform:uppercase}
+.north #rankFraction{font-size:.85em;color:#e3c2b9;font-weight:430}
+.north #rankFraction .place{font-size:1.42em;font-weight:600;color:#fff4eb}
+.north #rankName{display:flex;align-items:center;gap:9px;color:#fff4ed;overflow:hidden}
+.north #rankName .driverCountry{width:20px;height:15px}
+.north #rankName bdi{overflow:hidden;text-overflow:ellipsis}
+.north #rankScope #rankTop{padding:7px 9px}
+.north #rankScope #rankTop svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.65}
+.north #rankingScroll tr[aria-current]{background:#cf634831;box-shadow:inset 0 1px #ff997e73,inset 0 -1px #ff997e73;color:#ffb69e}
+@media(max-height:710px){.north #rankWindow{--rank-h:36vh;--pin-h:52px}}
+@media(prefers-reduced-motion:reduce){.north #records #rankPin{transition:none}}
+.north #rankWindow #rankingScroll th{background:#12191f}
+.north #driverLayer #rankWindow.hasPin #rankingScroll{overflow-anchor:none}
+
 /* Country selection lives on the same windshield as the name prompt. */
 .north #driverLayer #countryPage{width:min(90vw,clamp(456px,35vw,640px));--row:clamp(40px,5vh,54px);--list:clamp(140px,30vh,324px)}
 .north #countryPage #countryTitle{font-size:clamp(29px,2.52vw,46px)}
@@ -1386,6 +1410,28 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
  .handheld .north #pauseMain #runActions{grid-column:1/-1}
  .handheld .north #pauseMain .limitRow span{font-size:13px}
  .handheld .north #pauseMain #quality .limitRow button{padding-inline:7px}
+}
+
+.handheld .north #rankWindow{--rank-h:clamp(156px,calc(var(--phone-safe) - 320px),52.7dvh);--pin-h:54px}
+.handheld .north #records #rankPin{padding:0 7px;gap:10px;grid-template-columns:auto minmax(0,1fr) max-content 14px}
+.handheld .north #rankName{gap:6px}
+.handheld .north #rankScope #rankTop{min-width:40px}
+@container profile (max-height:610px){
+ .handheld .north #intro #driverLayer #records{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:2px}
+ .handheld .north #intro #driverLayer #records[hidden]{display:none}
+ .handheld .north #intro #driverLayer #recordsTitle{text-align:start;font-size:19px}
+ .handheld .north #intro #driverLayer #rankScope{margin:0}
+ .handheld .north #intro #driverLayer #recordModes,.handheld .north #rankWindow,.handheld .north #recordsBack{grid-column:1/-1;margin:0}
+ .handheld .north #intro #driverLayer #records #recordModes button{min-height:38px;padding:4px 0}
+ .handheld .north #driverLayer #rankWindow{--rank-h:max(144px,calc(var(--phone-safe) - 192px));--pin-h:52px}
+ .handheld .north #intro #driverLayer #recordsBack{min-height:36px;padding:4px 0;justify-self:center}
+ .handheld .north #intro #driverLayer #records:not([hidden])~#driverNote:not(.warning){display:none}
+ .handheld .north #intro #driverLayer #records{margin-block:auto}
+ .handheld .north #rankingScroll td{padding-block:7px}
+ .handheld .north #rankingScroll th{padding-block:5px}
+}
+@media(max-width:375px){
+ .handheld .north #records #rankPin{gap:6px;font-size:13px;padding:0 4px;grid-template-columns:auto minmax(0,1fr) max-content 12px}
 }
 
 /* Touch controls sit below the dashboard. The wheel is the visual centre. */
@@ -1995,6 +2041,10 @@ const onlineText={
  "Результат сохранён только на устройстве.":["Result saved on this device only.","Ergebnis nur auf diesem Gerät gespeichert.","Résultat enregistré uniquement sur cet appareil.","Resultado guardado solo en este dispositivo.","Resultado salvo apenas neste dispositivo.","حُفظت النتيجة على هذا الجهاز فقط.","記録はこの端末にのみ保存されました。","成绩仅保存在本机。"],
  "Общий рейтинг":["Global leaderboard","Weltweite Bestenliste","Classement mondial","Clasificación mundial","Ranking mundial","الترتيب العالمي","世界ランキング","全球排行榜"],
  "Показать ещё":["Show more","Mehr anzeigen","Afficher plus","Mostrar más","Mostrar mais","عرض المزيد","さらに表示","显示更多"],
+ "Ваше место":["Your rank","Dein Rang","Ta place","Tu puesto","Sua posição","ترتيبك","あなたの順位","你的排名"],
+ "{0} из {1}":["{0} of {1}","{0} von {1}","{0} sur {1}","{0} de {1}","{0} de {1}","{0} من {1}","{1} 人中 {0} 位","{1} 人中第 {0} 名"],
+ "К моему месту":["Go to my rank","Zu meinem Rang","Voir ma place","Ir a mi puesto","Ver minha posição","انتقل إلى ترتيبي","自分の順位へ","查看我的排名"],
+ "К лидерам":["Back to the top","Zur Spitze","Voir la tête du classement","Ver líderes","Ver líderes","الصدارة","トップへ","回到榜首"],
  "Ваша позиция":["Your rank","Dein Rang","Ta place","Tu posición","Sua posição","ترتيبك","あなたの順位","你的排名"],
  "Обновить таблицу":["Refresh leaderboard","Bestenliste aktualisieren","Actualiser le classement","Actualizar clasificación","Atualizar ranking","تحديث لوحة الترتيب","ランキングを更新","刷新排行榜"],
  "Место":["Rank","Platz","Rang","Puesto","Posição","المركز","順位","名次"],
@@ -2107,7 +2157,7 @@ const phoneText={
    if(column>=0)for(const [k,row] of Object.entries(dictionary))words[k]=row[column];
    root.lang=languages[active][2];
    decimal=new Intl.NumberFormat(root.lang,{numberingSystem:'latn'}).formatToParts(1.1).find(x=>x.type==='decimal')?.value||'.';
-   document.title='−34° · '+tr('Ралли и спринт')+' · v89 · Pioneer';
+   document.title='−34° · '+tr('Ралли и спринт')+' · v90 · Pioneer';
    document.getElementById('load').textContent=tr('Подготовка трассы…');
  }
  function select(code){
@@ -47150,10 +47200,12 @@ void main() {
         }
       };
     }
-    async function list(mode, offset) {
+    async function list(mode, offset, near = false) {
       const key = mode + ":" + driverBook.name;
       if (saving.has(key)) await saving.get(key);
-      const result = await request("board?mode=" + mode + "&offset=" + offset + "&limit=100");
+      const player = consent() === "yes" && read("id");
+      const extra = player ? "&player=" + encodeURIComponent(player) + (near ? "&near=1" : "") : "";
+      const result = await request("board?mode=" + mode + "&offset=" + offset + "&limit=100" + extra);
       if (!Array.isArray(result.rows) || !Number.isSafeInteger(result.total)) throw Error("board");
       return result;
     }
@@ -47753,15 +47805,24 @@ float lampShadow(int i,vec3 p,vec3 n) {
    <div id="rankScope" role="group">
      <button id="rankWorld" type="button"></button>
      <button id="rankLocal" type="button"></button>
+     <button id="rankTop" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14M5.5 14 12 7.5 18.5 14M12 8v12"/></svg></button>
      <button id="rankRefresh" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 9a8.3 8.3 0 1 0 0 6M20 3v6h-6"/></svg></button>
    </div>
    <div id="recordModes" role="group">
      <button id="rankRally" type="button"><span></span></button>
      <button id="rankSprint" type="button"><span></span></button>
    </div>
+   <div id="rankWindow">
    <div id="rankingScroll" tabindex="0">
     <table><thead><tr><th scope="col">#</th><th scope="col" id="recordPerson"></th><th scope="col" id="recordMeasure"></th></tr></thead><tbody id="recordRows"></tbody></table>
     <p id="emptyRecord" role="status"></p><button id="rankMore" type="button" hidden></button>
+   </div>
+   <button id="rankPin" type="button" aria-controls="rankingScroll" hidden>
+    <span class="rankPosition"><span id="rankLabel"></span><span id="rankFraction"></span></span>
+    <span id="rankName"><bdi></bdi></span>
+    <bdi id="rankValue"></bdi>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+   </button>
    </div>
    <button id="recordsBack" type="button"></button>
   </section>
@@ -47799,9 +47860,78 @@ float lampShadow(int i,vec3 p,vec3 n) {
       function hint() {
         note.textContent = tr(!driverBook.persistent ? "\u0420\u0435\u043A\u043E\u0440\u0434\u044B \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0434\u043E \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B." : onlineBoard.enabled && board.hidden ? "\u0413\u043E\u0441\u0442\u044C \u0438\u0433\u0440\u0430\u0435\u0442 \u0431\u0435\u0437 \u043F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u0438 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u043E\u0432." : !board.hidden && world2 ? "\u041E\u0431\u0449\u0438\u0439 \u0440\u0435\u0439\u0442\u0438\u043D\u0433" : "\u0420\u0435\u043A\u043E\u0440\u0434\u044B \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.");
       }
-      async function paintBoard(append = false) {
-        const requestId = ++sequence, body = get("recordRows"), empty = get("emptyRecord");
-        const mode = distance ? "rally" : "sprint", scroll = get("rankingScroll");
+      const pin = get("rankPin"), top = get("rankTop"), body = get("recordRows"), scroll = get("rankingScroll");
+      const viewport = get("rankWindow"), header = scroll.querySelector("th");
+      let own = null, ownRow = null, nextOffset = 0, fromMiddle = false;
+      function valueText(score) {
+        return distance ? formatDistance(score) : display(world2 ? score / 1e3 : score);
+      }
+      function syncPin() {
+        if (board.hidden || pin.hidden) return;
+        const box = scroll.getBoundingClientRect(), row = ownRow?.getBoundingClientRect();
+        const visible = !!row && row.top >= Math.max(box.top, header.getBoundingClientRect().bottom) - 1 && row.bottom <= box.bottom + 1;
+        if (visible && document.activeElement === pin) scroll.focus({ preventScroll: true });
+        pin.inert = visible;
+        pin.setAttribute("aria-hidden", String(visible));
+        viewport.classList.toggle("showPin", !visible);
+        top.hidden = !fromMiddle && scroll.scrollTop < scroll.clientHeight;
+      }
+      function setSelf(entry, total) {
+        own = entry;
+        pin.hidden = !entry;
+        viewport.classList.toggle("hasPin", !!entry);
+        if (!entry) {
+          viewport.classList.remove("showPin");
+          top.hidden = !fromMiddle;
+          return;
+        }
+        const fmt = new Intl.NumberFormat(document.documentElement.lang, { numberingSystem: "latn" });
+        const fraction = get("rankFraction");
+        fraction.replaceChildren();
+        const parts = tr("{0} \u0438\u0437 {1}", "@", "#").split(/([@#])/);
+        for (const part of parts) {
+          if (part === "@" || part === "#") {
+            const number = document.createElement("bdi");
+            number.className = part === "@" ? "place" : "total";
+            number.textContent = fmt.format(part === "@" ? entry.rank : total);
+            fraction.append(number);
+          } else fraction.append(part);
+        }
+        const nick = get("rankName"), value = get("rankValue");
+        nick.querySelector("bdi").textContent = entry.who;
+        picker.badge(nick, entry.country);
+        value.dir = distance ? "auto" : "ltr";
+        value.textContent = valueText(entry.score);
+        pin.setAttribute("aria-label", [tr("\u0412\u0430\u0448\u0435 \u043C\u0435\u0441\u0442\u043E"), fraction.textContent, entry.who, value.textContent, pin.title].join(" \xB7 "));
+        syncPin();
+      }
+      function revealSelf(animate) {
+        if (!ownRow) return;
+        const row = ownRow.getBoundingClientRect(), box = scroll.getBoundingClientRect();
+        const inset = header.offsetHeight;
+        const height = viewport.clientHeight;
+        scroll.focus({ preventScroll: true });
+        scroll.scrollTo({
+          top: scroll.scrollTop + row.top - box.top + (row.height - inset - height) / 2,
+          behavior: animate && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant"
+        });
+        syncPin();
+      }
+      scroll.addEventListener("scroll", syncPin, { passive: true });
+      const sizeWatch = new ResizeObserver(syncPin);
+      sizeWatch.observe(scroll);
+      sizeWatch.observe(body);
+      pin.onclick = () => {
+        if (ownRow) revealSelf(true);
+        else if (world2 && own) paintBoard(false, true);
+      };
+      top.onclick = () => {
+        if (fromMiddle) paintBoard();
+        else scroll.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        scroll.focus({ preventScroll: true });
+      };
+      async function paintBoard(append = false, near = false) {
+        const requestId = ++sequence, empty = get("emptyRecord"), mode = distance ? "rally" : "sprint";
         get("rankRally").setAttribute("aria-pressed", String(distance));
         get("rankSprint").setAttribute("aria-pressed", String(!distance));
         get("rankWorld").setAttribute("aria-pressed", String(world2));
@@ -47809,49 +47939,82 @@ float lampShadow(int i,vec3 p,vec3 n) {
         get("rankRefresh").hidden = !world2;
         get("recordMeasure").textContent = tr(distance ? "\u0414\u0438\u0441\u0442\u0430\u043D\u0446\u0438\u044F" : "\u0412\u0440\u0435\u043C\u044F");
         hint();
-        if (!append) {
+        note.classList.remove("warning");
+        if (!append && !near) {
           body.replaceChildren();
           scroll.scrollTop = 0;
           more.hidden = true;
+          ownRow = null;
+          nextOffset = 0;
+          fromMiddle = false;
+          setSelf(null);
         }
-        const offset = body.rows.length;
-        let rows, total;
+        const offset = append ? nextOffset : 0;
+        let rows, total, entry = null, base = offset;
         if (world2) {
-          if (!append) {
+          if (!append && !near) {
             empty.textContent = tr("\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u043C \u0440\u0435\u043A\u043E\u0440\u0434\u044B\u2026");
             empty.hidden = false;
           }
-          more.disabled = true;
+          more.disabled = pin.disabled = true;
           try {
-            const data = await onlineBoard.list(mode, offset);
+            const data = await onlineBoard.list(mode, offset, near);
             if (requestId !== sequence || board.hidden) return;
             rows = data.rows;
             total = data.total;
-            if (onlineBoard.failed(mode)) note.textContent = tr("\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435.");
+            base = data.offset ?? offset;
+            if (onlineBoard.id && data.self?.playerId === onlineBoard.id) entry = data.self;
+            if (onlineBoard.failed(mode)) {
+              note.classList.add("warning");
+              note.textContent = tr("\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435.");
+            }
           } catch {
             if (requestId !== sequence || board.hidden) return;
-            empty.textContent = tr("\u041D\u0435\u0442 \u0441\u0432\u044F\u0437\u0438 \u0441 \u0440\u0435\u0439\u0442\u0438\u043D\u0433\u043E\u043C. \u041B\u0438\u0447\u043D\u044B\u0435 \u0440\u0435\u043A\u043E\u0440\u0434\u044B \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B \u043D\u0430 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435.");
-            empty.hidden = false;
-            more.disabled = false;
+            const error2 = tr("\u041D\u0435\u0442 \u0441\u0432\u044F\u0437\u0438 \u0441 \u0440\u0435\u0439\u0442\u0438\u043D\u0433\u043E\u043C. \u041B\u0438\u0447\u043D\u044B\u0435 \u0440\u0435\u043A\u043E\u0440\u0434\u044B \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B \u043D\u0430 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435.");
+            if (body.rows.length) {
+              note.classList.add("warning");
+              note.textContent = error2;
+            } else {
+              empty.textContent = error2;
+              empty.hidden = false;
+            }
             return;
+          } finally {
+            if (requestId === sequence) more.disabled = pin.disabled = false;
           }
-        } else rows = driverBook.results(baseKey(distance), distance);
+        } else {
+          rows = driverBook.results(baseKey(distance), distance);
+          total = rows.length;
+          pin.disabled = false;
+        }
+        if (near) {
+          body.replaceChildren();
+          ownRow = null;
+          scroll.scrollTop = 0;
+        }
+        if (!append) fromMiddle = base > 0;
+        nextOffset = base + rows.length;
         let last = null, position = 0;
-        const self2 = world2 ? onlineBoard.id : null;
+        const self2 = world2 ? onlineBoard.id : null, before = body.rows.length;
         const known = new Set(Array.from(body.rows, (r) => r.dataset.profile));
         rows.forEach(({ who, score, country, playerId, rank: rank2 }, i) => {
           if (world2 && known.has(playerId)) return;
-          const row = body.insertRow(), metric = distance ? formatDistance(score) : display(world2 ? score / 1e3 : score);
+          const row = body.insertRow(), metric = valueText(score);
           if (world2) row.dataset.profile = playerId;
           if (last !== metric) position = i + 1;
           last = metric;
-          if (world2 ? self2 && self2 === playerId : who === driverBook.name) row.setAttribute("aria-current", "true");
+          const flag = world2 ? country : driverBook.country(who);
+          if (world2 ? self2 && self2 === playerId : who === driverBook.name) {
+            row.setAttribute("aria-current", "true");
+            ownRow = row;
+            entry = { rank: world2 ? rank2 : position, who, country: flag, score };
+          }
           row.insertCell().textContent = world2 ? rank2 : position;
           const nickname = document.createElement("bdi");
           nickname.textContent = who;
           const nameCell = row.insertCell();
           nameCell.append(nickname);
-          picker.badge(nameCell, world2 ? country : driverBook.country(who));
+          picker.badge(nameCell, flag);
           const value = document.createElement("bdi");
           value.dir = distance ? "auto" : "ltr";
           value.textContent = metric;
@@ -47860,8 +48023,10 @@ float lampShadow(int i,vec3 p,vec3 n) {
         empty.textContent = tr(world2 ? "\u0417\u0434\u0435\u0441\u044C \u043F\u043E\u043A\u0430 \u043D\u0435\u0442 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u043E\u0432." : distance ? "\u041F\u043E\u043A\u0430 \u043D\u0435\u0442 \u0437\u0430\u0435\u0437\u0434\u043E\u0432 \u0432 \u0440\u0430\u043B\u043B\u0438." : "\u041F\u043E\u043A\u0430 \u043D\u0438\u043A\u0442\u043E \u043D\u0435 \u0444\u0438\u043D\u0438\u0448\u0438\u0440\u043E\u0432\u0430\u043B \u0432 \u0441\u043F\u0440\u0438\u043D\u0442\u0435.");
         empty.hidden = body.rows.length > 0;
         more.disabled = false;
-        more.hidden = !world2 || offset + rows.length >= total || !rows.length;
-        if (append && body.rows.length > offset) body.rows[offset].scrollIntoView({ block: "nearest" });
+        more.hidden = !world2 || nextOffset >= total || !rows.length;
+        setSelf(entry || (append && ownRow ? own : null), total);
+        if (near) revealSelf(false);
+        if (append && body.rows.length > before) body.rows[before].scrollIntoView({ block: "nearest" });
       }
       function labels() {
         const dir = langCode() === "ar" ? "rtl" : "ltr";
@@ -47889,6 +48054,10 @@ float lampShadow(int i,vec3 p,vec3 n) {
         get("rankRefresh").title = tr("\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0442\u0430\u0431\u043B\u0438\u0446\u0443");
         get("rankRefresh").setAttribute("aria-label", get("rankRefresh").title);
         more.textContent = tr("\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0435\u0449\u0451");
+        get("rankLabel").textContent = tr("\u0412\u0430\u0448\u0435 \u043C\u0435\u0441\u0442\u043E");
+        top.title = tr("\u041A \u043B\u0438\u0434\u0435\u0440\u0430\u043C");
+        top.setAttribute("aria-label", top.title);
+        pin.title = tr("\u041A \u043C\u043E\u0435\u043C\u0443 \u043C\u0435\u0441\u0442\u0443");
         hint();
         if (!board.hidden) paintBoard();
       }
