@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="−34°">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>−34° · Ралли и спринт · v77</title>
+<title>−34° · Ралли и спринт · v78</title>
 <script>
 // Set up touch handling before parsing the game bundle and compiling shaders.
 (()=>{
@@ -1448,7 +1448,7 @@ const onlineText={
    if(column>=0)for(const [k,row] of Object.entries(dictionary))words[k]=row[column];
    root.lang=languages[active][2];
    decimal=new Intl.NumberFormat(root.lang,{numberingSystem:'latn'}).formatToParts(1.1).find(x=>x.type==='decimal')?.value||'.';
-   document.title='−34° · '+tr('Ралли и спринт')+' · v77';
+   document.title='−34° · '+tr('Ралли и спринт')+' · v78';
    document.getElementById('load').textContent=tr('Подготовка трассы…');
  }
  function select(code){
@@ -1601,8 +1601,8 @@ const onlineText={
   <input id="seatY" type="range" min="-8" max="8" step="1" value="0">
   <div class="cameraScale"><label for="seatZ">Назад / вперёд</label><output id="seatZValue" for="seatZ">0 см</output></div>
   <input id="seatZ" type="range" min="-12" max="10" step="1" value="0">
-  <div class="cameraScale"><label for="seatPitch">Наклон взгляда</label><output id="seatPitchValue" for="seatPitch">0°</output></div>
-  <input id="seatPitch" type="range" min="-8" max="8" step="0.5" value="0" aria-label="Наклон взгляда, положительные значения вверх">
+  <div class="cameraScale"><label for="seatPitch">Наклон взгляда</label><output id="seatPitchValue" for="seatPitch">+4°</output></div>
+  <input id="seatPitch" type="range" min="-8" max="8" step="0.5" value="4" aria-label="Наклон взгляда, положительные значения вверх">
  </div>
  <div class="cameraRanges" id="speedPane" hidden>
   <div class="cameraScale"><label for="speedLensEnabled">Расширение кадра</label><button id="speedLensEnabled" aria-pressed="true">Вкл.</button></div>
@@ -57806,7 +57806,7 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
         present(stage, width, height, crop);
       };
     }
-    const driverCamera = { lean: 1, shake: 1, focal: 18, x: 0, y: 0, forward: 0, pitch: 0 };
+    const driverCamera = { lean: 1, shake: 1, focal: 18, x: 0, y: 0, forward: 0, pitch: Number(document.getElementById("seatPitch").defaultValue) };
     const speedLens = { enabled: true, start: 75, end: 120, wide: 16 };
     let previewKmh = null, activeFocal = 18;
     function focalAtSpeed(kmh) {
