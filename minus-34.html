@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="−34°">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>−34° · Ралли и спринт · v87 · Pioneer</title>
+<title>−34° · Ралли и спринт · v89 · Pioneer</title>
 <script>
 // Set up touch handling before parsing the game bundle and compiling shaders.
 (()=>{
@@ -1988,7 +1988,7 @@ const onlineText={
  "Загружаем рекорды…":["Loading records…","Lade Rekorde…","Chargement des records…","Cargando récords…","Carregando recordes…","جارٍ تحميل الأرقام القياسية…","記録を読み込み中…","正在加载成绩…"],
  "Нет связи с рейтингом. Личные рекорды доступны на устройстве.":["Can’t reach the leaderboard. Your personal bests are still on this device.","Bestenliste nicht erreichbar. Deine persönlichen Rekorde sind auf diesem Gerät verfügbar.","Classement indisponible. Tes records personnels restent accessibles sur cet appareil.","No se puede acceder a la clasificación. Tus récords siguen disponibles en este dispositivo.","Ranking indisponível. Seus recordes pessoais continuam neste dispositivo.","تعذّر الاتصال بلوحة الترتيب. ما زالت أرقامك القياسية متاحة على هذا الجهاز.","ランキングに接続できません。自己ベストはこの端末で確認できます。","无法连接排行榜。你仍可在本机查看个人最佳成绩。"],
  "Здесь пока нет результатов.":["No results yet.","Noch keine Ergebnisse.","Pas encore de résultats.","Aún no hay resultados.","Ainda não há resultados.","لا توجد نتائج بعد.","まだ記録がありません。","暂无成绩。"],
- "Имя, флаг и лучшие результаты будут видны всем.":["Everyone will see your name, flag and personal bests.","Dein Name, deine Flagge und deine Bestleistungen sind für alle sichtbar.","Tout le monde verra ton nom, ton drapeau et tes meilleurs résultats.","Todos verán tu nombre, tu bandera y tus mejores marcas.","Todos poderão ver seu nome, sua bandeira e seus melhores resultados.","سيظهر اسمك وعلم بلدك وأفضل نتائجك للجميع.","名前、国旗、自己ベストが全員に公開されます。","所有人都能看到你的名字、国旗和最佳成绩。"],
+ "Имя, флаг и рекорды видны всем. Для проверки спринта сервер получает запись управления машиной.":["Your name, flag and records are public. The server verifies sprints using a log of your driving inputs.", "Name, Flagge und Rekorde sind öffentlich. Der Server prüft Sprints anhand deiner aufgezeichneten Fahrbefehle.", "Ton nom, ton drapeau et tes records sont publics. Le serveur vérifie les sprints à partir de tes commandes de conduite enregistrées.", "Tu nombre, bandera y récords son públicos. El servidor recibe tus acciones al volante para verificar los sprints.", "Seu nome, bandeira e recordes são públicos. O servidor recebe o registro dos comandos de direção para verificar os sprints.", "يرى الجميع اسمك وعلمك وأرقامك القياسية. يتلقى الخادم سجلّ تحكّمك بالسيارة للتحقّق من نتيجة السباق القصير.", "名前・国旗・記録は公開されます。スプリントの検証のため、車の操作記録をサーバーに送信します。", "你的名字、旗帜和纪录将公开。车辆操控记录会发送至服务器，用于验证冲刺赛成绩。"],
  "Гость играет без публикации результатов.":["Guest results aren’t published.","Ergebnisse von Gästen werden nicht veröffentlicht.","Les résultats des invités ne sont pas publiés.","Los resultados de los invitados no se publican.","Os resultados de visitantes não são publicados.","لا تُنشر نتائج الضيوف.","ゲストの記録は公開されません。","游客的成绩不会公开。"],
  "Публиковать мои рекорды":["Publish my records","Meine Rekorde veröffentlichen","Publier mes records","Publicar mis récords","Publicar meus recordes","نشر أرقامي القياسية","自己ベストを公開する","公开我的最佳成绩"],
  "Рекорды в этом браузере":["Records in this browser","Rekorde in diesem Browser","Records dans ce navigateur","Récords en este navegador","Recordes neste navegador","الأرقام القياسية في هذا المتصفح","このブラウザの記録","此浏览器中的成绩"],
@@ -2107,7 +2107,7 @@ const phoneText={
    if(column>=0)for(const [k,row] of Object.entries(dictionary))words[k]=row[column];
    root.lang=languages[active][2];
    decimal=new Intl.NumberFormat(root.lang,{numberingSystem:'latn'}).formatToParts(1.1).find(x=>x.type==='decimal')?.value||'.';
-   document.title='−34° · '+tr('Ралли и спринт')+' · v87 · Pioneer';
+   document.title='−34° · '+tr('Ралли и спринт')+' · v89 · Pioneer';
    document.getElementById('load').textContent=tr('Подготовка трассы…');
  }
  function select(code){
@@ -46969,6 +46969,75 @@ void main() {
     }, clean, valid, choose, country, best, improve, results };
   })();
   var onlineBoard = (() => {
+    const sprintTickLimit = 144e3, sprintByteLimit = 135e4;
+    const sprintAxes = ["steer", "throttle", "brake", "handbrake"];
+    function allowedAxis(i, value, digital) {
+      if (!Number.isFinite(value) || value > 1) return false;
+      return i === 0 ? value >= -1 && (!digital || Number.isInteger(value)) : value >= 0;
+    }
+    function createSprintTape() {
+      let bytes = new Uint8Array(1024), view = new DataView(bytes.buffer);
+      bytes[0] = 1;
+      let end = 1, last = 0, repeats = 0, count = 0, invalid = false;
+      const previous = [0, 0, 0, 0];
+      function step(input) {
+        if (invalid) return;
+        if (count >= sprintTickLimit) {
+          invalid = true;
+          return;
+        }
+        const flags = (input.digital ? 1 : 0) | (input.assist === false ? 0 : 2);
+        let tags = 0, size = 4;
+        for (let i = 0; i < 4; i++) {
+          const v = input[sprintAxes[i]];
+          if (!allowedAxis(i, v, flags & 1)) {
+            invalid = true;
+            return;
+          }
+          if (Object.is(v, previous[i])) continue;
+          const code = Object.is(v, 0) ? 1 : v === 1 ? 2 : 3;
+          tags |= code << 2 * i;
+          if (code === 3) size += 8;
+          previous[i] = v;
+        }
+        count++;
+        if (last && tags === 0 && bytes[last + 2] === flags && repeats < 65535) {
+          view.setUint16(last, ++repeats, true);
+          return;
+        }
+        if (end + size > sprintByteLimit) {
+          invalid = true;
+          return;
+        }
+        if (end + size > bytes.length) {
+          const next = new Uint8Array(Math.min(sprintByteLimit, bytes.length * 2));
+          next.set(bytes);
+          bytes = next;
+          view = new DataView(bytes.buffer);
+        }
+        last = end;
+        repeats = 1;
+        view.setUint16(end, 1, true);
+        bytes[end + 2] = flags;
+        bytes[end + 3] = tags;
+        end += 4;
+        for (let i = 0; i < 4; i++) if ((tags >> 2 * i & 3) === 3) {
+          view.setFloat64(end, previous[i], true);
+          end += 8;
+        }
+      }
+      function encode() {
+        if (invalid || !count) return null;
+        let binary = "";
+        for (let at = 0; at < end; at += 8192) {
+          binary += String.fromCharCode(...bytes.subarray(at, Math.min(end, at + 8192)));
+        }
+        return btoa(binary);
+      }
+      return { step, encode, get count() {
+        return count;
+      } };
+    }
     const api = "https://minus34-records.minus34-rally.workers.dev";
     const enabled = /^https:\/\/[a-z0-9.-]+$/.test(api) && location.protocol === "https:";
     const prefix = "minus34.ranks.v1.";
@@ -47005,7 +47074,8 @@ void main() {
     }
     async function request(path, data) {
       if (!enabled) throw Error("disabled");
-      const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 8500);
+      const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), data?.replay ? 35e3 : 8500);
+      const keepalive = !data?.replay || data.replay.length <= 60 * 1024;
       try {
         const response = await fetch(api + "/v1/" + path, {
           method: data ? "POST" : "GET",
@@ -47014,7 +47084,7 @@ void main() {
           cache: "no-store",
           redirect: "error",
           referrerPolicy: "no-referrer",
-          ...data ? { body: JSON.stringify(data), headers: { "Content-Type": "application/json" }, keepalive: true } : {}
+          ...data ? { body: JSON.stringify(data), headers: { "Content-Type": "application/json" }, keepalive } : {}
         });
         if (!response.ok) throw Object.assign(Error("records"), { status: response.status });
         return await response.json();
@@ -47026,7 +47096,7 @@ void main() {
       const name = driverBook.name;
       if (!enabled || !name || consent() !== "yes") return null;
       const country = driverBook.country(name), token = identity(name), key = mode + ":" + name;
-      const splits = [];
+      const splits = [], tape = mode === "sprint" ? createSprintTape() : null;
       let sent = 0, ended = false, lastBucket = 0;
       const started = request("start", { token, mode }).then(({ runId, playerId }) => {
         if (!runId || !playerId) throw Error("start");
@@ -47043,6 +47113,10 @@ void main() {
           const runId = await started;
           if (!runId) throw Error("offline");
           if (consent(name) !== "yes") return;
+          if (tape) {
+            payload.replay = tape.encode();
+            if (!payload.replay) throw Error("local_only");
+          }
           const result = await request("score", { ...payload, runId });
           if (!result.accepted) throw Error("unconfirmed");
         };
@@ -47064,7 +47138,8 @@ void main() {
           lastBucket = bucket;
           return send(Math.floor(meters), Math.round(seconds * 1e3), false);
         },
-        checkpoint(meters, seconds) {
+        checkpoint(meters, seconds, input) {
+          if (tape && !ended) tape.step(input);
           if (mode === "sprint" && splits.length < 4 && meters >= (splits.length + 1) * 500) splits.push(Math.round(seconds * 1e3));
         },
         finish(seconds) {
@@ -47808,7 +47883,7 @@ float lampShadow(int i,vec3 p,vec3 n) {
         get("rankRally").querySelector("span").textContent = tr("\u0411\u0435\u0441\u043A\u043E\u043D\u0435\u0447\u043D\u043E\u0435 \u0440\u0430\u043B\u043B\u0438");
         get("rankSprint").querySelector("span").textContent = tr("\u0421\u043F\u0440\u0438\u043D\u0442");
         get("shareLabel").textContent = tr("\u041F\u0443\u0431\u043B\u0438\u043A\u043E\u0432\u0430\u0442\u044C \u043C\u043E\u0438 \u0440\u0435\u043A\u043E\u0440\u0434\u044B");
-        get("shareHint").textContent = tr("\u0418\u043C\u044F, \u0444\u043B\u0430\u0433 \u0438 \u043B\u0443\u0447\u0448\u0438\u0435 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B \u0431\u0443\u0434\u0443\u0442 \u0432\u0438\u0434\u043D\u044B \u0432\u0441\u0435\u043C.");
+        get("shareHint").textContent = tr("\u0418\u043C\u044F, \u0444\u043B\u0430\u0433 \u0438 \u0440\u0435\u043A\u043E\u0440\u0434\u044B \u0432\u0438\u0434\u043D\u044B \u0432\u0441\u0435\u043C. \u0414\u043B\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u0441\u043F\u0440\u0438\u043D\u0442\u0430 \u0441\u0435\u0440\u0432\u0435\u0440 \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u0442 \u0437\u0430\u043F\u0438\u0441\u044C \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F \u043C\u0430\u0448\u0438\u043D\u043E\u0439.");
         get("rankWorld").textContent = tr("\u0412 \u043C\u0438\u0440\u0435");
         get("rankLocal").textContent = tr("\u041D\u0430 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435");
         get("rankRefresh").title = tr("\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0442\u0430\u0431\u043B\u0438\u0446\u0443");
@@ -62037,7 +62112,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         const struck = car.crashing, opening = car.wakeAge < 1.32;
         if (mode === "run") movie.step(input);
         driveTick(input);
-        if (!endless && mode === "run" && !practice) rankedRun?.checkpoint(car.distance, car.t);
+        if (!endless && mode === "run" && !practice) rankedRun?.checkpoint(car.distance, car.t, input);
         if (endless && mode === "run" && !practice) {
           highWater = max(highWater, car.distance);
           saveDistance();
