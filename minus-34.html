@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="−34°">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>−34° · Ралли и спринт · v81</title>
+<title>−34° · Ралли и спринт · v82</title>
 <script>
 // Set up touch handling before parsing the game bundle and compiling shaders.
 (()=>{
@@ -1357,9 +1357,38 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
 .handheld body.north.home #actions #full:not(:active):hover{
  background:#080d1199;color:#fff
 }
-@media(min-width:570px) and (min-height:320px){
- .handheld body.north.home:not(.driverPage) #actions #full {width:auto;padding-inline:12px;gap:7px}
- .handheld body.north.home:not(.driverPage) #actions #full span{display:inline}
+/* Keep the action discoverable even when Safari needs installation help.
+   On narrow name screens allow room for both the language and wordmark. */
+.handheld body.north.home #actions #full{
+ width:auto;gap:7px;padding:0 12px;max-width:calc(50vw - var(--edgeR) - 8px);
+ font-size:clamp(12px,2.1vw,13px)
+}
+.handheld body.north.home #actions #full span{
+ display:block;white-space:normal;line-height:1.15;text-align:center;min-width:0
+}
+.handheld body.north.home #actions #full svg{flex:none;width:18px;height:18px}
+.handheld body.north.home.driverPage #actions #full{
+ max-width:calc(50vw - var(--edgeR) - 38px);
+}
+@media(max-width:440px){
+ .handheld body.north.home #actions #full{padding:0 8px;gap:5px}
+ .handheld body.north.home.driverPage #actions #full{padding:0 6px}
+ .handheld body.north.home.driverPage #actions #full svg{display:none}
+}
+.handheld body.north.drive:not(.clean) #actions #full:not([hidden]){
+ display:flex;align-items:center;justify-content:center;order:4;flex:none;
+ width:44px;height:44px;padding:0;background:#080b1059;border:1px solid #ffffff25;
+ border-radius:50%;color:#fff
+}
+@media(max-width:380px){
+ .handheld body.north.drive:not(.clean) #actions #full:not([hidden]){width:40px;height:40px}
+ .handheld body.north.drive:has(#movie[aria-pressed=true]) #distance{width:37vw}
+}
+@media(max-width:680px),(max-height:430px){
+ html:not(.handheld) body.north.home #actions #full{
+  width:auto;height:39px;padding:0 10px;gap:7px;font-size:12px
+ }
+ html:not(.handheld) body.north.home #actions #full span{display:inline}
 }
 .handheld.standalone body.north :is(#enterScreen,#full){display:none!important}
 .handheld body.north #screenHelp{overflow:auto;touch-action:pan-y;padding:20px;line-height:1.42;background:var(--sheet)}
@@ -1854,7 +1883,7 @@ const phoneText={
    if(column>=0)for(const [k,row] of Object.entries(dictionary))words[k]=row[column];
    root.lang=languages[active][2];
    decimal=new Intl.NumberFormat(root.lang,{numberingSystem:'latn'}).formatToParts(1.1).find(x=>x.type==='decimal')?.value||'.';
-   document.title='−34° · '+tr('Ралли и спринт')+' · v81';
+   document.title='−34° · '+tr('Ралли и спринт')+' · v82';
    document.getElementById('load').textContent=tr('Подготовка трассы…');
  }
  function select(code){
@@ -61708,15 +61737,25 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         topFull.append(caption);
         const fullscreen = () => {
           const expanded = !!(document.fullscreenElement || document.webkitFullscreenElement);
-          const needGuide = iosGame && !expanded && !fullscreenAPI();
-          const name = tr(expanded ? "\u0412\u044B\u0439\u0442\u0438 \u0438\u0437 \u043F\u043E\u043B\u043D\u043E\u0433\u043E \u044D\u043A\u0440\u0430\u043D\u0430" : needGuide ? "\u041D\u0430 \u044D\u043A\u0440\u0430\u043D \xAB\u0414\u043E\u043C\u043E\u0439\xBB" : "\u041D\u0430 \u0432\u0435\u0441\u044C \u044D\u043A\u0440\u0430\u043D");
+          const needGuide = handheld && !expanded && !fullscreenAPI();
+          const name = tr(expanded ? "\u0412\u044B\u0439\u0442\u0438 \u0438\u0437 \u043F\u043E\u043B\u043D\u043E\u0433\u043E \u044D\u043A\u0440\u0430\u043D\u0430" : "\u041D\u0430 \u0432\u0435\u0441\u044C \u044D\u043A\u0440\u0430\u043D");
           topFull.hidden = get("enterScreen").hidden = appMode();
           get("enterScreen").textContent = expanded ? tr("\u0412 \u043E\u043A\u043D\u0435") : name;
           caption.textContent = expanded ? tr("\u0412 \u043E\u043A\u043D\u043E") : name;
           topFull.title = phoneLayout ? name : name + " \xB7 F";
           topFull.setAttribute("aria-label", name);
-          topFull.setAttribute("aria-pressed", String(expanded));
-          topFull.querySelector("path").setAttribute("d", needGuide ? "M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2" : expanded ? "M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5" : "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5");
+          for (const button of [topFull, get("enterScreen")]) {
+            if (needGuide) {
+              button.setAttribute("aria-haspopup", "dialog");
+              button.setAttribute("aria-controls", "screenHelp");
+              button.removeAttribute("aria-pressed");
+            } else {
+              button.removeAttribute("aria-haspopup");
+              button.removeAttribute("aria-controls");
+              button.setAttribute("aria-pressed", String(expanded));
+            }
+          }
+          topFull.querySelector("path").setAttribute("d", expanded ? "M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5" : "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5");
         };
         fullscreen();
         watchWindow("pageshow", fullscreen);
