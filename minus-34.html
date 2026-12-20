@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="−34°">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>−34° · Ралли и спринт · v82</title>
+<title>−34° · Ралли и спринт · v83</title>
 <script>
 // Set up touch handling before parsing the game bundle and compiling shaders.
 (()=>{
@@ -1414,7 +1414,7 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
 }
 .handheld .north.impact.drive #touch{display:none}
 .handheld .north.drive #touch div{gap:clamp(4px,1.1vw,12px)}
-.handheld .north.drive #touch button{
+.handheld .north.drive #touch button,.handheld #touchEditor .editKey{
  flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;
  gap:3px;white-space:normal;text-align:center;
  width:clamp(48px,min(16vw,11.8dvh + 4vw),108px);height:var(--pedal-h);
@@ -1424,10 +1424,10 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
  -webkit-tap-highlight-color:transparent;transition:background .08s,color .08s
 }
 .handheld .north.drive #touch button::before,.handheld .north.drive #touch button::after{display:none}
-.handheld .north.drive #touch button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
-.handheld .north.drive #touch button[data-key=KeyW]{height:calc(var(--pedal-h) + 8px);color:#ffc991;border-color:#ffc48b9c}
+.handheld .north.drive #touch button svg,.handheld #touchEditor .editKey svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
+.handheld .north.drive #touch button[data-key=KeyW],.handheld #touchEditor .editKey[data-key=KeyW]{height:calc(var(--pedal-h) + 8px);color:#ffc991;border-color:#ffc48b9c}
 .handheld .north.drive #touch button.down{color:#120e09;background:#ffc58dea;border-color:#ffe2cc;text-shadow:none}
-.handheld .north.drive #touch button>*{pointer-events:none}
+.handheld .north.drive #touch button>*,.handheld #touchEditor .editKey>*{pointer-events:none}
 .handheld .north.drive #status{right:var(--edgeR);bottom:var(--track-bottom);font-size:12px}
 .handheld .north.drive #speedo{
  left:var(--edgeL);bottom:var(--track-bottom);gap:8px
@@ -1458,7 +1458,7 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
 .handheld .north.drive #toast{bottom:calc(var(--track-bottom) + 10px)}
 .handheld .north.drive #toast,.handheld .north.home #toast{max-width:82vw;white-space:normal}
 @media(max-height:345px),(max-width:730px){
- .handheld .north.drive #touch button span{display:none}
+ .handheld .north.drive #touch button span,.handheld #touchEditor .editKey span{display:none}
  .handheld .north.drive #rallyBest{display:none}
  .handheld .north.drive #note{gap:5px}
  .handheld .north.drive #noteDistance{font-size:14px}
@@ -1469,7 +1469,7 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
  .handheld .north.drive #note{top:calc(var(--track-top) + 57px)}
  .handheld .north.drive #distance{width:min(46vw,180px)}
  .handheld .north.drive #distance .row{gap:4px}
- .handheld .north.drive #touch button{width:clamp(45px,15.8vw,75px)}
+ .handheld .north.drive #touch button,.handheld #touchEditor .editKey{width:clamp(45px,15.8vw,75px)}
  .handheld .north.drive #status{max-width:43vw;font-size:11px}
  .handheld .north.drive #musicHint{
   bottom:calc(var(--track-bottom) + 65px);width:90vw;font-size:clamp(12px,3.55vw,16px)
@@ -1501,6 +1501,112 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
 @media(max-height:360px) and (orientation:landscape){
  .handheld .north #keySheet :is(dt,dd){font-size:13px;min-height:31px;padding-block:5px}
  .handheld .north #keySheet #assist{margin-top:5px}
+}
+
+/* Shared screen space for the five controls. Keep the top controls,
+   browser edges, home indicator and editor tools clear at all times. */
+.handheld .north{--touchTop:119px}
+.handheld #touchArea{
+ position:fixed;inset:calc(var(--edgeT) + var(--touchTop)) var(--edgeR) var(--edgeB) var(--edgeL);
+ pointer-events:none;visibility:hidden
+}
+.handheld .north #pause.editingTouch{visibility:hidden;backdrop-filter:none;-webkit-backdrop-filter:none}
+.handheld .north #pause #preferences button#editTouch svg:first-child{color:#ffd3ac}
+/* Keep the editor reachable without scrolling past graphics on small phones. */
+@media(max-width:619px) and (max-height:620px){
+ .handheld .north #pauseMain{display:flex;flex-direction:column}
+ .handheld .north #pauseMain .menuHead{order:-2}
+ .handheld .north #pauseMain #preferences{order:-1}
+}
+.handheld .north #touchEditor{
+ position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ padding:0;border:0;margin:0;color:var(--paper);overflow:hidden;
+ background:linear-gradient(to bottom,#01050a56 0%,#03060a21 55%,#0103064d);
+ font:500 14px/1.2 var(--ui);touch-action:none;overscroll-behavior:none
+}
+#touchEditor::backdrop{background:transparent}
+#touchEditor::before{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle,#fff3 1px,transparent 1.25px) center / 24px 24px;
+ mask-image:linear-gradient(transparent 8%,#0007 65%,#000)
+}
+.handheld .north #touchEditor .editKey,.handheld .north.drive #touch.freeKeys button{
+ position:fixed;margin:0;padding:0;overflow:hidden;touch-action:none;
+ font-size:clamp(10px,calc(clamp(10px,1.42vw,14px)*var(--keyScale,1)),19px);
+ -webkit-touch-callout:none
+}
+.handheld .north #touchEditor .editKey svg,.handheld .north.drive #touch.freeKeys button svg{
+ width:clamp(18px,calc(24px*var(--keyScale,1)),40px);height:clamp(18px,calc(24px*var(--keyScale,1)),40px)
+}
+.handheld .north #touchEditor .editKey{cursor:grab}
+.handheld .north #touchEditor button.editKey[aria-pressed=true]{
+ border-color:#ffd0a1;outline:1.5px solid #ffc78e;outline-offset:3px;box-shadow:0 0 24px #f7a96335;z-index:1
+}
+.handheld .north #touchEditor .editKey.moving{cursor:grabbing;background:#34251dea;opacity:1!important}
+.handheld .north #touchEditor .editKey span,.handheld .north.drive #touch.freeKeys button span{
+ max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25
+}
+#touchTools{
+ position:absolute;top:var(--edgeT);left:50%;transform:translateX(-50%);z-index:2;
+ width:min(var(--phone-w),680px);padding:6px 13px 3px;border:1px solid #ffffff24;
+ border-radius:15px;background:linear-gradient(135deg,#181d22f2,#101316ed);box-shadow:0 10px 24px #0004
+}
+:lang(ar) #touchTools{direction:rtl}
+.touchHeader{display:flex;align-items:center;gap:6px}
+.touchTitle{flex:1;min-width:0;padding-inline-start:1px}
+.touchTitle strong{display:block;color:#ffcf9f;font-weight:550;font-size:16px}
+.touchTitle small{display:block;font-weight:400;color:#c3c6cb;font-size:12px;margin-top:3px}
+#touchTools button{
+ color:#f1f1f2;min-width:40px;height:40px;padding:0 10px;font-size:13px;font-weight:500;
+ border-radius:10px;touch-action:manipulation;gap:6px
+}
+#touchTools button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#touchTools #swapTouch{padding:0}
+#touchTools #swapTouch[aria-pressed=true]{color:#ffcf9f;background:#ffa96b1a;border-color:#ffc78e66}
+#touchTools #saveTouch{background:var(--paper);border-color:transparent;color:#101215;font-weight:600}
+#touchTools #cancelTouch svg{display:none}
+#touchTools button:active{filter:brightness(.7)}
+.touchRanges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:7px}
+.touchRanges label{display:grid;grid-template-columns:1fr auto;align-items:center;color:#e3e5e9;font-size:13px;gap:0 4px;line-height:16px}
+.touchRanges output{font-variant-numeric:tabular-nums;color:#ffcf9f;direction:ltr}
+.touchRanges input{
+ display:block;appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:34px;
+ padding:0;margin:0;background:transparent;cursor:pointer;grid-column:1/-1;touch-action:none;direction:ltr
+}
+.touchRanges input::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(to right,#ffd1a5 var(--fill),#ffffff36 var(--fill))}
+.touchRanges input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:#faf9f5;box-shadow:0 2px 6px #0006}
+.touchRanges input::-moz-range-track{height:3px;border-radius:4px;background:#ffffff36}
+.touchRanges input::-moz-range-progress{height:3px;background:#ffd1a5}
+.touchRanges input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#faf9f5}
+@media (max-width:730px){
+ #touchTools #resetTouch span{display:none}
+ #touchTools #resetTouch{padding:0}
+ .touchTitle small{font-size:11px}
+}
+@media(max-width:620px){
+ .touchTitle small{display:none}
+ #touchTools{padding-inline:10px}
+ .touchRanges{gap:16px}
+}
+@media(max-width:495px){
+ #touchTools button{font-size:12px}
+ #touchTools #cancelTouch span,#touchTools #saveTouch svg{display:none}
+ #touchTools #cancelTouch{padding:0}
+ #touchTools #cancelTouch svg{display:block}
+ .touchRanges label{font-size:12px}
+ .touchTitle strong{font-size:14px}
+}
+@media(max-width:380px){
+ #touchTools #saveTouch span{display:none}
+ #touchTools #saveTouch{padding:0}
+ #touchTools #saveTouch svg{display:block}
+ .touchRanges label{font-size:11px}
+ .touchRanges{gap:12px}
+}
+@media(orientation:landscape) and (max-height:430px) and (min-width:620px){
+ .handheld .north #pause #preferences button{min-height:39px;height:auto;padding-block:6px}
+ .handheld .north #pause .menu{padding-block:7px 9px}
+ .handheld .north #pause #pauseMain .menuHead{padding-bottom:4px}
 }
 
 </style>
@@ -1837,6 +1943,16 @@ const phoneText={
  "Тормоз · задний ход":["Brake · reverse","Bremse · rückwärts","Freiner · reculer","Frenar · retroceder","Frear · ré","الفرملة · للخلف","ブレーキ · 後退","刹车 · 倒车"],
  "Помощь в управлении":["Driving assists","Fahrhilfen","Aides à la conduite","Ayudas a la conducción","Assistência de direção","مساعدة القيادة","運転アシスト","驾驶辅助"],
  "Сенсорное управление":["Touch controls","Touch-Steuerung","Commandes tactiles","Controles táctiles","Controles por toque","التحكم باللمس","タッチ操作","触控操作"],
+ "Управление на экране":["On-screen controls","Bildschirmtasten","Commandes à l’écran","Controles en pantalla","Controles na tela","أزرار الشاشة","画面上のボタン","屏幕按键"],
+ "Перетащи кнопку или коснись её":["Drag or tap a button","Taste ziehen oder antippen","Déplace ou touche un bouton","Arrastra o toca un botón","Arraste ou toque em um botão","اسحب زرًا أو اضغط عليه","ボタンをドラッグまたはタップ","拖动或轻点按键"],
+ "Размер":["Size","Größe","Taille","Tamaño","Tamanho","الحجم","サイズ","大小"],
+ "Прозрачность":["Transparency","Transparenz","Transparence","Transparencia","Transparência","الشفافية","透明度","透明度"],
+ "Отмена":["Cancel","Abbrechen","Annuler","Cancelar","Cancelar","إلغاء","キャンセル","取消"],
+ "Сохранить":["Save","Speichern","Enregistrer","Guardar","Salvar","حفظ","保存","保存"],
+ "Поменять стороны":["Swap sides","Seiten tauschen","Inverser les côtés","Cambiar de lado","Inverter lados","تبديل الجانبين","左右を入れ替え","左右互换"],
+ "Только на время игры":["This session only","Nur für diese Sitzung","Pour cette session","Solo esta sesión","Só nesta sessão","لهذه الجلسة فقط","今回のみ","仅本次生效"],
+ "Кнопки со стрелками":["Arrow buttons","Pfeiltasten","Boutons fléchés","Botones de flecha","Botões de seta","أزرار الأسهم","矢印ボタン","方向键"],
+ "Кнопки педалей":["Pedal buttons","Pedaltasten","Boutons des pédales","Botones de los pedales","Botões dos pedais","أزرار الدواسات","ペダルボタン","踏板按键"],
  "Кнопки внизу справа":["Bottom-right buttons","Tasten unten rechts","Boutons en bas à droite","Botones de abajo a la derecha","Botões no canto inferior direito","الأزرار أسفل اليمين","右下のボタン","右下角按钮"],
  "Повороты и торможение":["Steering and braking","Lenken und Bremsen","Direction et freinage","Giro y frenado","Direção e frenagem","التوجيه والفرملة","ステアリングとブレーキ","转向和制动"],
  "Кнопки внизу слева":["Bottom-left buttons","Tasten unten links","Boutons en bas à gauche","Botones de abajo a la izquierda","Botões no canto inferior esquerdo","الأزرار أسفل اليسار","左下のボタン","左下角按钮"],
@@ -1883,7 +1999,7 @@ const phoneText={
    if(column>=0)for(const [k,row] of Object.entries(dictionary))words[k]=row[column];
    root.lang=languages[active][2];
    decimal=new Intl.NumberFormat(root.lang,{numberingSystem:'latn'}).formatToParts(1.1).find(x=>x.type==='decimal')?.value||'.';
-   document.title='−34° · '+tr('Ралли и спринт')+' · v82';
+   document.title='−34° · '+tr('Ралли и спринт')+' · v83';
    document.getElementById('load').textContent=tr('Подготовка трассы…');
  }
  function select(code){
@@ -60499,7 +60615,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         if (m !== "run") {
           clearKeys();
           drag = null;
-        }
+        } else touchLayout?.apply();
         if (m === "pause") {
           showFrames();
           if (returnMode !== "pause") get("pause").querySelector(".menu").scrollTop = 0;
@@ -60851,6 +60967,295 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         clearKeys();
         drag = null;
         if (mode === "run") pause();
+      }, makeTouchLayout = function() {
+        const keysByName = { KeyA: "\u0412\u043B\u0435\u0432\u043E", KeyD: "\u0412\u043F\u0440\u0430\u0432\u043E", Space: "\u0420\u0443\u0447\u043D\u0438\u043A", KeyS: "\u0422\u043E\u0440\u043C\u043E\u0437", KeyW: "\u0413\u0430\u0437" };
+        const codes = Object.keys(keysByName);
+        const originals = new Map(codes.map((k) => [k, get("touch").querySelector("[data-key=" + k + "]")]));
+        const clamp2 = (n, lo, hi) => Math.max(lo, Math.min(n, hi));
+        const storageKey = prefs + "touch-layout.1";
+        const clean = (data) => {
+          const layout = { left: data?.left === true };
+          for (const k of codes) {
+            const d = data?.[k];
+            const s = layout[k] = { size: 100, fade: 0 };
+            if (Number.isFinite(d?.size)) s.size = clamp2(d.size, 75, 175);
+            if (Number.isFinite(d?.fade)) s.fade = clamp2(d.fade, 0, 80);
+            if (Number.isFinite(d?.x) && Number.isFinite(d?.y)) {
+              s.x = clamp2(d.x, 0, 1);
+              s.y = clamp2(d.y, 0, 1);
+            }
+          }
+          return layout;
+        };
+        let saved = clean(), draft, selected = "KeyW", held = null;
+        try {
+          saved = clean(JSON.parse(localStorage.getItem(storageKey)));
+        } catch {
+        }
+        const unchanged = (cfg) => !cfg.left && codes.every((k) => cfg[k].size === 100 && !cfg[k].fade && cfg[k].x == null);
+        const icon = (path) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
+        const opener = document.createElement("button");
+        opener.id = "editTouch";
+        opener.type = "button";
+        opener.setAttribute("aria-haspopup", "dialog");
+        opener.setAttribute("aria-controls", "touchEditor");
+        opener.innerHTML = icon("M3 5h7v6H3zM14 5h7v6h-7zM3 15h18v4H3z") + "<span>\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u043D\u0430 \u044D\u043A\u0440\u0430\u043D\u0435</span>" + icon("m9 6 6 6-6 6");
+        get("openControls").after(opener);
+        const stage = document.createElement("div"), dialog = document.createElement("dialog");
+        stage.id = "touchArea";
+        stage.setAttribute("aria-hidden", "true");
+        dialog.id = "touchEditor";
+        dialog.innerHTML = `<div id="touchTools">
+   <div class="touchHeader">
+    <div class="touchTitle"><strong id="touchName"></strong><small id="touchHow"></small></div>
+    <button id="swapTouch">${icon("M3 8h18m-4-4 4 4-4 4M21 16H3m4-4-4 4 4 4")}</button>
+    <button id="resetTouch">${icon("M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7")}<span></span></button>
+    <button id="cancelTouch">${icon("M6 6l12 12M6 18 18 6")}<span></span></button>
+    <button id="saveTouch">${icon("m4 12 5 5L20 6")}<span></span></button>
+   </div>
+   <div class="touchRanges">
+     <label><span></span><output for="editSize"></output><input type="range" id="editSize" min="75" max="175" step="5"></label>
+     <label><span></span><output for="editOpacity"></output><input type="range" id="editOpacity" min="0" max="80" step="5"></label>
+   </div>
+  </div>`;
+        document.body.append(stage, dialog);
+        const size = get("editSize"), fade = get("editOpacity"), buttons = /* @__PURE__ */ new Map();
+        const valueOf = (input) => +input.value;
+        const bounds = () => stage.getBoundingClientRect();
+        function metrics() {
+          const a = bounds(), w2 = innerWidth, h2 = innerHeight;
+          const width = w2 <= 560 ? clamp2(0.158 * w2, 45, 75) : clamp2(Math.min(0.16 * w2, 0.118 * h2 + 0.04 * w2), 48, 108);
+          return { a, width, height: clamp2(0.16 * h2, 54, 80), gap: clamp2(w2 * 0.011, 4, 12) };
+        }
+        function layoutFor(cfg, m) {
+          const { a, width, height, gap } = m, boxes = {};
+          for (const k of codes) {
+            const scale = cfg[k].size / 100;
+            const w2 = clamp2(width * scale, 44, a.width), h2 = clamp2((height + (k === "KeyW" ? 8 : 0)) * scale, 44, a.height);
+            boxes[k] = { x: 0, y: a.height - h2, w: w2, h: h2 };
+          }
+          const order = cfg.left ? ["KeyW", "KeyS", "Space", "KeyA", "KeyD"] : codes;
+          const split = cfg.left ? 3 : 2;
+          let start = 0, end = a.width;
+          const slot = (k) => cfg[k].x == null ? boxes[k].w : width;
+          for (const k of order.slice(0, split)) {
+            boxes[k].x = start;
+            start += slot(k) + gap;
+          }
+          for (const k of order.slice(split).reverse()) {
+            end -= slot(k);
+            boxes[k].x = end;
+            end -= gap;
+          }
+          const placed = [];
+          for (const k of [...order].sort((a2, b) => Number(cfg[a2].x != null) - Number(cfg[b].x != null))) {
+            const box = boxes[k], { w: w2, h: h2 } = box, dx = a.width - w2, dy = a.height - h2;
+            const x = cfg[k].x == null ? clamp2(box.x, 0, dx) : cfg[k].x * dx;
+            const y = cfg[k].y == null ? dy : cfg[k].y * dy;
+            const xs = [x, 0, dx], ys = [y, 0, dy];
+            for (const p of placed) {
+              xs.push(p.x - w2 - 4, p.x + p.w + 4);
+              ys.push(p.y - h2 - 4, p.y + p.h + 4);
+            }
+            let best2 = Infinity;
+            for (const u2 of xs) for (const v of ys) {
+              if (u2 < 0 || u2 > dx || v < 0 || v > dy) continue;
+              const d = (u2 - x) ** 2 + (v - y) ** 2;
+              if (d >= best2 || placed.some((p) => u2 < p.x + p.w + 3.99 && u2 + w2 + 3.99 > p.x && v < p.y + p.h + 3.99 && v + h2 + 3.99 > p.y)) continue;
+              box.x = u2;
+              box.y = v;
+              best2 = d;
+            }
+            if (best2 === Infinity) {
+              const cols = a.width >= a.height ? 3 : 2, rows = Math.ceil(codes.length / cols);
+              const cw = (a.width + 4) / cols, ch = (a.height + 4) / rows;
+              order.forEach((code, i) => {
+                const b = boxes[code];
+                b.w = Math.min(b.w, cw - 4);
+                b.h = Math.min(b.h, ch - 4);
+                b.x = i % cols * cw + (i % cols === cols - 1 ? cw - 4 - b.w : 0);
+                b.y = a.height - b.h - Math.floor(i / cols) * ch;
+              });
+              break;
+            }
+            placed.push(box);
+          }
+          return boxes;
+        }
+        function position(el, box, area2) {
+          el.style.left = area2.left + box.x + "px";
+          el.style.top = area2.top + box.y + "px";
+        }
+        function render(cfg, targets, preview) {
+          const m = metrics(), boxes = layoutFor(cfg, m);
+          for (const [k, el] of targets) {
+            const b = boxes[k], s = cfg[k];
+            position(el, b, m.a);
+            el.style.width = b.w + "px";
+            el.style.height = b.h + "px";
+            el.style.opacity = String(1 - s.fade / 100);
+            el.style.setProperty("--keyScale", String(Math.min(b.w / m.width, b.h / m.height, s.size / 100)));
+            if (preview) el.setAttribute("aria-pressed", String(k === selected));
+          }
+          if (!preview) {
+            const byHeight = Object.values(boxes).sort((a, b) => b.y - a.y);
+            for (const id of ["speedo", "status"]) {
+              let floor = m.height + 15;
+              for (const b of byHeight) {
+                if (id === "speedo" ? b.x > 142 : b.x + b.w < m.a.width - 142) continue;
+                const top = m.a.height - b.y;
+                if (top > floor - 8 && top - b.h < floor + 48) floor = top + 10;
+              }
+              get(id).style.bottom = "calc(var(--edgeB) + " + floor + "px)";
+            }
+          }
+        }
+        function apply() {
+          const custom = !unchanged(saved);
+          get("touch").classList.toggle("freeKeys", custom);
+          if (custom) render(saved, originals, false);
+          else {
+            for (const b of originals.values()) b.removeAttribute("style");
+            for (const id of ["speedo", "status"]) get(id).style.removeProperty("bottom");
+          }
+        }
+        function select(k) {
+          selected = k;
+          get("touchName").textContent = tr(keysByName[k]);
+          size.value = draft[k].size;
+          fade.value = draft[k].fade;
+          for (const range of [size, fade]) {
+            range.previousElementSibling.textContent = range.value + "%";
+            range.style.setProperty("--fill", 100 * (valueOf(range) - range.min) / (range.max - range.min) + "%");
+          }
+          get("swapTouch").setAttribute("aria-pressed", String(draft.left));
+          render(draft, buttons, true);
+        }
+        function move(e) {
+          if (!held || held.id !== e.pointerId) return;
+          const rect = held.rect, area2 = held.area;
+          const x = clamp2(rect.left - area2.left + e.clientX - held.startX, 0, area2.width - rect.width);
+          const y = clamp2(rect.top - area2.top + e.clientY - held.startY, 0, area2.height - rect.height);
+          if (Math.hypot(e.clientX - held.startX, e.clientY - held.startY) < 3 && !held.pos) return;
+          held.pos = { x: x / Math.max(1, area2.width - rect.width), y: y / Math.max(1, area2.height - rect.height) };
+          position(held.el, { x, y }, area2);
+        }
+        function release(commit) {
+          if (!held) return;
+          const item = held;
+          held = null;
+          item.el.classList.remove("moving");
+          if (item.el.hasPointerCapture(item.id)) item.el.releasePointerCapture(item.id);
+          if (commit && item.pos) Object.assign(draft[selected], item.pos);
+          select(selected);
+        }
+        for (const [k, original] of originals) {
+          const el = original.cloneNode(true);
+          el.className = "editKey";
+          el.type = "button";
+          el.onpointerdown = (e) => {
+            if (held || e.button !== 0) return;
+            e.preventDefault();
+            select(k);
+            el.setPointerCapture(e.pointerId);
+            held = { el, id: e.pointerId, startX: e.clientX, startY: e.clientY, rect: el.getBoundingClientRect(), area: bounds() };
+            el.classList.add("moving");
+          };
+          el.onpointermove = move;
+          el.onpointerup = (e) => {
+            if (held?.id === e.pointerId) {
+              move(e);
+              release(true);
+            }
+          };
+          el.onpointercancel = el.onlostpointercapture = (e) => {
+            if (held?.id === e.pointerId) release(false);
+          };
+          el.onclick = (e) => {
+            if (!held && e.detail === 0) select(k);
+          };
+          buttons.set(k, el);
+          dialog.append(el);
+        }
+        function label(el, key) {
+          el.title = tr(key);
+          el.setAttribute("aria-label", tr(key));
+          const span = el.querySelector("span");
+          if (span) span.textContent = tr(key);
+        }
+        function open() {
+          if (mode !== "pause" || dialog.open) return;
+          clearKeys();
+          drag = null;
+          draft = clean(saved);
+          dialog.setAttribute("aria-label", tr("\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u043D\u0430 \u044D\u043A\u0440\u0430\u043D\u0435"));
+          get("touchHow").textContent = tr("\u041F\u0435\u0440\u0435\u0442\u0430\u0449\u0438 \u043A\u043D\u043E\u043F\u043A\u0443 \u0438\u043B\u0438 \u043A\u043E\u0441\u043D\u0438\u0441\u044C \u0435\u0451");
+          for (const [key, b] of buttons) label(b, keysByName[key]);
+          for (const [id, title] of [["resetTouch", "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C"], ["cancelTouch", "\u041E\u0442\u043C\u0435\u043D\u0430"], ["saveTouch", "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C"], ["swapTouch", "\u041F\u043E\u043C\u0435\u043D\u044F\u0442\u044C \u0441\u0442\u043E\u0440\u043E\u043D\u044B"]]) label(get(id), title);
+          for (const [el, title] of [[size, "\u0420\u0430\u0437\u043C\u0435\u0440"], [fade, "\u041F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u043E\u0441\u0442\u044C"]]) {
+            el.setAttribute("aria-label", tr(title));
+            el.parentElement.firstChild.textContent = tr(title);
+          }
+          get("pause").classList.add("editingTouch");
+          dialog.showModal();
+          select("KeyW");
+        }
+        function finish2(save) {
+          release(false);
+          if (save) {
+            saved = clean(draft);
+            try {
+              if (unchanged(saved)) localStorage.removeItem(storageKey);
+              else localStorage.setItem(storageKey, JSON.stringify(saved));
+            } catch {
+              get("editTouch").querySelector("span").textContent = tr("\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u043D\u0430 \u044D\u043A\u0440\u0430\u043D\u0435") + " \xB7 " + tr("\u0422\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u0432\u0440\u0435\u043C\u044F \u0438\u0433\u0440\u044B");
+            }
+            apply();
+          }
+          draft = null;
+          clearKeys();
+          dialog.close();
+          get("pause").classList.remove("editingTouch");
+          opener.focus({ preventScroll: true });
+        }
+        opener.onclick = open;
+        dialog.oncancel = (e) => {
+          e.preventDefault();
+          finish2(false);
+        };
+        get("cancelTouch").onclick = () => finish2(false);
+        get("saveTouch").onclick = () => finish2(true);
+        get("resetTouch").onclick = () => {
+          release(false);
+          draft = clean();
+          select("KeyW");
+        };
+        get("swapTouch").onclick = () => {
+          release(false);
+          draft.left = !draft.left;
+          for (const k of codes) if (draft[k].x != null) draft[k].x = 1 - draft[k].x;
+          select(selected);
+        };
+        size.oninput = fade.oninput = () => {
+          release(false);
+          draft[selected].size = valueOf(size);
+          draft[selected].fade = valueOf(fade);
+          select(selected);
+        };
+        const refreshLayout = () => {
+          if (dialog.open) {
+            release(false);
+            select(selected);
+          } else if (!unchanged(saved)) apply();
+        };
+        watchWindow("resize", refreshLayout);
+        watchWindow("blur", () => release(false));
+        if (window.ResizeObserver) {
+          const ro = new ResizeObserver(refreshLayout);
+          ro.observe(stage);
+          lifetime.signal.addEventListener("abort", () => ro.disconnect(), { once: true });
+        }
+        return { apply };
       }, deviceToken = function(p) {
         return JSON.stringify([p.id, p.index]);
       }, makePadInput = function(cfg, notify) {
@@ -61802,7 +62207,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           const page = get("keySheet");
           page.querySelector("h2").textContent = "\u0421\u0435\u043D\u0441\u043E\u0440\u043D\u043E\u0435 \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435";
           page.querySelector("dl").replaceChildren();
-          for (const [name, note] of [["\u0420\u0443\u043B\u044C", "\u041A\u043D\u043E\u043F\u043A\u0438 \u0432\u043D\u0438\u0437\u0443 \u0441\u043B\u0435\u0432\u0430"], ["\u0413\u0430\u0437 \u0438 \u0442\u043E\u0440\u043C\u043E\u0437", "\u041A\u043D\u043E\u043F\u043A\u0438 \u0432\u043D\u0438\u0437\u0443 \u0441\u043F\u0440\u0430\u0432\u0430"], ["\u0422\u043E\u0440\u043C\u043E\u0437", "\u0423\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0439 \u0434\u043B\u044F \u0437\u0430\u0434\u043D\u0435\u0433\u043E \u0445\u043E\u0434\u0430"], ["\u041E\u0431\u0437\u043E\u0440", "\u0412\u0435\u0434\u0438 \u043F\u0430\u043B\u044C\u0446\u0435\u043C \u043F\u043E \u0441\u0442\u0435\u043A\u043B\u0443"], ["\u0414\u0432\u043E\u0440\u043D\u0438\u043A\u0438", "\u041D\u0430\u0436\u043C\u0438 \u043D\u0430 \u0437\u043D\u0430\u0447\u043E\u043A \u0449\u0451\u0442\u043E\u043A"]]) {
+          for (const [name, note] of [["\u0420\u0443\u043B\u044C", "\u041A\u043D\u043E\u043F\u043A\u0438 \u0441\u043E \u0441\u0442\u0440\u0435\u043B\u043A\u0430\u043C\u0438"], ["\u0413\u0430\u0437 \u0438 \u0442\u043E\u0440\u043C\u043E\u0437", "\u041A\u043D\u043E\u043F\u043A\u0438 \u043F\u0435\u0434\u0430\u043B\u0435\u0439"], ["\u0422\u043E\u0440\u043C\u043E\u0437", "\u0423\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0439 \u0434\u043B\u044F \u0437\u0430\u0434\u043D\u0435\u0433\u043E \u0445\u043E\u0434\u0430"], ["\u041E\u0431\u0437\u043E\u0440", "\u0412\u0435\u0434\u0438 \u043F\u0430\u043B\u044C\u0446\u0435\u043C \u043F\u043E \u0441\u0442\u0435\u043A\u043B\u0443"], ["\u0414\u0432\u043E\u0440\u043D\u0438\u043A\u0438", "\u041D\u0430\u0436\u043C\u0438 \u043D\u0430 \u0437\u043D\u0430\u0447\u043E\u043A \u0449\u0451\u0442\u043E\u043A"]]) {
             const dt = document.createElement("dt"), dd = document.createElement("dd");
             dt.textContent = name;
             dd.textContent = note;
@@ -61818,6 +62223,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
             b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + icon + '"/></svg><span>' + b.textContent + "</span>";
           }
         }
+        if (phoneLayout) touchLayout = makeTouchLayout();
         const bindLabels = bindDrivingText();
         if (!phoneLayout) desktopPad = makeDesktopPad();
         driverDesk = buildDriverMenu({
@@ -62155,7 +62561,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
       };
       const drivingCodes = ["KeyW", "KeyS", "KeyA", "KeyD", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"];
       watchWindow("keydown", (e) => {
-        if (get("screenHelp").open) return;
+        if (get("screenHelp").open || get("touchEditor")?.open) return;
         if (driverDesk?.open) {
           if (e.key === "Escape" && !e.isComposing && !e.repeat) {
             e.preventDefault();
@@ -62396,7 +62802,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
       let shotCar = null, shotClock = 0, lastShot = null, shotLens = null, shotReady = false, renderTimer = 0, waterClock = 0;
       let frameLimit = 0, frameDeadline = null, exportingMovie = false;
       let qualityTip = null;
-      let languagePicker, driverDesk, desktopPad;
+      let languagePicker, driverDesk, desktopPad, touchLayout;
       let hudHint = null, musicHint = null, revArc = null, revStep = -1;
       let introVariant = -1;
       const rallyInvites = [
