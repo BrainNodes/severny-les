@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="−34°">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>−34° · Ралли и спринт · v91 · Pioneer</title>
+<title>−34° · Ралли и спринт · v92 · Pioneer</title>
 <script>
 // Set up touch handling before parsing the game bundle and compiling shaders.
 (()=>{
@@ -140,8 +140,8 @@ body.impact.drive #actions{opacity:0;pointer-events:none}
 #crash .tag{color:#ffb19b;font-variant-numeric:tabular-nums}
 #crash h2{margin:10px 0 clamp(14px,2.7vh,28px);font-size:clamp(31px,min(5vw,9vh),78px)}
 #crash .row{gap:10px}
-#crashStart{background:#1d1112a8;border-color:#ffffff45;height:44px}
-#crashStart:hover,#crashStart:focus-visible{background:#55302d}
+#crashMenu{background:#1d1112a8;border-color:#ffffff45;height:44px}
+#crashMenu:hover,#crashMenu:focus-visible{background:#55302d}
 @keyframes crashReveal{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#crash{animation:none}}
 @media(max-width:440px){#crash button{padding-inline:10px;font-size:13px;gap:6px}#crash .row{gap:8px}#crash kbd{min-width:20px;padding:2px 4px}}
@@ -1819,7 +1819,6 @@ const menuText={
   "Потянуть мышью": ["Drag with the mouse","Mit der Maus ziehen","Glisser avec la souris","Arrastrar con el ratón","Arrastar com o mouse","السحب بالماوس","マウスでドラッグ","拖动鼠标"],
   "Дворники": ["Wipers","Scheibenwischer","Essuie-glaces","Limpiaparabrisas","Limpador de para-brisa","مسّاحات الزجاج","ワイパー","雨刷"],
   "Запись заезда": ["Record run","Fahrt aufnehmen","Enregistrer la course","Grabación de la carrera","Gravação da corrida","تسجيل السباق","走行録画","比赛录像"],
-  "Повтор поворота": ["Retry corner","Kurve wiederholen","Reprendre le virage","Repetir curva","Repetir curva","إعادة المنعطف","コーナーをやり直す","重试弯道"],
   "На старт": ["Restart","Neustart","Recommencer","Volver a la salida","Voltar à largada","العودة إلى البداية","スタートに戻る","回到起点"],
   "Геймпад": ["Controller","Gamepad","Manette","Mando","Controle","يد التحكم","コントローラー","手柄"],
   "Стик": ["Left stick","Linker Stick","Stick gauche","Palanca izquierda","Analógico esquerdo","العصا اليسرى","左スティック","左摇杆"],
@@ -1897,7 +1896,6 @@ const raceText={
  'Угол до {0}°':['Max angle {0}°','Max. Winkel {0}°','Angle max. {0}°','Ángulo máx. {0}°','Ângulo máx. {0}°','أقصى زاوية {0}°','最大角度 {0}°','最大角度 {0}°'],
  'Ещё заезд':['Race again','Noch mal','Rejouer','Otra carrera','Correr de novo','سباق آخر','もう一度','再跑一次'],
  'Удар в дерево':['Hit a tree','Baum getroffen','Choc contre un arbre','Choque contra un árbol','Batida em árvore','اصطدام بشجرة','木に衝突','撞树'],
- 'Повторить поворот':['Retry corner','Kurve wiederholen','Reprendre le virage','Repetir curva','Repetir curva','إعادة المنعطف','コーナーをやり直す','重试弯道'],
  'Полный экран недоступен в этом окне':['Full screen is unavailable in this window','Vollbild ist in diesem Fenster nicht verfügbar','Le plein écran est indisponible dans cette fenêtre','La pantalla completa no está disponible en esta ventana','A tela cheia não está disponível nesta janela','وضع ملء الشاشة غير متاح في هذه النافذة','このウィンドウでは全画面表示を利用できません','此窗口不支持全屏'],
  'Тренировка · Разгон с хода · W для газа':['Practice · Rolling start · W to accelerate','Training · Fliegender Start · W zum Beschleunigen','Entraînement · Départ lancé · W pour accélérer','Práctica · Salida lanzada · W para acelerar','Treino · Largada em movimento · W para acelerar','تدريب · انطلاق أثناء الحركة · W للتسارع','練習 · ローリングスタート · Wで加速','练习 · 行进间起步 · 按 W 加速'],
  'Розовые фонари':['Pink streetlights','Rosa Laternen','Lampadaires roses','Farolas rosas','Postes de luz rosa','مصابيح وردية','ピンクの街灯','粉色路灯'],
@@ -2157,7 +2155,7 @@ const phoneText={
    if(column>=0)for(const [k,row] of Object.entries(dictionary))words[k]=row[column];
    root.lang=languages[active][2];
    decimal=new Intl.NumberFormat(root.lang,{numberingSystem:'latn'}).formatToParts(1.1).find(x=>x.type==='decimal')?.value||'.';
-   document.title='−34° · '+tr('Ралли и спринт')+' · v91 · Pioneer';
+   document.title='−34° · '+tr('Ралли и спринт')+' · v92 · Pioneer';
    document.getElementById('load').textContent=tr('Подготовка трассы…');
  }
  function select(code){
@@ -2243,7 +2241,7 @@ const phoneText={
 </section>
 <section id="pause" hidden><div class="menu">
 <div id="pauseMode" class="tag">−34° &nbsp; / &nbsp; 2,5 км</div><h2 id="menuTitle">Пауза</h2>
-<div class="row"><button id="resume" class="primary">Продолжить</button><button id="repeat" title="С начала · R">На старт</button><button id="retry" title="Повтор поворота · T">К повороту</button></div>
+<div class="row"><button id="resume" class="primary">Продолжить</button><button id="repeat" title="С начала · R">На старт</button></div>
 <div id="frameReport" hidden><span id="frameValues"></span><span id="frameLow"></span></div>
 <div class="options"><button id="assist" aria-pressed="true">Помощь · вкл</button><button id="optic">Оптика</button><button id="hidehud" aria-pressed="true">Интерфейс</button><button id="wipe">Взмах щёток</button></div>
 <div id="movieTools">
@@ -2272,7 +2270,7 @@ const phoneText={
 <div class="helpRow"><b>На старте · к поляне<span id="straightHelp" hidden> / к прямой</span></b><span><kbd>G</kbd> <kbd id="straightKey" hidden>J</kbd></span></div>
 <div class="helpRow" hidden id="fastHelp"><b>На старте · разгон со 110 км/ч</b><span><kbd>Shift</kbd> <kbd>J</kbd></span></div>
 <div class="helpRow" hidden id="eventHelp"><b>На старте и в тренировке · особые участки</b><span><kbd>N</kbd></span></div>
-<div class="helpRow"><b>Повтор поворота · на старт</b><span><kbd>T</kbd> <kbd>R</kbd></span></div>
+<div class="helpRow"><b>На старт</b><span><kbd>R</kbd></span></div>
 <div class="helpRow"><b>Дворники · скрыть интерфейс</b><span><kbd>E</kbd> <kbd>H</kbd></span></div>
 <div class="helpRow"><b>Обзор · пауза</b><span>Потянуть мышью &nbsp; <kbd>Esc</kbd></span></div>
 
@@ -2344,10 +2342,10 @@ const phoneText={
 </section>
 
 <section id="finish" hidden><div><div class="tag" id="finishTitle">Финиш &nbsp; / &nbsp; 2,5 км</div><h2 id="total"></h2>
-<p id="result"></p><div class="row"><button id="again" class="primary"><kbd>R</kbd> Ещё заезд</button><button id="lastCorner">Повторить поворот</button></div></div></section>
+<p id="result"></p><div class="row"><button id="again" class="primary" aria-keyshortcuts="R Enter"><kbd>R</kbd> Ещё заезд</button><button id="finishMenu">Меню</button></div></div></section>
 <section id="crash" hidden aria-labelledby="crashTitle" aria-describedby="crashDistance">
  <div role="status" aria-atomic="true"><div class="tag" id="crashDistance"></div><h2 id="crashTitle">Удар в дерево</h2></div>
- <div class="row"><button id="crashRetry" class="primary" aria-keyshortcuts="T Enter"><kbd>T</kbd> Повторить поворот</button><button id="crashStart" aria-keyshortcuts="R"><kbd>R</kbd> На старт</button></div>
+ <div class="row"><button id="crashStart" class="primary" aria-keyshortcuts="R Enter"><kbd>R</kbd> На старт</button><button id="crashMenu">Меню</button></div>
 </section>
 <script>window.addEventListener("error",function(){let a=document.getElementById('load');if(a&&!a.hidden)a.textContent=northLocale.tr("Не удалось запустить 3D. Открой файл в Chrome с аппаратным ускорением WebGL 2.")})</script>
 
@@ -51360,8 +51358,7 @@ float lampShadow(int i,vec3 p,vec3 n) {
           p.until = min(p.end + 25, j < count - 1 ? metres(turns[j + 1].a) : base + D);
           p.apex = Math.round(metres((p.a + p.b) * 0.5));
           p.speed = Math.round(max(50, min(100, 6.6 * sqrt(radius))) / 5) * 5;
-          p.restartAt = max(0, Math.floor(p.start - 24));
-          p.note = [p.apex, p.end, p.direction, p.speed, p.restartAt];
+          p.note = [p.apex, p.end, p.direction, p.speed];
           p.tilt = p.bank < 0.34 && !p.tight ? 0 : p.outside * (0.035 + 0.06 * p.bank);
         }
         const glade = !quiet && meadow(i) ? { centre: start + 310 + rand() * 100, span: 100 + rand() * 68, phase: rand() * 6 } : null;
@@ -51432,12 +51429,6 @@ float lampShadow(int i,vec3 p,vec3 n) {
           let i = max(0, Math.floor(m / D));
           for (const p of get(i).turns) if (m < p.end - 4) return p.note;
           return get(i + 1).turns[0].note;
-        },
-        retry(m) {
-          const i = max(0, Math.floor(m / D));
-          let entry = i > 0 ? get(i - 1).turns.at(-1).restartAt : get(0).turns[0].restartAt;
-          for (const p of get(i).turns) if (m >= p.restartAt + 8) entry = p.restartAt;
-          return entry;
         },
         practice() {
           const p = get(1).glade;
@@ -61123,7 +61114,6 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           saveDistance(true);
           get("menuTitle").textContent = returnMode === "run" ? "\u041F\u0430\u0443\u0437\u0430" : "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435";
           get("resume").textContent = returnMode === "run" ? "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C" : "\u0412\u0435\u0440\u043D\u0443\u0442\u044C\u0441\u044F";
-          get("retry").hidden = false;
         }
         syncDesktopMenu(m);
       }, clearKeys = function() {
@@ -61202,14 +61192,6 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           refresh();
           flash(tr("\u0422\u0440\u0435\u043D\u0438\u0440\u043E\u0432\u043A\u0430") + " \xB7 " + unitText(m, "\u043C"));
         }
-      }, retryCorner = function() {
-        if (sprintMode) return;
-        const go = keys.has("KeyW") ? "KeyW" : keys.has("ArrowUp") ? "ArrowUp" : "";
-        let entry = 0;
-        if (endless) entry = rally.retry(car.distance);
-        else for (const v of stages) if (car.distance >= v[4] + 8) entry = v[4];
-        restart(entry || 24);
-        if (go) keys.add(go);
       }, pause = function() {
         if (mode === "pause" && !get("keySheet").hidden) {
           get("backControls").click();
@@ -61990,10 +61972,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
             } else {
               if (edge[cfg.pause]) pause();
               else if (edge[cfg.restart] && (mode !== "pause" || get("keySheet").hidden)) restartGrid();
-              else if (mode === "crash" && edge[0] && !actions.some((a) => cfg[a] === 0)) {
-                if (desktopSprint) restartGrid();
-                else retryCorner();
-              } else if (endless && (mode === "run" || mode === "crash") && edge[2] && !actions.some((a) => cfg[a] === 2)) retryCorner();
+              else if (mode === "crash" && edge[0] && !actions.some((a) => cfg[a] === 0)) restartGrid();
               else if (edge[cfg.wipe] && mode === "run") driverWipe();
               const x = pad.axes[0] || 0;
               steer = Math.sign(x) * Math.pow(range(Math.abs(x), cfg.stick), 100 / Math.max(1, cfg.sensitivity));
@@ -62187,8 +62166,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           const press = (i) => b(i) > 0.5 && !gamepadLast[i];
           if (press(9)) pause();
           else if (press(3)) restartGrid();
-          else if (mode === "crash" && press(0) && sprintMode) restartGrid();
-          else if (press(2) || mode === "crash" && press(0)) retryCorner();
+          else if (mode === "crash" && press(0)) restartGrid();
           else if (press(1)) driverWipe();
           gamepadLast = gp.buttons.map((bt) => bt.value > 0.5);
           const v = gp.axes[0] || 0;
@@ -62641,7 +62619,6 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           get("resume").textContent = tr(returnMode === "run" ? "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C" : "\u041D\u0430\u0437\u0430\u0434");
           get("repeat").hidden = atLaunch;
           if (phoneLayout) get("resetRun").hidden = atLaunch || returnMode === "done";
-          get("retry").hidden = true;
           get("movieTools").hidden = atLaunch;
           get("pause").querySelector(".menu").scrollTop = 0;
           desktopSize(false);
@@ -62782,15 +62759,6 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         get("runActions").append(get("resume"), get("repeat"));
         get("repeat").textContent = "\u041C\u0435\u043D\u044E";
         get("repeat").title = "\u0412\u0435\u0440\u043D\u0443\u0442\u044C\u0441\u044F \u043A \u0432\u044B\u0431\u043E\u0440\u0443 \u0437\u0430\u0435\u0437\u0434\u0430";
-        if (sprintMode) {
-          get("crashRetry").innerHTML = "<kbd>R</kbd> \u041D\u0430 \u0441\u0442\u0430\u0440\u0442";
-          get("again").innerHTML = "<kbd>R</kbd> \u0415\u0449\u0451 \u0437\u0430\u0435\u0437\u0434";
-          for (const id of ["crashRetry", "again"]) get(id).setAttribute("aria-keyshortcuts", "R Enter");
-          for (const id of ["crashStart", "lastCorner"]) {
-            get(id).textContent = "\u041C\u0435\u043D\u044E";
-            get(id).removeAttribute("aria-keyshortcuts");
-          }
-        }
         get("viewOptions").prepend(get("hidehud"));
         get("viewOptions").after(get("movieTools"));
         const icons = ["M2 5h20v14H2zM5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8", "M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4", "M3 7h3l2-3h8l2 3h3v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"];
@@ -62800,7 +62768,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg><span>${name}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
           get("preferences").append(b);
         }
-        for (const [name, keys2] of [["\u0413\u0430\u0437 \u0438 \u0442\u043E\u0440\u043C\u043E\u0437", "W   S   /   \u2191   \u2193"], ["\u0420\u0443\u043B\u044C", "A   D   /   \u2190   \u2192"], ["\u0420\u0443\u0447\u043D\u0438\u043A", "\u041F\u0440\u043E\u0431\u0435\u043B"], ["\u041E\u0431\u0437\u043E\u0440", "\u041F\u043E\u0442\u044F\u043D\u0443\u0442\u044C \u043C\u044B\u0448\u044C\u044E"], ["\u0414\u0432\u043E\u0440\u043D\u0438\u043A\u0438", "E"], ["\u0417\u0430\u043F\u0438\u0441\u044C \u0437\u0430\u0435\u0437\u0434\u0430", "V"], ["\u0417\u0432\u0443\u043A", "M"], ["\u0418\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441", "H"], ["\u041D\u0430 \u0432\u0435\u0441\u044C \u044D\u043A\u0440\u0430\u043D", "F"], ["\u041F\u0430\u0443\u0437\u0430", "Esc   /   P"], ...endless ? [["\u041F\u043E\u0432\u0442\u043E\u0440 \u043F\u043E\u0432\u043E\u0440\u043E\u0442\u0430", "T"]] : [], ["\u041D\u0430 \u0441\u0442\u0430\u0440\u0442", "R"]]) {
+        for (const [name, keys2] of [["\u0413\u0430\u0437 \u0438 \u0442\u043E\u0440\u043C\u043E\u0437", "W   S   /   \u2191   \u2193"], ["\u0420\u0443\u043B\u044C", "A   D   /   \u2190   \u2192"], ["\u0420\u0443\u0447\u043D\u0438\u043A", "\u041F\u0440\u043E\u0431\u0435\u043B"], ["\u041E\u0431\u0437\u043E\u0440", "\u041F\u043E\u0442\u044F\u043D\u0443\u0442\u044C \u043C\u044B\u0448\u044C\u044E"], ["\u0414\u0432\u043E\u0440\u043D\u0438\u043A\u0438", "E"], ["\u0417\u0430\u043F\u0438\u0441\u044C \u0437\u0430\u0435\u0437\u0434\u0430", "V"], ["\u0417\u0432\u0443\u043A", "M"], ["\u0418\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441", "H"], ["\u041D\u0430 \u0432\u0435\u0441\u044C \u044D\u043A\u0440\u0430\u043D", "F"], ["\u041F\u0430\u0443\u0437\u0430", "Esc   /   P"], ["\u041D\u0430 \u0441\u0442\u0430\u0440\u0442", "R"]]) {
           const label = document.createElement("dt"), value = document.createElement("dd");
           label.textContent = name;
           value.textContent = keys2;
@@ -63107,13 +63075,9 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         sizeDrive(displayModes[displayMode].width);
         dirty = true;
       };
-      click("repeat", () => restart());
-      click("again", sprintMode ? restartGrid : () => restart());
       click("resume", pause);
-      click("retry", retryCorner);
-      click("lastCorner", sprintMode ? () => restart() : retryCorner);
-      click("crashRetry", sprintMode ? restartGrid : retryCorner);
-      click("crashStart", sprintMode ? () => restart() : restartGrid);
+      for (const id of ["repeat", "finishMenu", "crashMenu"]) click(id, () => restart());
+      for (const id of ["again", "crashStart"]) click(id, restartGrid);
       click("assist", toggleAssist);
       click("hidehud", selectHUD);
       click("wipe", driverWipe);
@@ -63326,19 +63290,12 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           restartGrid();
           return;
         }
-        if (key === "KeyT") {
-          retryCorner();
-          return;
-        }
         if (mode === "pause" || tuning(mode)) {
           if (key === "Enter") pause();
           return;
         }
         if (mode === "crash" || car.crashing) {
-          if (!car.recoverableHit && key === "Enter") {
-            if (sprintMode) restartGrid();
-            else retryCorner();
-          }
+          if (!car.recoverableHit && key === "Enter") restartGrid();
           return;
         }
         if (key === "KeyH") {
