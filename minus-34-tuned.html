@@ -1835,6 +1835,26 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
 #tunePanel input{display:block;width:100%;height:30px;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y;background:linear-gradient(90deg,#ffb778 var(--level),#ffffff36 var(--level)) center/100% 3px no-repeat}
 #tunePanel input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#ffedd9}
 #tunePanel input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#ffedd9}
+#tunePanel .tuneSegs{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #fff2}
+#tunePanel .tuneSeg>span{display:block;font-size:14px;margin-bottom:5px}
+#tunePanel .tuneSeg>div{display:flex;flex-wrap:wrap;gap:6px}
+#tunePanel .tuneSeg button{flex:1 1 auto;min-height:40px;min-width:62px;padding:0 10px;font-size:13px;touch-action:manipulation}
+#tunePanel .tuneSeg button[aria-pressed=true]{background:#ffb57433;border-color:var(--accent);color:#ffd7ae}
+#homeTune{display:none;position:fixed;z-index:4;left:50%;top:64%;transform:translate(-50%,-50%);height:44px;padding:0 16px;border-radius:22px;border-color:#ffb57488;background:#0a0c11b8;font-size:15px;touch-action:manipulation}
+html:not(.handheld) #homeTune{top:69%}
+#homeTune svg{color:var(--accent)}#homeTune span{color:var(--accent)}
+body.home:not(.driverPage) #homeTune{display:inline-flex}
+#setupTag{margin-top:6px;font-size:11px;letter-spacing:.05em;color:var(--accent);text-shadow:var(--shade);white-space:nowrap}
+#driftBox{position:absolute;left:50%;top:clamp(66px,19vh,132px);transform:translateX(-50%);text-align:center;text-shadow:0 1px 3px #000,0 0 12px #000a;pointer-events:none;white-space:nowrap}
+#driftBox div{display:flex;gap:8px;justify-content:center;align-items:baseline;min-height:1.1em;font-size:clamp(22px,3vw,40px);line-height:1.1;font-variant-numeric:tabular-nums}
+#driftBox b{font-weight:600}#driftBox i{font-style:normal;color:var(--accent);font-size:.75em;font-weight:600}
+#driftBox span{font-size:12px;letter-spacing:.1em;color:#e3e6ea}
+#boost{order:3;width:62px}#boost span{display:block;font-size:10px;letter-spacing:.14em;color:#e3e6ea;margin-bottom:4px;text-shadow:var(--shade)}
+#boost div{height:5px;border-radius:3px;background:#ffffff38;overflow:hidden}#boostFill{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+#gearPad{display:none;position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right));top:47%;transform:translateY(-50%);flex-direction:column;gap:10px}
+#gearPad button{width:56px;height:52px;padding:0;border-radius:14px;background:#14191ea8;border-color:#e8f2ff50}#gearPad button:active{background:#ffc58dea;color:#120e09}
+.handheld body.drive.manualGears #gearPad{display:flex}
+body.clean #driftBox,body.clean #setupTag{display:none}
 #tuneNote{margin:10px 0 0;font-size:12px;color:#b9bdc6}
 </style>
 </head>
@@ -2281,14 +2301,16 @@ const phoneText={
 <div class="map"><svg id="mapView" viewBox="0 0 320 66" aria-label="Профиль трассы"></svg><div class="mapLegend"><span id="mapCaption">BMW E34 &nbsp; · &nbsp; Задний привод</span><span id="bestIntro"></span></div></div>
 </section>
 <section id="hud" hidden>
-<div id="distance"><div class="row"><span id="elapsed">0:00.00</span><span id="meters">0 <span>/ 2500 м</span></span></div><div id="line"><i id="fill"></i></div><div id="rallyBest" hidden></div></div>
+<div id="distance"><div class="row"><span id="elapsed">0:00.00</span><span id="meters">0 <span>/ 2500 м</span></span></div><div id="line"><i id="fill"></i></div><div id="rallyBest" hidden></div><div id="setupTag" lang="en" dir="ltr"></div></div><div id="driftBox" lang="en" dir="ltr" hidden><div><b id="driftNow"></b><i id="driftCombo"></i></div><span id="driftTotal"></span></div>
 <div id="note"><svg viewBox="0 0 32 32"><path id="turnIcon"/></svg><div><div id="noteDistance"></div><div id="noteSpeed"></div></div></div>
-<div id="speedo"><span id="kmh">0</span><div><span id="gear">1</span><small>км/ч</small></div></div>
+<div id="speedo"><span id="kmh">0</span><div><span id="gear">1</span><small>км/ч</small></div><div id="boost" lang="en" dir="ltr" hidden><span>BOOST</span><div><i id="boostFill"></i></div></div></div>
 <div id="status"><div id="stateLabel"></div><div id="stateText"></div></div></section>
 <div id="touch">
 <div><button data-key="KeyA" aria-label="Влево"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-key="KeyD" aria-label="Вправо"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div><button data-key="Space">Ручник</button><button data-key="KeyS">Тормоз</button><button data-key="KeyW">Газ</button></div>
 </div>
+<button id="homeTune" lang="en" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 5v4M9 15v4"/></svg>Tuning<span id="homeTuneState">Stock</span></button>
+<div id="gearPad" dir="ltr"><button id="gearUp" aria-label="Shift up"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="gearDown" aria-label="Shift down"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
 <div id="toast" hidden></div>
 <section id="audioPanel" role="dialog" aria-modal="true" aria-labelledby="audioTitle" hidden>
  <div class="mixBox">
@@ -2406,7 +2428,7 @@ const phoneText={
 <section id="tunePanel" lang="en" dir="ltr" role="dialog" aria-modal="true" aria-labelledby="tuneTitle" hidden><div class="tuneCard">
 <header><strong id="tuneTitle">Tuning</strong><button id="closeTune" aria-label="Close tuning"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
 <div class="tunePresets" role="group" aria-label="Preset"><button data-preset="stock">Stock</button><button data-preset="drift">Drift</button><button data-preset="fast">Fast</button><button data-preset="custom">Custom</button></div>
-<div class="tuneGrid"><div class="tuneRow"><label for="tune-power">Power<output for="tune-power"></output></label><input id="tune-power" name="power" type="range" min="50" max="250" step="5" data-unit="%"></div><div class="tuneRow"><label for="tune-top">Top speed<output for="tune-top"></output></label><input id="tune-top" name="top" type="range" min="100" max="260" step="5" data-unit=" km/h"></div><div class="tuneRow"><label for="tune-mass">Weight<output for="tune-mass"></output></label><input id="tune-mass" name="mass" type="range" min="900" max="2000" step="5" data-unit=" kg"></div><div class="tuneRow"><label for="tune-front">Front grip<output for="tune-front"></output></label><input id="tune-front" name="front" type="range" min="60" max="160" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-rear">Rear grip<output for="tune-rear"></output></label><input id="tune-rear" name="rear" type="range" min="60" max="160" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-brakes">Brakes<output for="tune-brakes"></output></label><input id="tune-brakes" name="brakes" type="range" min="50" max="200" step="5" data-unit="%"></div><div class="tuneRow"><label for="tune-gears">Gear length<output for="tune-gears"></output></label><input id="tune-gears" name="gears" type="range" min="80" max="130" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-upshift">Upshift point<output for="tune-upshift"></output></label><input id="tune-upshift" name="upshift" type="range" min="4000" max="6400" step="50" data-unit=" rpm"></div><div class="tuneRow"><label for="tune-shift">Shift time<output for="tune-shift"></output></label><input id="tune-shift" name="shift" type="range" min="0.15" max="0.8" step="0.01" data-unit=" s"></div></div><p id="tuneNote"></p></div></section>
+<div class="tuneGrid"><div class="tuneRow"><label for="tune-power">Power<output for="tune-power"></output></label><input id="tune-power" name="power" type="range" min="50" max="250" step="5" data-unit="%"></div><div class="tuneRow"><label for="tune-top">Top speed<output for="tune-top"></output></label><input id="tune-top" name="top" type="range" min="100" max="260" step="5" data-unit=" km/h"></div><div class="tuneRow"><label for="tune-mass">Weight<output for="tune-mass"></output></label><input id="tune-mass" name="mass" type="range" min="900" max="2000" step="5" data-unit=" kg"></div><div class="tuneRow"><label for="tune-front">Front grip<output for="tune-front"></output></label><input id="tune-front" name="front" type="range" min="60" max="160" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-rear">Rear grip<output for="tune-rear"></output></label><input id="tune-rear" name="rear" type="range" min="60" max="160" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-brakes">Brakes<output for="tune-brakes"></output></label><input id="tune-brakes" name="brakes" type="range" min="50" max="200" step="5" data-unit="%"></div><div class="tuneRow"><label for="tune-gears">Gear length<output for="tune-gears"></output></label><input id="tune-gears" name="gears" type="range" min="80" max="130" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-upshift">Upshift point<output for="tune-upshift"></output></label><input id="tune-upshift" name="upshift" type="range" min="4000" max="6400" step="50" data-unit=" rpm"></div><div class="tuneRow"><label for="tune-shift">Shift time<output for="tune-shift"></output></label><input id="tune-shift" name="shift" type="range" min="0.15" max="0.8" step="0.01" data-unit=" s"></div><div class="tuneRow"><label for="tune-turbo">Turbo boost<output for="tune-turbo"></output></label><input id="tune-turbo" name="turbo" type="range" min="0" max="100" step="5" data-unit="%"></div></div><div class="tuneSegs"><div class="tuneSeg"><span>Driven wheels</span><div role="group" aria-label="Driven wheels"><button data-tune="awd" value="0">Rear</button><button data-tune="awd" value="45">All</button><button data-tune="awd" value="100">Front</button></div></div><div class="tuneSeg"><span>Gearbox</span><div role="group" aria-label="Gearbox"><button data-extra="manual" value="false">Automatic</button><button data-extra="manual" value="true">Manual</button></div></div><div class="tuneSeg"><span>Weather</span><div role="group" aria-label="Weather"><button data-extra="weather" value="original">Original</button><button data-extra="weather" value="clear">Clear</button><button data-extra="weather" value="heavy">Heavy snow</button><button data-extra="weather" value="fog">Fog</button></div></div><div class="tuneSeg"><span>Headlights</span><div role="group" aria-label="Headlights"><button data-extra="lamps" value="original">Original</button><button data-extra="lamps" value="xenon">Xenon</button><button data-extra="lamps" value="yellow">Yellow</button><button data-extra="lamps" value="blue">Blue</button><button data-extra="lamps" value="red">Red</button></div></div><div class="tuneSeg"><span>Dashboard</span><div role="group" aria-label="Dashboard"><button data-extra="dash" value="original">Original</button><button data-extra="dash" value="blue">Blue</button><button data-extra="dash" value="green">Green</button><button data-extra="dash" value="white">White</button><button data-extra="dash" value="red">Red</button><button data-extra="dash" value="purple">Purple</button></div></div><div class="tuneSeg"><span>Drift score</span><div role="group" aria-label="Drift score"><button data-extra="score" value="true">On</button><button data-extra="score" value="false">Off</button></div></div></div><p id="tuneNote"></p></div></section>
 <section id="lensPanel" aria-label="Оптика" hidden>
  <div class="topline"><strong>Оптика</strong><button id="closeLens" title="Закрыть" aria-label="Закрыть настройки"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
  <div id="sliders">
@@ -47344,6 +47366,8 @@ void main() {
   })();
   var initialDOM = Array.from(document.body.children).filter((el) => el.localName !== "script").map((el) => el.cloneNode(true));
   function mountDrive(launch = null) {
+    let snowfallCount = null;
+    const modLook = { headTint: { value: [0, 0, 0] }, fogExtra: { value: 0 }, snowPower: { value: 0 }, dashTint: { value: [1, 1, 1] }, dashMix: { value: 0 } };
     const phoneLayout = document.documentElement.classList.contains("handheld");
     const graphicsVariant = new URLSearchParams(location.search).get("detail");
     const lightPhone = phoneLayout && graphicsVariant !== "full";
@@ -50515,7 +50539,13 @@ float lampShadow(int i,vec3 p,vec3 n) {
         return obj;
       }
       function unlit(ctx, opts = {}) {
-        return new THREE.MeshBasicMaterial({ map: map(ctx), toneMapped: false, ...opts });
+        const paintwork = new THREE.MeshBasicMaterial({ map: map(ctx), toneMapped: false, ...opts });
+        paintwork.onBeforeCompile = (shader) => {
+          shader.uniforms.dashTint = modLook.dashTint;
+          shader.uniforms.dashMix = modLook.dashMix;
+          shader.fragmentShader = "uniform vec3 dashTint;uniform float dashMix;\n" + shader.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n float dashLight=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b));diffuseColor.rgb=mix(diffuseColor.rgb,dashTint*dashLight,dashMix);");
+        };
+        return paintwork;
       }
       addMesh(new THREE.PlaneGeometry(324, 134), unlit(main, { color: new THREE.Color(2.62, 1.11, 1.03) }), -5, "Illuminated instrument faces");
       const plate = new THREE.Shape();
@@ -51641,6 +51671,7 @@ vec3 lanternProject(vec3 p){
     }
     const LOW_BEAM = `
  uniform highp sampler2D beamMap;
+ uniform vec3 headTint;
  float lampPair(vec3 d){
    float f=dot(aim,d);
    if(f<=.35)return 0.;
@@ -51697,7 +51728,7 @@ vec3 winterLightingParts(vec3 p,vec3 n,float beamThrough,float air,out float dir
  head*=beamThrough*min(1.3,350./d2)*mix(min(1.33,nd*11.),.876,air);
  if(head>.001) head*=headShadow(p,n);
  directBeam=head;
- vec3 light=head*vec3(1.,.84,.706);
+ vec3 light=head*vec3(1.,.84,.706)*(vec3(1.)+headTint);
  for(int i=0;i<6;i++) {
    vec4 L=lamps[i];
    if(L.w<0.)continue;
@@ -51721,13 +51752,13 @@ vec3 winterIncident(vec3 p,vec3 n,float beamThrough,float air) {
 vec3 winterLight(vec3 p,vec3 n){return winterIncident(p,n,1.,0.);}
 // Optical depth shared by the road, bulb and the scattered light.
 // The short final fade lies inside the geometry streaming range.
-uniform float fogLimit,airTime;
+uniform float fogLimit,airTime,fogExtra;
 uniform int fogSamples;
 uniform bool unshadowedMist;
 uniform vec4 cachedRay[6];
 ${lampPathGLSL}
 float transmittance(float meters){
-  return exp(-meters*(.014+.005*skyGlow+.000053*meters))*
+  return exp(-meters*(.014+.005*skyGlow+fogExtra+.000053*meters))*
      (1.-smoothstep(.765*fogLimit,fogLimit,meters));
 }
 vec3 fogAtLamp(int i,vec3 r,float endT){
@@ -51811,6 +51842,7 @@ vec3 winterFog(vec3 c,vec3 p) {
  float len=length(ray); vec3 r=ray/max(.001,len);
  float scatter=max(0.,dot(aim,r));
  vec3 haze=vec3(.028,.026,.023)*pow(scatter,34.)*(1.-exp(-len*.044));
+ haze+=fogExtra*(vec3(1.)+headTint)*vec3(1.3,1.15,1.)*(.012+pow(scatter,7.)*.55)*(1.-exp(-len*.07));
  for(int i=0;i<6;i++)haze+=fogAtLamp(i,r,len);
  ${lastLantern ? "if(wordCenter.w>0.)haze+=mistAtWords(r,len);" : ""}
  // Converge to a single, almost black air colour on the trees, snow
@@ -51821,7 +51853,7 @@ vec3 winterFog(vec3 c,vec3 p) {
  vec3 air=vec3(.00020,.00029,.00044)+clearing*low*vec3(.00155,.00185,.00215);
  return c*through+haze+air*(1.-through);
 }`;
-    const lightUniforms = { beamMap: { value: reflectorMap() }, clearing: { value: 0 }, airTime: { value: 0 }, fogLimit: { value: 109 }, car: { value: V() }, aim: { value: V() }, beamUp: { value: V(0, 1, 0) }, lamps: { value: Array.from({ length: 6 }, () => new T.Vector4()) }, skyGlow: { value: 1 } };
+    const lightUniforms = { headTint: modLook.headTint, fogExtra: modLook.fogExtra, beamMap: { value: reflectorMap() }, clearing: { value: 0 }, airTime: { value: 0 }, fogLimit: { value: 109 }, car: { value: V() }, aim: { value: V() }, beamUp: { value: V(0, 1, 0) }, lamps: { value: Array.from({ length: 6 }, () => new T.Vector4()) }, skyGlow: { value: 1 } };
     if (lastLantern) {
       lightUniforms.lanternArc = lanternArc;
       lightUniforms.wordCenter = { value: new T.Vector4(0, 0, 0, 0) };
@@ -51844,7 +51876,7 @@ vec3 winterFog(vec3 c,vec3 p) {
           R.set(0, 0, 0, 0);
           continue;
         }
-        const tr2 = Math.exp(-d * (0.014 + 5e-3 * sky + 53e-6 * d)) * (1 - T.MathUtils.smoothstep(d, 0.765 * limit, limit));
+        const tr2 = Math.exp(-d * (0.014 + 5e-3 * sky + modLook.fogExtra.value + 53e-6 * d)) * (1 - T.MathUtils.smoothstep(d, 0.765 * limit, limit));
         R.set(L.x - eye.x, L.y - eye.y, L.z - eye.z, tr2);
       }
     }
@@ -52239,7 +52271,9 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
       [2592, 1, 0],
       [2630, 1, 0]
     ].map(([m, k, w2]) => [roadStation(m), k, w2]);
-    const tuneStock = Object.freeze({ power: 100, top: 150, mass: 1445, front: 100, rear: 100, brakes: 100, gears: 100, upshift: 5300, shift: 0.59 });
+    const tuneStock = Object.freeze({ power: 100, top: 150, mass: 1445, front: 100, rear: 100, brakes: 100, gears: 100, upshift: 5300, shift: 0.59, turbo: 0, awd: 0 });
+    const extraStock = { manual: false, weather: "original", lamps: "original", dash: "original", score: true };
+    const extras = { ...extraStock };
     const tune = { ...tuneStock };
     const carInertia = () => 2480 * (tune.mass / 1445);
     const gearRatio = (g) => gearRatios[g] * (100 / tune.gears);
@@ -52287,6 +52321,9 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
         handRate: 0,
         turnHold: 0,
         gripMotion: 0,
+        boost: 0,
+        shiftAsk: 0,
+        shiftAskAge: 0,
         leftGrip: 0.025,
         hbPhase: 0,
         hbReach: 0,
@@ -52632,10 +52669,20 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
           braking = 0;
         }
       }
+      if (input.shift) {
+        c.shiftAsk = input.shift;
+        c.shiftAskAge = 0;
+      } else if (c.shiftAsk && (c.shiftAskAge += h2) > 0.5) c.shiftAsk = 0;
       if (c.shift >= 0) {
         c.shift += h2 / tune.shift;
         if (c.shift >= 0.5) c.gear = c.nextGear;
         if (c.shift >= 1) c.shift = -1;
+      } else if (extras.manual) {
+        if (c.shiftAsk && c.gear > 0) {
+          const next = c.gear + c.shiftAsk;
+          if (next >= 1 && next <= 5 && (c.shiftAsk > 0 || spd * 30.15 * gearRatio(next) < 6900)) shiftTo(c, next);
+          c.shiftAsk = 0;
+        }
       } else if (c.gear > 0 && !c.wait) {
         if (c.gear < 5 && spd * 30.15 * gearRatio(c.gear) > upshiftRpm[c.gear] * (tune.upshift / 5300)) shiftTo(c, c.gear + 1);
         else if (c.gear > 1 && spd * 30.15 * gearRatio(c.gear - 1) < 3560) shiftTo(c, c.gear - 1);
@@ -52741,10 +52788,13 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
       const turn = c.delta, cb = cos(c.body), sb = sin(c.body);
       const ratio = reverse ? 10.3 : gearRatio(c.gear), cut = c.shift < 0 ? 1 : 1 - 0.73 * bell(c.shift, 0.49, 0.195);
       const rearSpin = 0.5 * (c.wheels[2].rolling + c.wheels[3].rolling);
-      c.rpm = respond(c.rpm, max(860 + sin(c.t * 11) * 14, min(6750, abs(rearSpin) * 30.15 * ratio + max(0, 1 - spd / 6) * c.gas * 1660)), 14, h2);
+      const frontShare = tune.awd / 100, drivenSpin = frontShare === 1 ? 0.5 * (c.wheels[0].rolling + c.wheels[1].rolling) : rearSpin;
+      const boostWant = c.gas * smoothEdge(1700, 3500, c.rpm) * (c.shift < 0 ? 1 : 0.35) * (reverse ? 0 : 1);
+      c.boost = tune.turbo ? respond(c.boost, boostWant, boostWant > c.boost ? 2.1 : 5.5, h2) : 0;
+      c.rpm = respond(c.rpm, max(860 + sin(c.t * 11) * 14, min(6750, abs(drivenSpin) * 30.15 * ratio + max(0, 1 - spd / 6) * c.gas * 1660)), 14, h2);
       const torque = 195 + 43 * bell(c.rpm, 3900, 1880) - 36 * smoothEdge(5450, 6500, c.rpm);
       const limiter = reverse ? 1 - smoothEdge(4.1, 7, spd) : 1 - smoothEdge(tune.top - 3, tune.top + 3, spd * 3.6);
-      const drive = (reverse ? -1 : 1) * (min(5500, torque * ratio * 0.89 / 0.318) * (tune.power / 100)) * c.gas * cut * limiter * (1 - 0.98 * c.hand) * (1 - 0.9 * c.brake) * (1 + max(0.5 * c.exitDrive, 0.38 * pull));
+      const drive = (reverse ? -1 : 1) * (min(5500, torque * ratio * 0.89 / 0.318) * (tune.power / 100) * (1 + tune.turbo / 100 * c.boost)) * c.gas * cut * limiter * (extras.manual && !reverse ? 1 - smoothEdge(6450, 6750, abs(drivenSpin) * 30.15 * ratio) : 1) * (1 - 0.98 * c.hand) * (1 - 0.9 * c.brake) * (1 + max(0.5 * c.exitDrive, 0.38 * pull));
       const slideBrake = reverse || c.crashing || c.brake < 1e-4 || input.handbrake > 0.08 ? 0 : c.brake * smoothEdge(36, 60, spd * 3.6) * smoothEdge(0.102, 0.28, abs(c.beta)) * (1 - smoothEdge(0.04, 0.55, c.hand)) * smoothEdge(-0.8, 0, c.u / max(spd, 1));
       let brakeSupport = 0;
       let F = 0, L = 0, M = 0, rough = 0, bank = 0, compression = 0, weight = 0;
@@ -52778,10 +52828,10 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
         const hand = front ? 0 : c.hand;
         const direction = Math.tanh(long * 2.7);
         const brakeDemand = c.brake * (front ? 0.32 : 0.18) * mass * 7.7 * (tune.brakes / 100);
-        const engineDrag = front ? 0 : (1 - c.gas) * (min(295, abs(long) * 14) + 106 * coasting);
+        const engineDrag = (front ? frontShare : 1 - frontShare) * (1 - c.gas) * (min(295, abs(long) * 14) + 106 * coasting);
         const diff = front ? 0 : driveClamp((rearSpin - w2.rolling) * 52, -340, 340);
         const share = 0.5 - driveClamp(0.024 * c.ax, -0.14, 0.14) * w2.side * c.exitDrive;
-        const ask = (front ? 0 : share * drive + diff) - (engineDrag + brakeDemand) * direction;
+        const ask = (front ? 0.5 * drive * frontShare : share * drive * (1 - frontShare) + diff) - (engineDrag + brakeDemand) * direction;
         const slideReserve = front ? 0 : max(
           0.19 * c.exitGrip * smoothEdge(0.055, 0.185, abs(c.beta)),
           0.51 * max(c.catchHold, recovery * smoothEdge(0.025, 0.68, catchInput) * (1 - 0.8 * drift)),
@@ -57274,7 +57324,7 @@ vec3 wetLight(vec3 point,vec3 ray,vec2 slope,vec3 fine,vec4 moist,float trace,fl
           if (d2 >= 1600) continue;
           const c = lampEmitter(lamp.w).uniforms.radiance.value;
           const peak = max(1e-3, c.r, c.g, c.b);
-          const d = sqrt(d2), air = exp(-d * (0.014 + 5e-3 * lightUniforms.skyGlow.value + 53e-6 * d));
+          const d = sqrt(d2), air = exp(-d * (0.014 + 5e-3 * lightUniforms.skyGlow.value + modLook.fogExtra.value + 53e-6 * d));
           const near = 1 - smoothEdge(24, 40, d);
           wetSpectrum[j].set((c.r / peak) ** 1.26, (c.g / peak) ** 1.26, (c.b / peak) ** 1.26, near);
           const brightness = min(1.95, sqrt(peak / 9));
@@ -57390,7 +57440,7 @@ vec4 sceneRead(sampler2D t,vec2 p){return texture2D(t,readUV(p));}
           if (x < -0.06 || x > 1.06 || y < -0.06 || y > 1.06) continue;
           proj.set(x, y, a * 0.344 / wc.aspect, a * (0.113 + 0.15 * Math.min(0.5, Math.abs(v.y / z))));
           const dist = lampOpticalDistance(v.length()), lit = lampEmitter(p.w).uniforms.radiance.value;
-          const air = Math.exp(-dist * (0.014 + 5e-3 * lightUniforms.skyGlow.value + 53e-6 * dist));
+          const air = Math.exp(-dist * (0.014 + 5e-3 * lightUniforms.skyGlow.value + modLook.fogExtra.value + 53e-6 * dist));
           diffuser[j].set(lit.r * air, lit.g * air, lit.b * air, smoothEdge(39, 61, z));
         }
         renderer.setRenderTarget(target);
@@ -57906,6 +57956,7 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
       tile.needsUpdate = true;
       const uni = {
         ...lightUniforms,
+        snowPower: modLook.snowPower,
         time: { value: 0 },
         velocity: { value: 0 },
         carVelocity: { value: V() },
@@ -57913,9 +57964,10 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
         centreline: { value: snowProfileMap(T, roadX) }
       };
       const g = new T.InstancedBufferGeometry().copy(new T.PlaneGeometry(1, 1));
-      const N = 5390, slots = 2150;
+      const N = 5390, slots = 2150, extraFlakes = phoneLayout ? 3500 : 7000;
       g.instanceCount = N;
-      const j = new Float32Array(N * 4), births = new Float32Array(N * 4), launches = new Float32Array(N * 4);
+      snowfallCount = (kind) => g.instanceCount = kind === "clear" ? slots : kind === "heavy" ? N + extraFlakes : N;
+      const j = new Float32Array((N + extraFlakes) * 4), births = new Float32Array((N + extraFlakes) * 4), launches = new Float32Array((N + extraFlakes) * 4);
       for (let i = 0; i < 4810; i++) {
         j[i * 4] = rnd();
         j[i * 4 + 1] = rnd();
@@ -57930,6 +57982,10 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
         j[i * 4 + 2] = nextFlake();
         j[i * 4 + 3] = 3;
       }
+      for (let i = N; i < N + extraFlakes; i++) {
+        for (let q = 0; q < 3; q++) j[i * 4 + q] = nextFlake();
+        j[i * 4 + 3] = i % 4 ? 2 : 3;
+      }
       g.setAttribute("seed", new T.InstancedBufferAttribute(j, 4));
       const origins = new T.InstancedBufferAttribute(births, 4).setUsage(T.DynamicDrawUsage);
       const vectors = new T.InstancedBufferAttribute(launches, 4).setUsage(T.DynamicDrawUsage);
@@ -57938,7 +57994,7 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
       const p = piece(world, g, new T.ShaderMaterial({ uniforms: uni, transparent: true, depthWrite: false, side: T.FrontSide, vertexShader: `
  attribute vec4 seed,originTime,launch;
  ${snowTerrainGLSL}
- uniform float time,velocity;
+ uniform float time,velocity,snowPower;
  uniform vec3 aim,car,carVelocity,beamUp;
  ${LOW_BEAM}
  ${STREET_LAMP_GLSL}
@@ -58012,9 +58068,9 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
     float side=abs(dot(q.xz-car.xz,vec2(-aim.z,aim.x)));
     float clear=max(smoothstep(.35,1.08,forward),smoothstep(.93,1.4,side));
     clear=max(clear,1.-smoothstep(-3.9,-2.8,forward));
-    radius=.009+.018*fract(z*879.);
+    radius=(.009+.018*fract(z*879.))*(1.+.4*snowPower);
     alpha=.46*smoothstep(.0,.6,q.y-ground)*(1.-smoothstep(27.,48.,length(q-car)))*clear;
-    alpha*=1.-smoothstep(10.,16.,q.z-car.z);
+    alpha*=(1.+.55*snowPower)*(1.-smoothstep(10.,16.,q.z-car.z));
     if(nearFlake) {
       radius*=.81;
       alpha*=.76*(1.-smoothstep(6.7,10.,abs(q.x-car.x)))*
@@ -58023,7 +58079,7 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
     }
   }
   vec3 ray=q-car;float head=max(0.,dot(normalize(ray),aim));
-  illumination=vec3(.95,.83,.68)*(.19*pow(head,6.)+.81*lampPair(ray))*min(1.2,218./max(.1,dot(ray,ray)));
+  illumination=vec3(.95,.83,.68)*(vec3(1.)+headTint)*(.19*pow(head,6.)+.81*lampPair(ray))*min(1.2,218./max(.1,dot(ray,ray)));
   for(int i=0;i<6;i++){
     if(lamps[i].w<0.)continue;
     vec3 l=lamps[i].xyz-q;
@@ -60122,11 +60178,42 @@ varying vec2 v;void main(){v=uv; gl_Position=vec4(position.xy,0.,1.);}`, fragmen
         stopEntry();
         clean = true;
       }
+      let turboVoice = null, lastBoost = 0;
+      function turboSound() {
+        const { car, mode } = read();
+        const level = mode === "run" && car && tune.turbo ? car.boost || 0 : 0;
+        if (!turboVoice) {
+          if (!level || !context || !mix2) return;
+          const osc = context.createOscillator(), gain = context.createGain();
+          gain.gain.value = 0;
+          osc.type = "sine";
+          osc.connect(gain).connect(mix2);
+          osc.start();
+          turboVoice = { osc, gain };
+        }
+        const now = context.currentTime;
+        turboVoice.osc.frequency.setTargetAtTime(1700 + 4300 * level, now, 0.05);
+        turboVoice.gain.gain.setTargetAtTime(0.02 * level * level * (0.4 + tune.turbo / 160), now, 0.05);
+        if (lastBoost > 0.55 && car.gas < 0.35) {
+          const length = 0.32, noise = context.createBuffer(1, Math.ceil(context.sampleRate * length), context.sampleRate), data = noise.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length) ** 2;
+          const hiss = context.createBufferSource(), band = context.createBiquadFilter(), out = context.createGain();
+          hiss.buffer = noise;
+          band.type = "bandpass";
+          band.frequency.setValueAtTime(3600, now);
+          band.frequency.exponentialRampToValueAtTime(1300, now + length);
+          out.gain.value = 0.22;
+          hiss.connect(band).connect(out).connect(mix2);
+          hiss.start();
+          lastBoost = 0;
+        } else lastBoost = car && car.gas < 0.35 ? 0 : level;
+      }
       function sync() {
         if (!node) return;
         const { car, mode } = read();
         adjust();
         if (!last) return;
+        turboSound();
         if (mode === "audio" && preview) {
           const now = performance.now(), t = (now - since) * 1e-3;
           const ramp = Math.min(1, t * 3), phase = t % 5.8;
@@ -61392,6 +61479,8 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         resetFrames();
         runSetup = tunePanel.preset;
         setupChanged = false;
+        shiftRequest = 0;
+        driftScore.reset();
         personal();
         car = newCar(0);
         lastNote = -1;
@@ -61441,6 +61530,12 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           return;
         }
         if (mode === "tune") {
+          if (tuneFromHome) {
+            tuneFromHome = false;
+            setMode("ready");
+            get("homeTune").focus({ preventScroll: true });
+            return;
+          }
           setMode("pause");
           get("openTune").focus();
           return;
@@ -61478,6 +61573,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         }
         paintFinish();
         setMode("done");
+        driftScore.finish();
       }, introGo = function() {
         if (mode === "ready") {
           atGrid = true;
@@ -62382,6 +62478,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         const m = endless ? max(0, car.distance) : driveClamp(car.distance, 0, routeLength), vel = car.speed * 3.6;
         get("kmh").textContent = Math.round(vel);
         get("gear").textContent = car.gear < 0 ? "R" : car.gear;
+        paintMods();
         if (revArc) updateDial();
         get("elapsed").textContent = display(car.t);
         get("meters").firstChild.nodeValue = endless ? formatDistance(m) : Math.floor(m) + " ";
@@ -62455,8 +62552,13 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
             personal();
           }
         }
+        if (shiftRequest) {
+          input = { ...input, shift: shiftRequest };
+          shiftRequest = 0;
+        }
         if (mode === "run") movie.step(input);
         driveTick(input);
+        if (mode === "run") driftScore.step(car, stepSize);
         if (!endless && mode === "run" && !practice) {
           rankedRun?.checkpoint(car.distance, car.t, input);
           if (!car.crashing && !exportingMovie) sprintSplits.cross(car.distance, car.t);
@@ -62566,7 +62668,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
             draw(sat(carry / stepSize));
             dirty = false;
           }
-        } else if (mode === "ready" || returnMode === "ready" && (mode === "pause" || mode === "audio")) {
+        } else if (mode === "ready" || returnMode === "ready" && (mode === "pause" || mode === "audio" || mode === "tune")) {
           if (mode === "ready" || dirty) titleFrame(now);
         } else {
           if (mode === "ready" && (input.steer || input.handbrake || abs(car.angle) > 1e-4 || abs(car.steerInput) > 1e-4 || car.hand > 1e-4 || car.hbPhase > 0 || car.gripMotion > 1e-3)) {
@@ -62592,6 +62694,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         return {
           inscription: lastLantern ? { name: driverBook.name, language: langCode() } : null,
           tune: { ...tune },
+          extras: { ...extras },
           camera: { ...driverCamera },
           speed: { ...speedLens },
           mirrors: { ...mirrorSettings },
@@ -62600,6 +62703,10 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         };
       }, setView = function(p) {
         if (p.tune) Object.assign(tune, p.tune);
+        if (p.extras) {
+          Object.assign(extras, p.extras);
+          applyLook();
+        }
         Object.assign(driverCamera, p.camera);
         Object.assign(speedLens, p.speed);
         updateCar.setMirrors(p.mirrors.height, p.mirrors.size);
@@ -62801,7 +62908,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
       }, syncDesktopMenu = function(m) {
         languagePicker?.move(m);
         if (m !== "ready") hideQualityTip();
-        const home = m === "ready", startView = home || returnMode === "ready" && (m === "pause" || m === "audio");
+        const home = m === "ready", startView = home || returnMode === "ready" && (m === "pause" || m === "audio" || m === "tune");
         if (!startView) leaveTitle();
         if (m !== "run") closeDriveHints();
         frameDeadline = null;
@@ -63146,7 +63253,96 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
       const graphicsSelect = get("resolution");
       const opts = get("options"), panel = get("lensPanel"), seatPanel = get("seatPanel"), stepSize = 1 / 120;
       const mirrorPanel = get("mirrorPanel");
-      let runSetup = "stock", setupChanged = false;
+      let runSetup = "stock", setupChanged = false, shiftRequest = 0, tuneFromHome = false;
+      const headTints = { original: [0, 0, 0], xenon: [-0.12, 0.2, 0.62], yellow: [0.22, 0.02, -0.72], blue: [-0.45, 0.02, 1.05], red: [0.45, -0.62, -0.62] };
+      const dashTints = { original: null, blue: [0.25, 0.62, 1.7], green: [0.3, 1.5, 0.55], white: [1.1, 1.15, 1.25], red: [1.7, 0.16, 0.12], purple: [1, 0.35, 1.7] };
+      function applyLook() {
+        modLook.headTint.value = headTints[extras.lamps] ?? headTints.original;
+        modLook.fogExtra.value = extras.weather === "fog" ? 0.034 : extras.weather === "heavy" ? 8e-3 : 0;
+        modLook.snowPower.value = extras.weather === "heavy" ? 1 : 0;
+        const dash = dashTints[extras.dash];
+        modLook.dashTint.value = dash ?? [1, 1, 1];
+        modLook.dashMix.value = dash ? 1 : 0;
+        snowfallCount?.(extras.weather);
+        dirty = true;
+      }
+      const driftScore = (() => {
+        const store = "tuned.drift." + (endless ? "rally" : "sprint");
+        let total = 0, run = 0, time = 0, calm = 0, shown = "", record = 0, note = "", noteTime = 0;
+        try {
+          record = Number(localStorage.getItem(store)) || 0;
+        } catch {
+        }
+        const combo = () => Math.min(5, 1 + Math.floor(time / 1.5));
+        const pts = (n) => Math.round(n).toLocaleString("en");
+        function save() {
+          if (total <= record || exportingMovie) return;
+          record = Math.round(total);
+          try {
+            localStorage.setItem(store, String(record));
+          } catch {
+          }
+        }
+        function bank() {
+          const won = run * combo();
+          if (won >= 50) {
+            total += won;
+            note = "+" + pts(won);
+            noteTime = 1.6;
+            save();
+          }
+          run = time = calm = 0;
+        }
+        return { get total() {
+          return total;
+        }, reset() {
+          total = run = time = calm = noteTime = 0;
+          note = "";
+        }, step(c, h) {
+          if (!extras.score) return;
+          noteTime = Math.max(0, noteTime - h);
+          if (c.crashing) {
+            if (run > 0) {
+              note = "Drift lost";
+              noteTime = 1.6;
+            }
+            run = time = calm = 0;
+            return;
+          }
+          const angle = Math.abs(c.beta) * 57.3, kmh = c.speed * 3.6;
+          if (c.gear > 0 && c.u > 0 && kmh > 25 && angle > 10) {
+            run += Math.min(angle, 60) * kmh * 0.035 * h;
+            time += h;
+            calm = 0;
+          } else if (run > 0 && (calm += h) > 0.7) bank();
+        }, finish() {
+          bank();
+          if (extras.score && total > 0) get("result").textContent += "   \xB7   Drift " + pts(total);
+        }, paint() {
+          const live = run >= 50, text = !extras.score || !live && !total && !noteTime ? "" : (live ? pts(run) + "|x" + combo() : noteTime ? note + "|" : "|") + "|" + pts(total);
+          if (text === shown) return;
+          shown = text;
+          const box = get("driftBox");
+          box.hidden = !text;
+          if (!text) return;
+          const [now, times, sum] = text.split("|");
+          get("driftNow").textContent = now;
+          get("driftCombo").textContent = times;
+          get("driftTotal").textContent = "DRIFT " + sum;
+        } };
+      })();
+      let setupText = "";
+      const presetName = () => ({ stock: "Stock", drift: "Drift", fast: "Fast", custom: "Custom" })[tunePanel.preset];
+      const driveName = () => tune.awd === 0 ? "RWD" : tune.awd === 100 ? "FWD" : "AWD";
+      function paintMods() {
+        const text = [presetName(), driveName(), extras.manual ? "Manual" : "", tune.turbo ? "Turbo" : ""].filter(Boolean).join(" \xB7 ");
+        if (text !== setupText) get("setupTag").textContent = setupText = text;
+        const gauge = get("boost");
+        gauge.hidden = !tune.turbo;
+        if (tune.turbo) get("boostFill").style.transform = "scaleX(" + (car.boost || 0).toFixed(2) + ")";
+        document.body.classList.toggle("manualGears", extras.manual);
+        driftScore.paint();
+      }
       const tuning = (m) => m === "tune" || m === "audio" || m === "lens" || m === "seat" || m === "mirrors";
       let mode = "ready", returnMode = "ready", car, clockLast = 0, carry = 0, practice = false, assisted = true, showHUD = launch?.hud ?? true;
       const lifetime = new AbortController();
@@ -63200,8 +63396,8 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
       const tunePanel = (() => {
         const presets = {
           stock: tuneStock,
-          drift: { power: 160, top: 160, mass: 1350, front: 108, rear: 90, brakes: 110, gears: 100, upshift: 5900, shift: 0.35 },
-          fast: { power: 190, top: 200, mass: 1300, front: 125, rear: 130, brakes: 140, gears: 108, upshift: 5800, shift: 0.3 }
+          drift: { power: 160, top: 160, mass: 1350, front: 108, rear: 90, brakes: 110, gears: 100, upshift: 5900, shift: 0.35, turbo: 25, awd: 0 },
+          fast: { power: 190, top: 200, mass: 1300, front: 125, rear: 130, brakes: 140, gears: 108, upshift: 5800, shift: 0.3, turbo: 35, awd: 45 }
         };
         const root = document.getElementById("tunePanel"), inputs = [...root.querySelectorAll("input")];
         const store = "minus34.tuned.v1";
@@ -63213,10 +63409,21 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           }
           return out;
         };
+        const segments = [...root.querySelectorAll("[data-extra],[data-tune]")];
+        const validExtras = (o) => {
+          const out = { ...extraStock };
+          for (const b of segments) {
+            const k = b.dataset.extra;
+            if (k && String(o?.[k]) === b.value) out[k] = o[k];
+          }
+          return out;
+        };
         let preset = "stock", custom = { ...tuneStock };
         try {
           const saved = JSON.parse(localStorage.getItem(store));
           custom = valid(saved?.custom);
+          if ([0, 45, 100].includes(saved?.custom?.awd)) custom.awd = saved.custom.awd;
+          Object.assign(extras, validExtras(saved?.extras));
           if (saved?.preset === "custom" || Object.hasOwn(presets, saved?.preset)) preset = saved.preset;
         } catch {
         }
@@ -63228,6 +63435,8 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
             f.previousElementSibling.lastElementChild.textContent = f.name === "shift" ? tune.shift.toFixed(2) + " s" : tune[f.name] + f.dataset.unit;
           }
           for (const b of root.querySelectorAll("[data-preset]")) b.setAttribute("aria-pressed", String(b.dataset.preset === preset));
+          for (const b of segments) b.setAttribute("aria-pressed", String(b.value === String(b.dataset.extra ? extras[b.dataset.extra] : tune[b.dataset.tune])));
+          get("homeTuneState").textContent = presetName();
           const moving = !!car && car.distance > 0 && returnMode !== "ready";
           document.getElementById("tuneNote").textContent = setupChanged ? "Setup changed during this run, so it won't count as a best time. Restart to set a record." : moving ? "Changing anything now means this run won't count as a best time." : "Best times are saved separately for each preset.";
         }
@@ -63240,7 +63449,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
             personal();
           }
           try {
-            localStorage.setItem(store, JSON.stringify({ preset, custom }));
+            localStorage.setItem(store, JSON.stringify({ preset, custom, extras }));
           } catch {
           }
           dirty = true;
@@ -63251,6 +63460,28 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           preset = b.dataset.preset;
           Object.assign(tune, preset === "custom" ? custom : presets[preset]);
           changed();
+        };
+        function store2() {
+          try {
+            localStorage.setItem(store, JSON.stringify({ preset, custom, extras }));
+          } catch {
+          }
+        }
+        for (const b of segments) b.onclick = () => {
+          if (b.dataset.tune) {
+            if (tune[b.dataset.tune] === +b.value) return;
+            tune[b.dataset.tune] = +b.value;
+            preset = "custom";
+            custom = { ...tune };
+            changed();
+            return;
+          }
+          const k = b.dataset.extra;
+          extras[k] = b.value === "true" ? true : b.value === "false" ? false : b.value;
+          applyLook();
+          store2();
+          movie.changed();
+          paint();
         };
         for (const f of inputs) f.oninput = () => {
           tune[f.name] = +f.value;
@@ -63271,6 +63502,19 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         } };
       })();
       runSetup = tunePanel.preset;
+      get("homeTuneState").textContent = presetName();
+      get("homeTune").onclick = () => {
+        if (mode !== "ready") return;
+        tuneFromHome = true;
+        returnMode = "ready";
+        setMode("tune");
+        tunePanel.show();
+      };
+      for (const [id, way] of [["gearUp", 1], ["gearDown", -1]]) get(id).onpointerdown = (e) => {
+        e.preventDefault();
+        if (mode === "run") shiftRequest = way;
+      };
+      applyLook();
       const audioDrive = inCarAudio(() => ({ mode, car }), flash);
       let enteringRace = false;
       const raceLabel = () => unitText(routeLength / 1e3, "\u043A\u043C");
@@ -63526,6 +63770,11 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         if (e.target.tagName === "BUTTON" && (key === "Enter" || key === "Space")) return;
         if (drivingCodes.includes(key) || key === "Escape" || key === "Enter") e.preventDefault();
         if (e.repeat || desktopPad?.active && drivingCodes.includes(key)) return;
+        if (mode === "run" && extras.manual && (key === "KeyX" || key === "KeyZ")) {
+          e.preventDefault();
+          shiftRequest = key === "KeyX" ? 1 : -1;
+          return;
+        }
         if (key === "KeyV" && !tuning(mode)) {
           e.preventDefault();
           movie.toggle();
