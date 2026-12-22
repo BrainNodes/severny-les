@@ -47421,9 +47421,10 @@ float winterPCF(vec4 pos,vec4 rect,float strength) {
   vis+=texture(winterDepth,vec3(uv+vec2(-.28,.76)*texel,z));
   return 1.-strength*(1.-vis*.25)*(1.-smoothstep(.83,1.,edge));
 }
+float sunSeen=1.;
 float sunShade(vec3 p,vec3 n) {
   if(shadowOn<.5||sunOn<.5)return 1.;
-  return winterPCF(beamClip*vec4(p+n*.07,1.),vec4(0.,0.,beamSpan,beamSpan),1.);
+  return sunSeen=winterPCF(beamClip*vec4(p+n*.07,1.),vec4(0.,0.,beamSpan,beamSpan),1.);
 }
 float headShadow(vec3 p,vec3 n) {
   if(shadowOn<.5||sunOn>.5) return 1.;
@@ -48590,7 +48591,7 @@ float lampShadow(int i,vec3 p,vec3 n) {
           vec3 col=albedo * vShade * winterLight(vSurface,n);
           if(sunOn>.5){
             vec3 away=normalize(vSurface-cameraPosition);
-            col+=albedo*vShade*sunLight*(.12+.9*pow(max(0.,dot(away,sunDir)),4.))*sunShade(vSurface,n)*${barkMode ? "0." : "1."};
+            col+=albedo*vShade*sunLight*(.12+.9*pow(max(0.,dot(away,sunDir)),4.))*sunSeen*${barkMode ? "0." : "1."};
             col*=mix(.62,1.,smoothstep(0.,5.5,vSurface.y-car.y+1.));
           }
           // Pass the last rows of treetops into the same mist as the sky.
@@ -58044,7 +58045,7 @@ void main(){
  vec3 f0=mix(vec3(.04),base,metal);
  vec3 f=f0+(max(vec3(1.-rough),f0)-f0)*fres;
  float gloss=mix(320.,6.,sqrt(rough));
- float shade=sunShade(P,n);
+ float shade=sunSeen;
  vec3 h=normalize(e+sunDir);
  vec3 spec=sunLight*shade*pow(max(0.,dot(n,h)),gloss)*(.12+gloss*.028)*step(0.,dot(n,sunDir));
  for(int i=0;i<6;i++){if(lamps[i].w<0.)continue;vec3 v=lamps[i].xyz-P;float d2=dot(v,v);vec3 hh=normalize(e+v*inversesqrt(d2));spec+=lampSurfaceColor(lamps[i].w)*pow(max(0.,dot(n,hh)),gloss)*(.10+gloss*.02)*min(1.,70./(d2+4.));}
@@ -58401,7 +58402,7 @@ void main(){
  vec3 n=normalize(vec3(.25*c,1.,.25*s));
  L=winterLight(root.xyz+vec3(0.,.25*size,0.),n);
  vec3 e=normalize(P-cameraPosition);
- S=sunLight*pow(max(0.,dot(e,sunDir)),3.)*sunShade(root.xyz+vec3(0.,.3,0.),n);
+ S=sunLight*pow(max(0.,dot(e,sunDir)),3.)*sunSeen;
  T0=vec2(rise,fract(seed*91.3));
  gl_Position=size<.02?vec4(3.,3.,3.,1.):projectionMatrix*viewMatrix*vec4(P,1.);
 }`, fragmentShader: WORLD_LIGHT + `
