@@ -1822,8 +1822,9 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
  .north.drive #note.sprintNote{top:calc(var(--track-top) + 63px)}
 }
 
-#tunePanel{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));background:#040609a3;touch-action:pan-y}
-#tunePanel .tuneCard{width:min(620px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:16px 20px;border:1px solid #fff2;border-radius:17px;background:linear-gradient(120deg,#1d2025,#0c1016);color:#f8f6f1}
+#tunePanel{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));place-items:center end;background:linear-gradient(90deg,transparent 40%,#040609a3);touch-action:pan-y}
+@media(orientation:portrait){#tunePanel .tuneCard{width:100%!important}#tunePanel{place-items:end center;background:linear-gradient(transparent 40%,#040609a3)}#tunePanel .tuneCard{max-height:54dvh!important}}
+#tunePanel .tuneCard{width:min(420px,52%);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:16px 20px;border:1px solid #fff2;border-radius:17px;background:linear-gradient(120deg,#1d2025,#0c1016);color:#f8f6f1}
 #tunePanel header{display:flex;align-items:center;justify-content:space-between;font-size:18px;margin-bottom:10px}
 #tunePanel #closeTune{width:44px;height:44px;padding:0;margin:-6px -10px -6px 0;border:0;background:none}
 #tunePanel .tunePresets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
@@ -1835,7 +1836,13 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
 #tunePanel input{display:block;width:100%;height:30px;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y;background:linear-gradient(90deg,#ffb778 var(--level),#ffffff36 var(--level)) center/100% 3px no-repeat}
 #tunePanel input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#ffedd9}
 #tunePanel input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#ffedd9}
-#tunePanel .tuneSegs{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #fff2}
+#tunePanel .tuneSegs{display:grid;gap:10px;}
+#tunePanel .tuneSegs.line{margin-top:12px;padding-top:12px;border-top:1px solid #fff2}
+#tunePanel .tuneTabs{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:14px;border-bottom:1px solid #fff2}
+#tunePanel .tuneTabs button{min-height:44px;border:0;border-radius:0;background:none;font-size:15px;color:#b9bdc6;border-bottom:2px solid transparent;touch-action:manipulation}
+#tunePanel .tuneTabs button[aria-pressed=true]{color:#fff;border-color:var(--accent)}
+#tunePanel [data-page]{display:none}
+#tunePanel [data-open=car] [data-page=car],#tunePanel [data-open=world] [data-page=world]{display:grid}#tunePanel [data-open=setup] [data-page=setup]{display:block}
 #tunePanel .tuneSeg>span{display:block;font-size:14px;margin-bottom:5px}
 #tunePanel .tuneSeg>div{display:flex;flex-wrap:wrap;gap:6px}
 #tunePanel .tuneSeg button{flex:1 1 auto;min-height:40px;min-width:62px;padding:0 10px;font-size:13px;touch-action:manipulation}
@@ -1851,10 +1858,14 @@ body.home:not(.driverPage) #homeTune{display:inline-flex}
 #driftBox span{font-size:12px;letter-spacing:.1em;color:#e3e6ea}
 #boost{order:3;width:62px}#boost span{display:block;font-size:10px;letter-spacing:.14em;color:#e3e6ea;margin-bottom:4px;text-shadow:var(--shade)}
 #boost div{height:5px;border-radius:3px;background:#ffffff38;overflow:hidden}#boostFill{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
-#gearPad{display:none;position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right));top:47%;transform:translateY(-50%);flex-direction:column;gap:10px}
+#viewButton{display:none;position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right));top:62px;width:44px;height:44px;padding:0;border-radius:50%;background:#080b1088;border-color:#ffffff35;touch-action:manipulation}
+body.drive #viewButton{display:flex}body.clean #viewButton{display:none}
+html:not(.handheld) #viewButton{top:84px;right:30px}
+#gearPad{display:none;position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right));top:49%;transform:translateY(-50%);flex-direction:column;gap:10px}
 #gearPad button{width:56px;height:52px;padding:0;border-radius:14px;background:#14191ea8;border-color:#e8f2ff50}#gearPad button:active{background:#ffc58dea;color:#120e09}
 .handheld body.drive.manualGears #gearPad{display:flex}
 body.clean #driftBox,body.clean #setupTag{display:none}
+#originalCredit{display:block;grid-column:1/-1;margin-top:12px;text-align:center;font-size:12px;color:#a9aeb8;text-decoration:none}
 #tuneNote{margin:10px 0 0;font-size:12px;color:#b9bdc6}
 </style>
 </head>
@@ -2277,7 +2288,7 @@ const phoneText={
 <button id="movieAgain" class="primary" hidden>Повторить экспорт</button><button id="movieClose">Закрыть</button></div>
 </dialog>
 <div id="actions"><button id="movie" aria-keyshortcuts="V" title="Записать заезд · V"><i aria-hidden="true"></i><span id="movieText" class="btnLabel">Записать заезд</span><kbd class="btnLabel">V</kbd></button><button id="motor" title="Звук · M" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M11 4 5.8 9H2.5v6h3.3l5.2 5Z"/><path id="motorWave" d="M15 8.5a5 5 0 0 1 0 7M18 5a9.5 9.5 0 0 1 0 14"/><path id="motorMute" d="m15 9 6 6m0-6-6 6"/></svg></button>
-<a id="authorProfile" href="https://www.instagram.com/mamon.xx" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="Instagram · mamon.xx" title="Instagram · mamon.xx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.4"/><circle cx="12" cy="12" r="4.45"/><circle cx="17.63" cy="6.45" r="1.16" fill="currentColor" stroke="none"/></svg><span>mamon.xx</span></a>
+<a id="authorProfile" href="https://www.instagram.com/yesh_fricky__" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="Instagram · yesh_fricky__" title="Instagram · yesh_fricky__"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.4"/><circle cx="12" cy="12" r="4.45"/><circle cx="17.63" cy="6.45" r="1.16" fill="currentColor" stroke="none"/></svg><span>yesh_fricky__</span></a>
 <button id="options" aria-label="Пауза и настройки" title="Пауза и настройки · Esc"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h14"/></svg><span class="btnLabel">Управление</span></button>
 <button id="full" aria-label="Во весь экран" title="Во весь экран · L"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
 <section id="intro">
@@ -2309,7 +2320,8 @@ const phoneText={
 <div><button data-key="KeyA" aria-label="Влево"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-key="KeyD" aria-label="Вправо"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div><button data-key="Space">Ручник</button><button data-key="KeyS">Тормоз</button><button data-key="KeyW">Газ</button></div>
 </div>
-<button id="homeTune" lang="en" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 5v4M9 15v4"/></svg>Tuning<span id="homeTuneState">Stock</span></button>
+<button id="homeTune" lang="en" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 5v4M9 15v4"/></svg>Garage<span id="homeTuneState">Stock</span></button>
+<button id="viewButton" aria-label="Change camera" title="Change camera · C"><svg viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></button>
 <div id="gearPad" dir="ltr"><button id="gearUp" aria-label="Shift up"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="gearDown" aria-label="Shift down"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
 <div id="toast" hidden></div>
 <section id="audioPanel" role="dialog" aria-modal="true" aria-labelledby="audioTitle" hidden>
@@ -2425,10 +2437,10 @@ const phoneText={
  </div>
  <div class="row"><button id="resetSeat" title="Вернуть начальные настройки посадки и объектива">Сбросить</button><button id="closeSeat" class="primary">Готово <kbd>Esc</kbd></button></div>
 </section>
-<section id="tunePanel" lang="en" dir="ltr" role="dialog" aria-modal="true" aria-labelledby="tuneTitle" hidden><div class="tuneCard">
-<header><strong id="tuneTitle">Tuning</strong><button id="closeTune" aria-label="Close tuning"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
-<div class="tunePresets" role="group" aria-label="Preset"><button data-preset="stock">Stock</button><button data-preset="drift">Drift</button><button data-preset="fast">Fast</button><button data-preset="custom">Custom</button></div>
-<div class="tuneGrid"><div class="tuneRow"><label for="tune-power">Power<output for="tune-power"></output></label><input id="tune-power" name="power" type="range" min="50" max="250" step="5" data-unit="%"></div><div class="tuneRow"><label for="tune-top">Top speed<output for="tune-top"></output></label><input id="tune-top" name="top" type="range" min="100" max="260" step="5" data-unit=" km/h"></div><div class="tuneRow"><label for="tune-mass">Weight<output for="tune-mass"></output></label><input id="tune-mass" name="mass" type="range" min="900" max="2000" step="5" data-unit=" kg"></div><div class="tuneRow"><label for="tune-front">Front grip<output for="tune-front"></output></label><input id="tune-front" name="front" type="range" min="60" max="160" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-rear">Rear grip<output for="tune-rear"></output></label><input id="tune-rear" name="rear" type="range" min="60" max="160" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-brakes">Brakes<output for="tune-brakes"></output></label><input id="tune-brakes" name="brakes" type="range" min="50" max="200" step="5" data-unit="%"></div><div class="tuneRow"><label for="tune-gears">Gear length<output for="tune-gears"></output></label><input id="tune-gears" name="gears" type="range" min="80" max="130" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-upshift">Upshift point<output for="tune-upshift"></output></label><input id="tune-upshift" name="upshift" type="range" min="4000" max="6400" step="50" data-unit=" rpm"></div><div class="tuneRow"><label for="tune-shift">Shift time<output for="tune-shift"></output></label><input id="tune-shift" name="shift" type="range" min="0.15" max="0.8" step="0.01" data-unit=" s"></div><div class="tuneRow"><label for="tune-turbo">Turbo boost<output for="tune-turbo"></output></label><input id="tune-turbo" name="turbo" type="range" min="0" max="100" step="5" data-unit="%"></div></div><div class="tuneSegs"><div class="tuneSeg"><span>Driven wheels</span><div role="group" aria-label="Driven wheels"><button data-tune="awd" value="0">Rear</button><button data-tune="awd" value="45">All</button><button data-tune="awd" value="100">Front</button></div></div><div class="tuneSeg"><span>Gearbox</span><div role="group" aria-label="Gearbox"><button data-extra="manual" value="false">Automatic</button><button data-extra="manual" value="true">Manual</button></div></div><div class="tuneSeg"><span>Weather</span><div role="group" aria-label="Weather"><button data-extra="weather" value="original">Original</button><button data-extra="weather" value="clear">Clear</button><button data-extra="weather" value="heavy">Heavy snow</button><button data-extra="weather" value="fog">Fog</button></div></div><div class="tuneSeg"><span>Headlights</span><div role="group" aria-label="Headlights"><button data-extra="lamps" value="original">Original</button><button data-extra="lamps" value="xenon">Xenon</button><button data-extra="lamps" value="yellow">Yellow</button><button data-extra="lamps" value="blue">Blue</button><button data-extra="lamps" value="red">Red</button></div></div><div class="tuneSeg"><span>Dashboard</span><div role="group" aria-label="Dashboard"><button data-extra="dash" value="original">Original</button><button data-extra="dash" value="blue">Blue</button><button data-extra="dash" value="green">Green</button><button data-extra="dash" value="white">White</button><button data-extra="dash" value="red">Red</button><button data-extra="dash" value="purple">Purple</button></div></div><div class="tuneSeg"><span>Drift score</span><div role="group" aria-label="Drift score"><button data-extra="score" value="true">On</button><button data-extra="score" value="false">Off</button></div></div></div><p id="tuneNote"></p></div></section>
+<section id="tunePanel" lang="en" dir="ltr" role="dialog" aria-modal="true" aria-labelledby="tuneTitle" hidden><div class="tuneCard" data-open="car">
+<header><strong id="tuneTitle">Garage</strong><button id="closeTune" aria-label="Close garage"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
+<div class="tuneTabs" role="group" aria-label="Section"><button data-tab="car" aria-pressed="true">Car</button><button data-tab="world" aria-pressed="false">World</button><button data-tab="setup" aria-pressed="false">Tuning</button></div><div class="tuneSegs" data-page="car"><div class="tuneSeg"><span>Car</span><div role="group" aria-label="Car"><button data-extra="car" value="saloon">Saloon</button><button data-extra="car" value="rally">80s Rally</button><button data-extra="car" value="hatch">Hatchback</button><button data-extra="car" value="coupe">Sports coupe</button></div></div><div class="tuneSeg"><span>Paint</span><div role="group" aria-label="Paint"><button data-extra="paint" value="red">Red</button><button data-extra="paint" value="blue">Blue</button><button data-extra="paint" value="white">White</button><button data-extra="paint" value="black">Black</button><button data-extra="paint" value="yellow">Yellow</button><button data-extra="paint" value="green">Green</button><button data-extra="paint" value="orange">Orange</button><button data-extra="paint" value="purple">Purple</button></div></div><div class="tuneSeg"><span>Camera</span><div role="group" aria-label="Camera"><button data-extra="view" value="driver">Driver</button><button data-extra="view" value="bonnet">Bonnet</button><button data-extra="view" value="bumper">Bumper</button><button data-extra="view" value="chase">Chase</button><button data-extra="view" value="far">Far chase</button></div></div><div class="tuneSeg"><span>Headlights</span><div role="group" aria-label="Headlights"><button data-extra="lamps" value="original">Original</button><button data-extra="lamps" value="xenon">Xenon</button><button data-extra="lamps" value="yellow">Yellow</button><button data-extra="lamps" value="blue">Blue</button><button data-extra="lamps" value="red">Red</button></div></div><div class="tuneSeg"><span>Dashboard</span><div role="group" aria-label="Dashboard"><button data-extra="dash" value="original">Original</button><button data-extra="dash" value="blue">Blue</button><button data-extra="dash" value="green">Green</button><button data-extra="dash" value="white">White</button><button data-extra="dash" value="red">Red</button><button data-extra="dash" value="purple">Purple</button></div></div></div><div class="tuneSegs" data-page="world"><div class="tuneSeg"><span>Time of day</span><div role="group" aria-label="Time of day"><button data-extra="time" value="morning">Morning</button><button data-extra="time" value="noon">Noon</button><button data-extra="time" value="evening">Evening</button><button data-extra="time" value="night">Night</button></div></div><div class="tuneSeg"><span>Season</span><div role="group" aria-label="Season"><button data-extra="season" value="winter">Winter</button><button data-extra="season" value="spring">Spring</button><button data-extra="season" value="summer">Summer</button><button data-extra="season" value="autumn">Autumn</button></div></div><div class="tuneSeg"><span>Weather</span><div role="group" aria-label="Weather"><button data-extra="weather" value="original">Normal</button><button data-extra="weather" value="clear">Clear</button><button data-extra="weather" value="rain">Rain</button><button data-extra="weather" value="heavy">Heavy snow</button><button data-extra="weather" value="fog">Fog</button></div></div></div><div data-page="setup"><div class="tunePresets" role="group" aria-label="Preset"><button data-preset="stock">Stock</button><button data-preset="drift">Drift</button><button data-preset="fast">Fast</button><button data-preset="custom">Custom</button></div>
+<div class="tuneGrid"><div class="tuneRow"><label for="tune-power">Power<output for="tune-power"></output></label><input id="tune-power" name="power" type="range" min="50" max="250" step="5" data-unit="%"></div><div class="tuneRow"><label for="tune-top">Top speed<output for="tune-top"></output></label><input id="tune-top" name="top" type="range" min="100" max="260" step="5" data-unit=" km/h"></div><div class="tuneRow"><label for="tune-mass">Weight<output for="tune-mass"></output></label><input id="tune-mass" name="mass" type="range" min="900" max="2000" step="5" data-unit=" kg"></div><div class="tuneRow"><label for="tune-front">Front grip<output for="tune-front"></output></label><input id="tune-front" name="front" type="range" min="60" max="160" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-rear">Rear grip<output for="tune-rear"></output></label><input id="tune-rear" name="rear" type="range" min="60" max="160" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-brakes">Brakes<output for="tune-brakes"></output></label><input id="tune-brakes" name="brakes" type="range" min="50" max="200" step="5" data-unit="%"></div><div class="tuneRow"><label for="tune-gears">Gear length<output for="tune-gears"></output></label><input id="tune-gears" name="gears" type="range" min="80" max="130" step="1" data-unit="%"></div><div class="tuneRow"><label for="tune-upshift">Upshift point<output for="tune-upshift"></output></label><input id="tune-upshift" name="upshift" type="range" min="4000" max="6400" step="50" data-unit=" rpm"></div><div class="tuneRow"><label for="tune-shift">Shift time<output for="tune-shift"></output></label><input id="tune-shift" name="shift" type="range" min="0.15" max="0.8" step="0.01" data-unit=" s"></div><div class="tuneRow"><label for="tune-turbo">Turbo boost<output for="tune-turbo"></output></label><input id="tune-turbo" name="turbo" type="range" min="0" max="100" step="5" data-unit="%"></div></div><div class="tuneSegs line"><div class="tuneSeg"><span>Driven wheels</span><div role="group" aria-label="Driven wheels"><button data-tune="awd" value="0">Rear</button><button data-tune="awd" value="45">All</button><button data-tune="awd" value="100">Front</button></div></div><div class="tuneSeg"><span>Gearbox</span><div role="group" aria-label="Gearbox"><button data-extra="manual" value="false">Automatic</button><button data-extra="manual" value="true">Manual</button></div></div><div class="tuneSeg"><span>Drift score</span><div role="group" aria-label="Drift score"><button data-extra="score" value="true">On</button><button data-extra="score" value="false">Off</button></div></div></div></div><p id="tuneNote"></p></div></section>
 <section id="lensPanel" aria-label="Оптика" hidden>
  <div class="topline"><strong>Оптика</strong><button id="closeLens" title="Закрыть" aria-label="Закрыть настройки"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
  <div id="sliders">
@@ -47367,7 +47379,11 @@ void main() {
   var initialDOM = Array.from(document.body.children).filter((el) => el.localName !== "script").map((el) => el.cloneNode(true));
   function mountDrive(launch = null) {
     let snowfallCount = null;
-    const modLook = { headTint: { value: [0, 0, 0] }, fogExtra: { value: 0 }, snowPower: { value: 0 }, dashTint: { value: [1, 1, 1] }, dashMix: { value: 0 } };
+    const modLook = { headTint: { value: [0, 0, 0] }, fogExtra: { value: 0 }, snowPower: { value: 0 }, dashTint: { value: [1, 1, 1] }, dashMix: { value: 0 },
+      sunLight: { value: [0, 0, 0] }, dayLight: { value: [0, 0, 0] }, sunDir: { value: [0, 1, 0] }, airDay: { value: [0, 0, 0] }, skyTop: { value: [0, 0, 0] },
+      groundMix: { value: 0 }, roadTone: { value: [0, 0, 0] }, grassTone: { value: [0, 0, 0] }, leafTone: { value: [0, 0, 0] }, autumn: { value: 0 },
+      flakeTint: { value: [1, 1, 1] }, flakeSize: { value: 1 }, rainMode: { value: 0 }, sprayTint: { value: [1, 1, 1] },
+      paint: { value: [0.6, 0.02, 0.02] }, brakeGlow: { value: 0 }, lampsOff: false, forceDriver: false, showroom: false };
     const phoneLayout = document.documentElement.classList.contains("handheld");
     const graphicsVariant = new URLSearchParams(location.search).get("detail");
     const lightPhone = phoneLayout && graphicsVariant !== "full";
@@ -48181,7 +48197,7 @@ float lampShadow(int i,vec3 p,vec3 n) {
         edit.querySelector("bdi").textContent = driverBook.name || tr("\u0413\u043E\u0441\u0442\u044C");
         edit.title = tr("\u0421\u043C\u0435\u043D\u0438\u0442\u044C \u0438\u043C\u044F \u0438\u043B\u0438 \u0441\u0442\u0440\u0430\u043D\u0443");
         edit.setAttribute("aria-label", edit.textContent.trim() + " \xB7 " + edit.title);
-        rank.querySelector("span").textContent = get("recordsTitle").textContent = tr("\u0422\u0430\u0431\u043B\u0438\u0446\u0430 \u0440\u0435\u043A\u043E\u0440\u0434\u043E\u0432");
+        rank.querySelector("span").textContent = get("recordsTitle").textContent = "My records";
         get("nameTitle").textContent = tr("\u041A\u0430\u043A \u0442\u0435\u0431\u044F \u043D\u0430\u0437\u044B\u0432\u0430\u0442\u044C?");
         get("nameHint").textContent = tr("\u0412 \u0442\u0430\u0431\u043B\u0438\u0446\u0435 \u0440\u0435\u043A\u043E\u0440\u0434\u043E\u0432 \u2014 \u0442\u0432\u043E\u0451 \u043B\u0443\u0447\u0448\u0435\u0435 \u0432\u0440\u0435\u043C\u044F \u0432 \u0441\u043F\u0440\u0438\u043D\u0442\u0435 \u0438 \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0430\u044F \u0434\u0438\u0441\u0442\u0430\u043D\u0446\u0438\u044F \u0432 \u0431\u0435\u0441\u043A\u043E\u043D\u0435\u0447\u043D\u043E\u043C \u0440\u0430\u043B\u043B\u0438.");
         field.placeholder = tr("\u0418\u043C\u044F \u0438\u043B\u0438 \u043D\u0438\u043A");
@@ -48518,12 +48534,18 @@ float lampShadow(int i,vec3 p,vec3 n) {
           ${barkMode ? `
           vec3 base=sampleTree.rgb;
           float snowCover = smoothstep(.54,.91,n.y + .44*(base.g-.37));
-          base=mix(base,vec3(.85,.87,.9),snowCover);
+          base=mix(base,vec3(.85,.87,.9),snowCover*(1.-groundMix));
           ` : `
           if(sampleTree.a<0.37) discard;
           vec3 base=sampleTree.rgb/max(.001,sampleTree.a);
           n=normalize(n+vec3(0.,max(.0,base.g-.27)*.62,0.));
           `}
+          ${barkMode ? "" : `if(groundMix>0.){
+            float tone=dot(base,vec3(.3,.5,.2));
+            float pick=fract(sin(dot(floor(vSurface.xz/7.),vec2(12.9898,78.233)))*43758.5453);
+            vec3 leaf=mix(leafTone,mix(vec3(.80,.62,.16),vec3(.72,.26,.12),pick),autumn*step(.3,pick));
+            base=mix(base,leaf*(.45+.95*tone),groundMix);
+          }`}
           vec3 albedo=base*base;
           vec3 col=albedo * vShade * winterLight(vSurface,n);
           // Pass the last rows of treetops into the same mist as the sky.
@@ -49668,6 +49690,7 @@ float lampShadow(int i,vec3 p,vec3 n) {
       if(fogLimit<50.){
         float rut=1.-smoothstep(.10,.34,abs(abs(vRoadData.x-vRoadData.z)-.783));
         vec3 base=vec3(.82,.84,.86)*(1.-.18*rut)*(1.-.6*smoothstep(1.,6.,vRoadData.y-vGlade));
+        base=mix(base,mix(roadTone,grassTone,smoothstep(-.25,.35,vRoadData.y)),groundMix);
         vec3 lit=winterLight(P,N)*base;
         gl_FragColor=vec4(winterFog(lit,P),1.);
         #include <colorspace_fragment>
@@ -49714,6 +49737,12 @@ float lampShadow(int i,vec3 p,vec3 n) {
       float powderTone=1.+(.072+.094*bank)*crust.b+.15*lumps.b+.085*fine.b;
       float slopeAO=1.-.33*clamp(1.-N.y,0.,1.);
       base*=powderTone*slopeAO*(1.-woodsAO-groundAO);
+      if(groundMix>0.){
+        vec3 track=roadTone*(1.+.55*crust.b+.7*fine.b+.25*lumps.b)*(1.-.30*pressure);
+        vec3 turf=grassTone*(1.+1.15*crust.b+1.25*fine.b+.8*lumps.b);
+        turf=mix(turf,leafTone*leafTone*.8,autumn*smoothstep(.12,.3,fine.a+.5*crust.a));
+        base=mix(base,mix(track,turf,smoothstep(-.3,.3,shoulder+.7*crust.b)),groundMix);
+      }
       vec2 roughness=(.088+.23*foot+.043*forest)*crust.rg+
                      (.082+.093*foot)*fine.rg+.085*lumps.rg;
       roughness.x+=fade*scuff.r*(.085+.15*pressure);
@@ -49741,7 +49770,7 @@ float lampShadow(int i,vec3 p,vec3 n) {
         shine+=pow(angle,62.)*min(1.,132./len2)*(1.-smoothstep(230.,1250.,len2));
       }
       float micro=smoothstep(.32,.498,fine.a)*smoothstep(.10,.36,crust.b);
-      lit*=1.+(.042+.28*pressure)*shine+micro*.33;
+      lit*=1.+(.042+.28*pressure)*shine+micro*.33*(1.-groundMix);
       ${lastLantern ? `      if(lanternArc.w>0.){
         float arc=clamp(-P.z-lanternArc.x,0.,lanternArc.z)*lanternArc.w;
         float sky=sin(arc);
@@ -49749,7 +49778,7 @@ float lampShadow(int i,vec3 p,vec3 n) {
         float bendLight=sky*(.18+.82*sky);
         lit+=base*vec3(.132,.162,.204)*bendLight*(.34+.66*lane);
       }` : ""}
-      lit=driftOverRoad(lit,P);
+      if(groundMix<.5)lit=driftOverRoad(lit,P);
 #ifdef WAVE_HORIZON
       float outer=smoothstep(65.,94.,abs(vRoadData.x));
       vec3 fogPoint=mix(P,rimPoint,outer);
@@ -51671,7 +51700,8 @@ vec3 lanternProject(vec3 p){
     }
     const LOW_BEAM = `
  uniform highp sampler2D beamMap;
- uniform vec3 headTint;
+ uniform vec3 headTint,sunLight,dayLight,sunDir,airDay,skyTop,roadTone,grassTone,leafTone;
+ uniform float groundMix,autumn;
  float lampPair(vec3 d){
    float f=dot(aim,d);
    if(f<=.35)return 0.;
@@ -51743,6 +51773,7 @@ vec3 winterLightingParts(vec3 p,vec3 n,float beamThrough,float air,out float dir
    light+=k*lampSurfaceColor(L.w);
  }
  ${lastLantern ? "if(wordCenter.w>0.)light+=lightFromWords(p,n,air);" : ""}
+ light+=sunLight*mix(max(0.,dot(n,sunDir)),.6,air)+dayLight*(.62+.38*n.y);
  return light;
 }
 vec3 winterIncident(vec3 p,vec3 n,float beamThrough,float air) {
@@ -51842,7 +51873,7 @@ vec3 winterFog(vec3 c,vec3 p) {
  float len=length(ray); vec3 r=ray/max(.001,len);
  float scatter=max(0.,dot(aim,r));
  vec3 haze=vec3(.028,.026,.023)*pow(scatter,34.)*(1.-exp(-len*.044));
- haze+=fogExtra*(vec3(1.)+headTint)*vec3(1.3,1.15,1.)*(.012+pow(scatter,7.)*.55)*(1.-exp(-len*.07));
+ haze+=max(0.,fogExtra)*(vec3(1.)+headTint)*vec3(1.3,1.15,1.)*(.012+pow(scatter,7.)*.55)*(1.-exp(-len*.07));
  for(int i=0;i<6;i++)haze+=fogAtLamp(i,r,len);
  ${lastLantern ? "if(wordCenter.w>0.)haze+=mistAtWords(r,len);" : ""}
  // Converge to a single, almost black air colour on the trees, snow
@@ -51851,9 +51882,12 @@ vec3 winterFog(vec3 c,vec3 p) {
  float through=transmittance(len);
  float low=1.-smoothstep(-.035,.225,r.y);
  vec3 air=vec3(.00020,.00029,.00044)+clearing*low*vec3(.00155,.00185,.00215);
+ air+=mix(airDay,skyTop,smoothstep(-.01,.42,r.y));
+ float toSun=max(0.,dot(r,sunDir));
+ air+=sunLight*(.10*pow(toSun,6.)+.30*pow(toSun,60.)+3.*smoothstep(.9992,.9996,toSun));
  return c*through+haze+air*(1.-through);
 }`;
-    const lightUniforms = { headTint: modLook.headTint, fogExtra: modLook.fogExtra, beamMap: { value: reflectorMap() }, clearing: { value: 0 }, airTime: { value: 0 }, fogLimit: { value: 109 }, car: { value: V() }, aim: { value: V() }, beamUp: { value: V(0, 1, 0) }, lamps: { value: Array.from({ length: 6 }, () => new T.Vector4()) }, skyGlow: { value: 1 } };
+    const lightUniforms = { sunLight: modLook.sunLight, dayLight: modLook.dayLight, sunDir: modLook.sunDir, airDay: modLook.airDay, skyTop: modLook.skyTop, groundMix: modLook.groundMix, roadTone: modLook.roadTone, grassTone: modLook.grassTone, leafTone: modLook.leafTone, autumn: modLook.autumn, headTint: modLook.headTint, fogExtra: modLook.fogExtra, beamMap: { value: reflectorMap() }, clearing: { value: 0 }, airTime: { value: 0 }, fogLimit: { value: 109 }, car: { value: V() }, aim: { value: V() }, beamUp: { value: V(0, 1, 0) }, lamps: { value: Array.from({ length: 6 }, () => new T.Vector4()) }, skyGlow: { value: 1 } };
     if (lastLantern) {
       lightUniforms.lanternArc = lanternArc;
       lightUniforms.wordCenter = { value: new T.Vector4(0, 0, 0, 0) };
@@ -52272,10 +52306,13 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
       [2630, 1, 0]
     ].map(([m, k, w2]) => [roadStation(m), k, w2]);
     const tuneStock = Object.freeze({ power: 100, top: 150, mass: 1445, front: 100, rear: 100, brakes: 100, gears: 100, upshift: 5300, shift: 0.59, turbo: 0, awd: 0 });
-    const extraStock = { manual: false, weather: "original", lamps: "original", dash: "original", score: true };
+    const extraStock = { manual: false, weather: "original", lamps: "original", dash: "original", score: true, car: "saloon", paint: "red", view: "driver", time: "night", season: "winter" };
     const extras = { ...extraStock };
     const tune = { ...tuneStock };
-    const carInertia = () => 2480 * (tune.mass / 1445);
+    const carSpecs = { saloon: { mass: 1, power: 1, front: 1, rear: 1 }, rally: { mass: 0.8, power: 1.3, front: 1.06, rear: 1.06 }, hatch: { mass: 0.86, power: 1.1, front: 1.1, rear: 1.13 }, coupe: { mass: 0.95, power: 1.65, front: 1.1, rear: 1.08 } };
+    const seasonGrip = { winter: 1, spring: 1.14, summer: 1.32, autumn: 1.08 };
+    const carMass = () => tune.mass * carSpecs[extras.car].mass;
+    const carInertia = () => 2480 * (carMass() / 1445);
     const gearRatio = (g) => gearRatios[g] * (100 / tune.gears);
     const frontDist = 1.35, rearDist = 1.411, driveWB = frontDist + rearDist;
     const driveClamp = (v, a, b) => max(a, min(v, b));
@@ -52485,10 +52522,10 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
           const incoming = Math.hypot(c.u, c.v);
           const nose = bz === 2.13 && nz > 0.6 && c.u > 0.55 * incoming && closing > 0.32 * incoming;
           const fatal = nose && incoming > 70 / 3.6;
-          const push = 1.018 * closing / (1 + tune.mass * arm * arm / carInertia());
+          const push = 1.018 * closing / (1 + carMass() * arm * arm / carInertia());
           c.v -= push * nx;
           c.u -= push * nz;
-          c.yawRate = driveClamp(c.yawRate - push * arm * tune.mass / carInertia(), -2.35, 2.35);
+          c.yawRate = driveClamp(c.yawRate - push * arm * carMass() / carInertia(), -2.35, 2.35);
           if (closing > 0.4) c.treeNote = 1.25;
           if (!hit || closing > hit.closing) {
             hit = {
@@ -52641,7 +52678,7 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
         c.wakeAge = min(2, c.wakeAge + h2);
         if (c.wakeAge < 0.62) input = { steer: 0, brake: 0, throttle: 0, handbrake: 0, assist: input.assist };
       }
-      const mass = tune.mass, spd = c.speed;
+      const mass = carMass(), spec = carSpecs[extras.car], gripNow = seasonGrip[extras.season], spd = c.speed;
       if (c.crashing) input = { brake: 0.32, steer: c.steerInput, throttle: 0 };
       c.t += h2;
       c.wait = max(0, c.wait - h2);
@@ -52794,7 +52831,7 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
       c.rpm = respond(c.rpm, max(860 + sin(c.t * 11) * 14, min(6750, abs(drivenSpin) * 30.15 * ratio + max(0, 1 - spd / 6) * c.gas * 1660)), 14, h2);
       const torque = 195 + 43 * bell(c.rpm, 3900, 1880) - 36 * smoothEdge(5450, 6500, c.rpm);
       const limiter = reverse ? 1 - smoothEdge(4.1, 7, spd) : 1 - smoothEdge(tune.top - 3, tune.top + 3, spd * 3.6);
-      const drive = (reverse ? -1 : 1) * (min(5500, torque * ratio * 0.89 / 0.318) * (tune.power / 100) * (1 + tune.turbo / 100 * c.boost)) * c.gas * cut * limiter * (extras.manual && !reverse ? 1 - smoothEdge(6450, 6750, abs(drivenSpin) * 30.15 * ratio) : 1) * (1 - 0.98 * c.hand) * (1 - 0.9 * c.brake) * (1 + max(0.5 * c.exitDrive, 0.38 * pull));
+      const drive = (reverse ? -1 : 1) * (min(5500, torque * ratio * 0.89 / 0.318) * (tune.power / 100) * spec.power * (1 + tune.turbo / 100 * c.boost)) * c.gas * cut * limiter * (extras.manual && !reverse ? 1 - smoothEdge(6450, 6750, abs(drivenSpin) * 30.15 * ratio) : 1) * (1 - 0.98 * c.hand) * (1 - 0.9 * c.brake) * (1 + max(0.5 * c.exitDrive, 0.38 * pull));
       const slideBrake = reverse || c.crashing || c.brake < 1e-4 || input.handbrake > 0.08 ? 0 : c.brake * smoothEdge(36, 60, spd * 3.6) * smoothEdge(0.102, 0.28, abs(c.beta)) * (1 - smoothEdge(0.04, 0.55, c.hand)) * smoothEdge(-0.8, 0, c.u / max(spd, 1));
       let brakeSupport = 0;
       let F = 0, L = 0, M = 0, rough = 0, bank = 0, compression = 0, weight = 0;
@@ -52820,7 +52857,7 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
         const sn = sin(steerAngle), cs = cos(steerAngle), across = c.v + c.yawRate * z, forward = c.u - c.yawRate * b;
         const long = forward * cs + across * sn, lat = across * cs - forward * sn;
         const fz = max(420, mass * ((front ? rearDist : frontDist) * 9.81 + (front ? -1 : 1) * 0.52 * c.az) / driveWB * 0.5 - w2.side * mass * 0.52 * c.ax / (front ? 2.77 : 3.18));
-        const mu = (0.583 + 0.026 * rut + 0.019 * sin(ws * 0.131) + 9e-3 * sin(ws * 0.333 + off) - 0.157 * loose) * (front ? 1 : 1.034) * ((front ? tune.front : tune.rear) / 100);
+        const mu = (0.583 + 0.026 * rut + 0.019 * sin(ws * 0.131) + 9e-3 * sin(ws * 0.333 + off) - 0.157 * loose) * (front ? 1 : 1.034) * ((front ? tune.front : tune.rear) / 100) * (front ? spec.front : spec.rear) * gripNow;
         const bite = pull * (1 - 0.85 * deep);
         const cap = fz * mu * (front ? 1 + 0.031 * set + 0.035 * offGas + 0.18 * c.exitGrip : 1 + 0.034 * offGas + 0.31 * c.exitGrip + 0.32 * recoveryLoad + 0.18 * c.catchHold) * (1 + (front ? 0.17 : 0.21) * bite);
         const longitudinal = front ? cap : cap * (1 + 0.22 * bite);
@@ -53469,7 +53506,7 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
    float cap=slant+.0028*stain+.003*chip;
    float snow=smoothstep(.968-.015*seed-aa,.969-.015*seed+aa,cap);
    snow=max(snow,1.-smoothstep(.011,.082,L.y+.022*stain+.036*chip));
-   plastic=mix(plastic,vec3(.80,.82,.865),snow);
+   plastic=mix(plastic,vec3(.80,.82,.865),snow*(1.-groundMix));
    float beam;
    vec3 irradiance=winterLightingParts(P,n,1.,0.,beam);
    vec3 shade=plastic*irradiance;
@@ -54042,7 +54079,7 @@ varying vec3 P,N;void main(){gl_FragColor=vec4(winterFog(vec3(.113,.087,.074)*wi
    }
    float crust=.46+.005*sin(45.*xy.x)+.003*cos(92.*xy.x);
    float snow=smoothstep(crust-.004,crust+.006,xy.y);
-   gl_FragColor=vec4(winterFog(mix(shade,vec3(.78,.82,.86)*irradiance,snow),P),1.);
+   gl_FragColor=vec4(winterFog(mix(shade,vec3(.78,.82,.86)*irradiance,snow*(1.-groundMix)),P),1.);
  }` });
       const mesh = new T.InstancedMesh(geo, mat, capacity);
       mesh.name = "Breakaway bend chevrons";
@@ -57268,6 +57305,260 @@ vec4 wipeMarks(vec2 p){
       sky.renderOrder = 10;
     }
     skyDome();
+    const cabinDay = new T.HemisphereLight(14542079, 6315860, 0);
+    room.add(cabinDay);
+    // Original exterior bodies. Local axes: x right, y up, z backwards.
+    const carRigs = (() => {
+      const uni = { ...lightUniforms, paint: modLook.paint, brakeGlow: modLook.brakeGlow };
+      const mat = new T.ShaderMaterial({ uniforms: uni, side: T.DoubleSide, vertexShader: `
+attribute vec3 tone;attribute float kind;varying vec3 P,N,C;varying float K;
+void main(){vec4 w=modelMatrix*vec4(position,1.);P=w.xyz;N=mat3(modelMatrix)*normal;C=tone;K=kind;gl_Position=projectionMatrix*viewMatrix*w;}`, fragmentShader: WORLD_LIGHT + `
+uniform vec3 paint;uniform float brakeGlow;varying vec3 P,N,C;varying float K;
+void main(){
+ vec3 n=normalize(N),e=normalize(cameraPosition-P);
+ if(dot(n,e)<0.)n=-n;
+ float beam;
+ vec3 li=winterLightingParts(P,n,0.,0.,beam)+vec3(.030,.034,.044)*(.65+.35*n.y);
+ // Light thrown back by the road ahead reaches the nose and the flanks.
+ li+=vec3(.075,.064,.054)*(vec3(1.)+headTint)*max(0.,.25+dot(n,aim));
+ vec3 r=reflect(-e,n);
+ float up=smoothstep(-.05,.55,r.y);
+ vec3 env=mix(airDay*.55,mix(airDay,skyTop,.6)*1.25,up)+vec3(.012,.015,.021)*up;
+ float fres=pow(1.-max(0.,dot(n,e)),4.);
+ vec3 spec=sunLight*pow(max(0.,dot(r,sunDir)),70.);
+ for(int i=0;i<6;i++){if(lamps[i].w<0.)continue;vec3 v=lamps[i].xyz-P;float d2=dot(v,v);spec+=lampSurfaceColor(lamps[i].w)*pow(max(0.,dot(r,v*inversesqrt(d2))),45.)*min(1.,40./d2);}
+ vec3 c;
+ if(K<.5)c=C*li;
+ else if(K<1.5)c=paint*li+env*(.07+.55*fres)+spec*.7;
+ else if(K<2.5)c=vec3(.006,.008,.010)*li+env*(.20+.75*fres)+spec;
+ else if(K<3.5)c=vec3(.75,.012,.008)*(.32+li*.5+2.6*brakeGlow);
+ else if(K<4.5)c=vec3(1.9,1.75,1.5)*(vec3(1.)+headTint);
+ else c=C*li*.6+env*(.35+.6*fres)+spec*.9;
+ gl_FragColor=vec4(winterFog(c,P),0.);
+}` });
+      // The mirror and shadow passes never see this layer of the scene.
+      function builder() {
+        const pos = [], nor = [], tone = [], kind = [];
+        function add(g, k, col = [0.02, 0.02, 0.022]) {
+          const q = g.index ? g.toNonIndexed() : g;
+          if (!q.attributes.normal) q.computeVertexNormals();
+          const p = q.attributes.position, n = q.attributes.normal;
+          for (let i = 0; i < p.count; i++) {
+            pos.push(p.getX(i), p.getY(i), p.getZ(i));
+            nor.push(n.getX(i), n.getY(i), n.getZ(i));
+            tone.push(...col);
+            kind.push(k);
+          }
+          g.dispose();
+        }
+        const box = (w, h, l, x, y, f, k, col, rx = 0) => add(new T.BoxGeometry(w, h, l).rotateX(rx).translate(x, y, -f), k, col);
+        const both = (w, h, l, x, y, f, k, col, rx) => {
+          for (const side of [-1, 1]) box(w, h, l, side * x, y, f, k, col, rx);
+        };
+        const cyl = (r, l, x, y, f, k, col, axis = "x", seg = 24) => {
+          const g = new T.CylinderGeometry(r, r, l, seg);
+          if (axis === "x") g.rotateZ(PI / 2);
+          else g.rotateX(PI / 2);
+          add(g.translate(x, y, -f), k, col);
+        };
+        // Loft a rounded hull through [f, half width, bottom, top] stations.
+        function hull(st, k, col, tuck = 0.93, soft = 0.09) {
+          const steps = 8, rows = [], at = (i) => st[max(0, min(st.length - 1, i))];
+          for (let i = 0; i < st.length - 1; i++) for (let j = 0; j < steps + (i === st.length - 2 ? 1 : 0); j++) {
+            const t = j / steps, a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2);
+            rows.push(b.map((_, q) => {
+              const lo = min(b[q], c[q]), hi = max(b[q], c[q]);
+              const v = 0.5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * t * t + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * t * t * t);
+              return q === 0 ? mix(b[0], c[0], t) : max(lo, min(hi, v));
+            }));
+          }
+          const ring = ([f, w, lo, hi]) => {
+            const h = hi - lo, right = [[0, lo], [w * 0.86, lo], [w * 0.96, lo + 0.05], [w, lo + h * 0.38], [w * 0.985, lo + h * 0.62], [w * tuck, hi - soft], [w * (tuck - 0.05), hi - soft * 0.3], [w * (tuck - 0.13), hi], [0, hi + 0.022]];
+            return [...right, ...right.slice(1, -1).reverse().map(([x, y]) => [-x, y])].map(([x, y]) => [x, y, -f]);
+          };
+          const rings = rows.map(ring), n = rings[0].length, xyz = [], idx = [];
+          for (const q of rings) for (const p of q) xyz.push(...p);
+          for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < n; j++) {
+            const a = i * n + j, b = i * n + (j + 1) % n;
+            idx.push(a, a + n, b, b, a + n, b + n);
+          }
+          for (const end of [0, rings.length - 1]) for (let j = 1; j < n - 1; j++) idx.push(end * n, end * n + j, end * n + j + 1);
+          const g = new T.BufferGeometry();
+          g.setAttribute("position", new T.Float32BufferAttribute(xyz, 3));
+          g.setIndex(idx);
+          g.computeVertexNormals();
+          add(g, k, col);
+        }
+        function quad(a, b, c, d, k, col) {
+          const g = new T.BufferGeometry();
+          g.setAttribute("position", new T.Float32BufferAttribute([...a, ...b, ...c, ...a, ...c, ...d], 3));
+          g.computeVertexNormals();
+          add(g, k, col);
+        }
+        function strut(a, b, r, k, col) {
+          const va = V(...a), vb = V(...b), dir = vb.clone().sub(va), g = new T.CylinderGeometry(r, r, dir.length(), 6);
+          g.applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 1, 0), dir.clone().normalize()));
+          add(g.translate(...va.add(vb).multiplyScalar(0.5).toArray()), k, col);
+        }
+        // Glasshouse: base and roof rectangles joined by glass, with painted pillars and roof.
+        function cabin({ f0, f1, w, y, r0, r1, rw, top, posts = [] }) {
+          const B = [[-w, y, -f0], [w, y, -f0], [w, y, -f1], [-w, y, -f1]], R = [[-rw, top, -r0], [rw, top, -r0], [rw, top, -r1], [-rw, top, -r1]];
+          for (let i = 0; i < 4; i++) {
+            const j = (i + 1) % 4;
+            quad(B[i], B[j], R[j], R[i], 2);
+            strut(B[i], R[i], 0.036, 1);
+            strut(R[i], R[j], 0.03, 1);
+            strut(B[i], B[j], 0.02, 0, [0.015, 0.015, 0.017]);
+          }
+          hull([[r0 - 0.02, rw - 0.02, top - 0.03, top + 0.012], [(r0 + r1) / 2, rw + 0.02, top - 0.03, top + 0.035], [r1 + 0.02, rw - 0.02, top - 0.03, top + 0.012]], 1, void 0, 0.96, 0.02);
+          for (const t of posts) for (const s of [-1, 1]) {
+            const f = mix(f0, f1, t), fr = max(r0, min(r1, f));
+            strut([s * w, y, -f], [s * rw, top, -fr], 0.034, 0, [0.012, 0.012, 0.014]);
+          }
+        }
+        function arches(w, r = 0.375) {
+          for (const f of [1.35, -1.411]) for (const s of [-1, 1]) cyl(r, 0.03, s * (w - 4e-3), 0.33, f, 0, [4e-3, 4e-3, 5e-3], "x", 32);
+        }
+        function flares(w, tube) {
+          for (const f of [1.35, -1.411]) for (const s of [-1, 1]) add(new T.TorusGeometry(0.395, tube, 8, 24, PI).rotateY(PI / 2).translate(s * (w - 0.01), 0.33, -f), 1);
+        }
+        function build() {
+          const g = new T.BufferGeometry();
+          g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+          g.setAttribute("normal", new T.Float32BufferAttribute(nor, 3));
+          g.setAttribute("tone", new T.Float32BufferAttribute(tone, 3));
+          g.setAttribute("kind", new T.Float32BufferAttribute(kind, 1));
+          return g;
+        }
+        return { add, box, both, cyl, hull, cabin, arches, flares, strut, build };
+      }
+      const dark = [0.012, 0.012, 0.014], chrome = [0.4, 0.41, 0.43], plate = [0.5, 0.5, 0.46];
+      const shapes = {
+        saloon(b) {
+          b.hull([[-2.27, 0.76, 0.42, 0.84], [-2.18, 0.83, 0.31, 0.97], [-1.35, 0.87, 0.23, 1], [0, 0.875, 0.21, 0.97], [1.05, 0.865, 0.23, 0.95], [2.02, 0.83, 0.28, 0.83], [2.2, 0.77, 0.38, 0.74]], 1);
+          b.cabin({ f0: -1.62, f1: 0.98, w: 0.75, y: 0.95, r0: -0.98, r1: 0.12, rw: 0.61, top: 1.4, posts: [0.52] });
+          b.arches(0.87);
+          b.box(1.72, 0.16, 0.16, 0, 0.44, 2.2, 0, dark);
+          b.box(1.72, 0.17, 0.16, 0, 0.47, -2.24, 0, dark);
+          b.box(0.62, 0.13, 0.05, 0, 0.67, 2.205, 0, dark);
+          b.both(0.36, 0.12, 0.05, 0.56, 0.67, 2.195, 4);
+          b.both(0.4, 0.15, 0.05, 0.58, 0.76, -2.262, 3);
+          b.box(0.5, 0.11, 0.03, 0, 0.72, -2.285, 0, plate);
+          b.cyl(0.035, 0.2, -0.5, 0.3, -2.28, 5, chrome, "z");
+          return 0.87;
+        },
+        rally(b) {
+          b.hull([[-1.96, 0.78, 0.42, 0.9], [-1.88, 0.84, 0.31, 1.02], [-1.2, 0.87, 0.22, 1.02], [0, 0.87, 0.21, 0.98], [0.95, 0.865, 0.22, 0.96], [1.92, 0.85, 0.27, 0.87], [2.1, 0.8, 0.34, 0.79]], 1, void 0, 0.96, 0.05);
+          b.cabin({ f0: -1.86, f1: 0.88, w: 0.77, y: 0.97, r0: -1.4, r1: 0.12, rw: 0.67, top: 1.4, posts: [0.36, 0.66] });
+          b.arches(0.89, 0.385);
+          b.flares(0.89, 0.06);
+          b.box(1.78, 0.24, 0.16, 0, 0.42, 2.07, 0, dark);
+          b.box(1.76, 0.2, 0.14, 0, 0.44, -1.94, 0, dark);
+          b.box(0.9, 0.13, 0.04, 0, 0.7, 2.105, 0, dark);
+          b.both(0.24, 0.15, 0.04, 0.6, 0.7, 2.1, 4);
+          for (const x of [-0.45, -0.15, 0.15, 0.45]) {
+            b.cyl(0.105, 0.08, x, 0.84, 2.13, 0, dark, "z");
+            b.cyl(0.09, 0.02, x, 0.84, 2.18, 4, chrome, "z");
+          }
+          b.box(0.5, 0.07, 0.34, 0, 1.455, -0.35, 0, dark);
+          b.box(0.36, 0.035, 0.3, 0, 0.95, 1.5, 0, dark);
+          b.both(0.03, 0.26, 0.3, 0.68, 1.42, -1.62, 1);
+          b.box(1.46, 0.04, 0.36, 0, 1.56, -1.68, 1, void 0, 0.12);
+          b.both(0.16, 0.3, 0.04, 0.72, 0.78, -1.965, 3);
+          b.box(0.46, 0.11, 0.03, 0, 0.7, -1.975, 0, plate);
+          b.both(0.24, 0.24, 0.02, 0.76, 0.2, -1.83, 0, [0.35, 0.012, 0.01]);
+          b.both(5e-3, 0.09, 2.3, 0.884, 0.62, -0.05, 0, [0.62, 0.6, 0.55]);
+          b.cyl(0.05, 0.2, 0.5, 0.3, -1.98, 5, chrome, "z");
+          return 0.9;
+        },
+        hatch(b) {
+          b.hull([[-1.92, 0.74, 0.44, 0.98], [-1.84, 0.84, 0.32, 1.08], [-1.2, 0.89, 0.23, 1.07], [0, 0.885, 0.21, 1.02], [0.98, 0.875, 0.22, 0.99], [1.82, 0.84, 0.27, 0.86], [2.08, 0.7, 0.34, 0.72]], 1, void 0, 0.9, 0.13);
+          b.cabin({ f0: -1.8, f1: 1.12, w: 0.76, y: 1.02, r0: -1.42, r1: 0.16, rw: 0.63, top: 1.45, posts: [0.3, 0.6] });
+          b.arches(0.885, 0.38);
+          b.box(1.2, 0.2, 0.1, 0, 0.42, 2.06, 0, dark);
+          b.box(1.5, 0.22, 0.12, 0, 0.4, -1.88, 0, dark);
+          b.box(1, 0.035, 0.04, 0, 0.71, 2.075, 0, dark);
+          b.both(0.4, 0.06, 0.12, 0.56, 0.74, 1.99, 4);
+          b.box(1.42, 0.05, 0.03, 0, 0.92, -1.93, 3);
+          b.both(0.2, 0.15, 0.05, 0.62, 0.9, -1.91, 3);
+          b.box(1.24, 0.035, 0.3, 0, 1.47, -1.53, 1, void 0, -0.08);
+          b.box(0.46, 0.11, 0.03, 0, 0.66, -1.935, 0, plate);
+          b.both(0.02, 0.09, 1.9, 0.885, 0.27, -0.03, 0, dark);
+          b.cyl(0.045, 0.16, 0.48, 0.3, -1.95, 5, chrome, "z");
+          b.cyl(0.045, 0.16, -0.48, 0.3, -1.95, 5, chrome, "z");
+          return 0.89;
+        },
+        coupe(b) {
+          b.hull([[-2.18, 0.78, 0.36, 0.84], [-2.05, 0.88, 0.26, 0.92], [-1.4, 0.94, 0.17, 0.92], [-0.1, 0.9, 0.15, 0.82], [1.3, 0.925, 0.16, 0.8], [2.02, 0.84, 0.2, 0.62], [2.24, 0.62, 0.25, 0.46]], 1, void 0, 0.88, 0.14);
+          b.cabin({ f0: -1.92, f1: 0.98, w: 0.72, y: 0.84, r0: -0.78, r1: 0.02, rw: 0.55, top: 1.19, posts: [0.4] });
+          b.arches(0.93, 0.37);
+          b.box(1.5, 0.05, 0.3, 0, 0.21, 2.1, 0, dark);
+          b.both(0.34, 0.12, 0.06, 0.48, 0.34, 2.17, 0, dark);
+          b.both(0.36, 0.05, 0.2, 0.62, 0.62, 1.93, 4, void 0, 0.3);
+          b.box(1.56, 0.045, 0.03, 0, 0.76, -2.18, 3);
+          b.box(1.5, 0.2, 0.08, 0, 0.36, -2.13, 0, dark);
+          b.both(0.03, 0.17, 0.16, 0.6, 0.98, -1.92, 0, dark);
+          b.box(1.62, 0.03, 0.27, 0, 1.075, -1.98, 1, void 0, 0.1);
+          b.box(0.46, 0.1, 0.03, 0, 0.55, -2.185, 0, plate);
+          b.both(0.02, 0.08, 2, 0.905, 0.21, -0.03, 0, dark);
+          for (const x of [-0.16, 0.16]) b.cyl(0.05, 0.14, x, 0.34, -2.18, 5, chrome, "z");
+          return 0.935;
+        }
+      };
+      const cams = { saloon: [1.2, 0.86], rally: [1.23, 0.8], hatch: [1.27, 1], coupe: [1.04, 0.9] };
+      function wheel(kindOf) {
+        const b = builder();
+        b.cyl(0.318, 0.21, 0, 0, 0, 0, [0.011, 0.011, 0.012], "x", 32);
+        const rim = kindOf === "rally" ? [0.6, 0.58, 0.5] : kindOf === "coupe" ? [0.05, 0.05, 0.055] : [0.42, 0.43, 0.45], spokes = kindOf === "rally" ? 8 : kindOf === "hatch" ? 6 : 5;
+        b.cyl(0.215, 0.214, 0, 0, 0, 0, [0.02, 0.02, 0.022], "x", 28);
+        for (const s of [-1, 1]) {
+          b.add(new T.TorusGeometry(0.214, 0.014, 6, 28).rotateY(PI / 2).translate(s * 0.107, 0, 0), 5, rim);
+          for (let i = 0; i < spokes; i++) b.add(new T.BoxGeometry(0.016, 0.205, kindOf === "rally" ? 0.075 : 0.05).translate(0, 0.105, 0).rotateX(i * 2 * PI / spokes).translate(s * 0.109, 0, 0), 5, rim);
+          b.cyl(0.045, 0.012, s * 0.115, 0, 0, 5, rim, "x", 14);
+        }
+        return b.build();
+      }
+      const rig = new T.Group(), ready = /* @__PURE__ */ new Map();
+      rig.visible = false;
+      world.add(rig);
+      const shade = new T.Mesh(new T.PlaneGeometry(2.5, 5.1).rotateX(-PI / 2).translate(0, 0.03, 0), new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: "varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", fragmentShader: "varying vec2 q;void main(){float a=(1.-smoothstep(.45,1.,abs(q.x)))*(1.-smoothstep(.6,1.,abs(q.y)));gl_FragColor=vec4(0.,0.,0.,.62*a);}" }));
+      shade.renderOrder = 5;
+      rig.add(shade);
+      function model(name) {
+        if (!ready.has(name)) {
+          const b = builder(), group2 = new T.Group(), half = shapes[name](b);
+          for (const s of [-1, 1]) {
+            b.box(0.15, 0.1, 0.09, s * (half + 0.04), 0.98 - (name === "coupe" ? 0.1 : 0), name === "coupe" ? 0.62 : 0.68, 1);
+          }
+          group2.add(new T.Mesh(b.build(), mat));
+          const g = wheel(name), wheels = [];
+          for (const f of [1.35, -1.411]) for (const s of [-1, 1]) {
+            const pivot = new T.Group(), spin = new T.Mesh(g, mat);
+            pivot.position.set(s * (half - 0.085), 0.318, -f);
+            pivot.add(spin);
+            group2.add(pivot);
+            wheels.push({ pivot, spin, front: f > 0 });
+          }
+          group2.traverse((o) => o.frustumCulled = false);
+          rig.add(group2);
+          ready.set(name, { group: group2, wheels });
+        }
+        return ready.get(name);
+      }
+      return { cams, show(name, st, orientation, steer) {
+        const m = model(name);
+        for (const [key, o] of ready) o.group.visible = key === name;
+        rig.position.set(st.x, st.roadY + st.ht, -st.s);
+        rig.quaternion.copy(orientation);
+        for (const w of m.wheels) {
+          w.spin.rotation.x = -(st.s / 0.318) % (2 * PI);
+          w.pivot.rotation.y = w.front ? -steer : 0;
+        }
+        rig.visible = true;
+      }, hide() {
+        rig.visible = false;
+      } };
+    })();
     const paneLightGLSL = phoneLayout ? "" : `
 uniform vec4 wetSource[3];
 uniform vec4 wetSpectrum[3];
@@ -57739,6 +58030,7 @@ uniform vec4 readRows;
 vec2 readUV(vec2 p){return vec2(p.x,p.y*readRows.x+readRows.y);}
 vec4 sceneRead(sampler2D t,vec2 p){return texture2D(t,readUV(p));}
 
+uniform float greenSeason,outsideView;
 uniform float tick,view,peek,actionLens,directFinish,rallyFlash,eyelids;
 uniform vec2 spray,sideWet;
 uniform sampler2D slushMap;
@@ -57815,7 +58107,7 @@ void main(){
      marks=wipeMarks(glass);
      float frost=max(smoothstep(.382,.503,glass.y+.027*(grad-.5)),max(
        1.-smoothstep(-.46,-.337,glass.x),smoothstep(.866,1.099,glass.x)));
-     frost*=1.-marks.w*.76;
+     frost*=(1.-marks.w*.76)*(1.-greenSeason);
      grit=frost*(.093+.706*valueNoise(glass*263.)*grad);
      drops=glassGrain(glass,155.,.022+.37*frost);
    }else{
@@ -57848,7 +58140,7 @@ void main(){
    float z=texture2D(depth,readUV(uv)).r;
    vec4 src=previous*vec4(uv*2.-1.,z*2.-1.,1.);
    vec2 dv=(src.xy/src.w*.5+.5-uv);
-   vel=length(dv);dv*=min(1.,.049/max(.0001,vel));
+   vel=length(dv);if(outsideView>.5)dv*=sceneRead(tex,uv).a<.5?0.:.6;dv*=min(1.,.049/max(.0001,vel));
    float jitter=random2((gl_FragCoord.xy+vec2(0.,directFinish*noiseOrigin))+tick*213.)-.5;
    vec3 smear=vec3(0.);
    for(int i=0;i<13;i++){
@@ -57956,7 +58248,7 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
       tile.needsUpdate = true;
       const uni = {
         ...lightUniforms,
-        snowPower: modLook.snowPower,
+        snowPower: modLook.snowPower, flakeSize: modLook.flakeSize, rainMode: modLook.rainMode, flakeTint: modLook.flakeTint, sprayTint: modLook.sprayTint,
         time: { value: 0 },
         velocity: { value: 0 },
         carVelocity: { value: V() },
@@ -57966,7 +58258,7 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
       const g = new T.InstancedBufferGeometry().copy(new T.PlaneGeometry(1, 1));
       const N = 5390, slots = 2150, extraFlakes = phoneLayout ? 3500 : 7000;
       g.instanceCount = N;
-      snowfallCount = (kind) => g.instanceCount = kind === "clear" ? slots : kind === "heavy" ? N + extraFlakes : N;
+      snowfallCount = (kind) => g.instanceCount = typeof kind === "number" ? kind : kind === "clear" ? slots : kind === "heavy" ? N + extraFlakes : N;
       const j = new Float32Array((N + extraFlakes) * 4), births = new Float32Array((N + extraFlakes) * 4), launches = new Float32Array((N + extraFlakes) * 4);
       for (let i = 0; i < 4810; i++) {
         j[i * 4] = rnd();
@@ -57994,7 +58286,8 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
       const p = piece(world, g, new T.ShaderMaterial({ uniforms: uni, transparent: true, depthWrite: false, side: T.FrontSide, vertexShader: `
  attribute vec4 seed,originTime,launch;
  ${snowTerrainGLSL}
- uniform float time,velocity,snowPower;
+ uniform float time,velocity,snowPower,flakeSize,rainMode;
+ uniform vec3 flakeTint,sprayTint;
  uniform vec3 aim,car,carVelocity,beamUp;
  ${LOW_BEAM}
  ${STREET_LAMP_GLSL}
@@ -58044,7 +58337,7 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
   }else{
     // Pick a periodic image of a fixed flake. The camera only chooses
     // which cell to draw. It never advances the flake inside that cell.
-    float fall=.62+.72*fract(71.11*z);
+    float fall=(.62+.72*fract(71.11*z))*(1.+8.*rainMode);
     float phase=11.*y+time*(.79+.44*z);
     bool nearFlake=kind>2.5;
     vec3 cell=nearFlake?vec3(21.,7.,23.):vec3(48.,13.,65.);
@@ -58068,7 +58361,7 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
     float side=abs(dot(q.xz-car.xz,vec2(-aim.z,aim.x)));
     float clear=max(smoothstep(.35,1.08,forward),smoothstep(.93,1.4,side));
     clear=max(clear,1.-smoothstep(-3.9,-2.8,forward));
-    radius=(.009+.018*fract(z*879.))*(1.+.4*snowPower);
+    radius=(.009+.018*fract(z*879.))*(1.+.4*snowPower)*flakeSize;
     alpha=.46*smoothstep(.0,.6,q.y-ground)*(1.-smoothstep(27.,48.,length(q-car)))*clear;
     alpha*=(1.+.55*snowPower)*(1.-smoothstep(10.,16.,q.z-car.z));
     if(nearFlake) {
@@ -58087,6 +58380,8 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
     illumination+=tint*90./(dot(l,l)+1.);
   }
   ${lastLantern ? "if(wordCenter.w>0.)illumination+=lightFromWords(q,vec3(0.),1.);" : ""}
+  illumination+=dayLight+sunLight*.35;
+  illumination*=kind<1.5?sprayTint:flakeTint;
   illumination*=mix(.72,1.05,z);
   vec4 v=viewMatrix*vec4(q,1.);
   if(kind<1.5){
@@ -58962,6 +59257,8 @@ ${phoneLayout ? `   vec3 through=outside+cameraScatter(uv,drops.xy+slope*.58,str
     const lensDefaults = lensInputs.map((input) => Number(input.defaultValue));
     const u = { readRows: { value: new T.Vector4(1, 0, 0, h) }, noiseOrigin: { value: 0 }, actionLens: { value: 0 }, fringe: { value: 0 }, softEdge: { value: 0 }, previous: { value: new T.Matrix4() }, localBeam: { value: new T.Matrix4() }, eyePos: { value: cam.position }, tex: { value: landscape.texture }, inside: { value: cockpit.texture }, depth: { value: landscape.depthTexture }, tick: { value: 0 }, view: { value: 0 }, peek: { value: 0 }, spray: { value: new T.Vector2() }, glows: { value: Array.from({ length: 6 }, () => new T.Vector4()) } };
     u.sensorCrop = { value: new T.Vector2(1, 1) };
+    u.greenSeason = modLook.groundMix;
+    u.outsideView = { value: 0 };
     u.rallyFlash = { value: 0 };
     u.eyelids = { value: 0 };
     let outputRect = null;
@@ -59109,8 +59406,50 @@ varying vec2 v;void main(){v=uv; gl_Position=vec4(position.xy,0.,1.);}`, fragmen
       wc.quaternion.multiplyQuaternions(bodyOrientation, cam.quaternion);
       headOrigin.set(st.x, cockpitMassCentre.y + 0.217 + st.ht + st.roadY, -st.s);
       wc.position.copy(cam.position).sub(cockpitMassCentre).applyQuaternion(bodyOrientation).add(headOrigin);
+      if (peek) outsidePose(st);
       wc.updateMatrixWorld();
       cam.updateMatrixWorld();
+    }
+    const lookFrom = V(), lookTo = V(), upward = V(0, 1, 0), lookBasis = new T.Matrix4(), headTurn = new T.Quaternion(), headAxes = new T.Euler();
+    let chaseBody = 0, chaseTime = -1, liveCar = null;
+    function viewOf(st) {
+      if (modLook.showroom) return "orbit";
+      return st.titleShot || inspectMirror || window.pioneer.focus || modLook.forceDriver ? "driver" : extras.view;
+    }
+    function followCar(st) {
+      const dt = st.t - chaseTime;
+      let gap = st.body - chaseBody;
+      gap -= 2 * PI * Math.round(gap / (2 * PI));
+      if (dt < 0 || dt > 0.5 || abs(gap) > 2.4) chaseBody = st.body;
+      else chaseBody += gap * (1 - exp(-dt * 4.2));
+      chaseTime = st.t;
+    }
+    function outsidePose(st) {
+      const view = viewOf(st), ground = st.roadY + st.ht;
+      if (view === "orbit") {
+        const a = -st.body + 0.75 + performance.now() * 28e-5, tall = innerHeight > innerWidth, d = tall ? 8.4 : 7.6;
+        lookFrom.set(st.x + sin(a) * d, ground + 1.55, -st.s - cos(a) * d);
+        lookFrom.y = max(lookFrom.y, roadAt(-lookFrom.z, lookFrom.x) + 0.6);
+        lookTo.set(st.x, ground + 0.55, -st.s);
+        wc.position.copy(lookFrom);
+        lookBasis.lookAt(lookFrom, lookTo, upward);
+        wc.quaternion.setFromRotationMatrix(lookBasis).multiply(headTurn.setFromEuler(headAxes.set(tall ? -0.2 : -0.02, tall ? 0 : -0.4, 0, "YXZ")));
+        return;
+      }
+      if (view === "chase" || view === "far") {
+        const h = chaseBody - userYaw * 2.4, far = view === "far", back = far ? 8.6 : 5.7;
+        const sx = sin(h), cz = cos(h);
+        lookFrom.set(st.x - sx * back, 0, -st.s + cz * back);
+        lookFrom.y = max(ground + (far ? 3.3 : 2.05) - lookUp * 3, roadAt(-lookFrom.z, lookFrom.x) + 0.75);
+        lookTo.set(st.x + sx * 3.2, ground + 0.85, -st.s - cz * 3.2);
+        wc.position.copy(lookFrom);
+        wc.quaternion.setFromRotationMatrix(lookBasis.lookAt(lookFrom, lookTo, upward));
+        return;
+      }
+      const [y, f] = view === "bumper" ? [0.62, 2.36] : carRigs.cams[extras.car];
+      lookFrom.set(0, y, -f).applyQuaternion(bodyOrientation);
+      wc.position.set(st.x, ground, -st.s).add(lookFrom);
+      wc.quaternion.copy(bodyOrientation).multiply(headTurn.setFromEuler(headAxes.set(-0.075 + lookUp, st.look * 0.6 + userYaw, 0, "YXZ")));
     }
     const skyBase = new T.Color(), sortedLights = [];
     const darkLampSlots = Array.from({ length: 6 }, (_, i) => new T.Vector4(0, 4096, 4096 + 32 * i, -1));
@@ -59144,7 +59483,7 @@ varying vec2 v;void main(){v=uv; gl_Position=vec4(position.xy,0.,1.);}`, fragmen
       lightUniforms.unshadowedMist.value = detail.mobileDrive;
       lightUniforms.fogSamples.value = detail.fog ? 2 : 6;
       sortedLights.length = 0;
-      for (const lamp of allLamps) if (!lamp.disabled) sortedLights.push(lamp);
+      if (!modLook.lampsOff) for (const lamp of allLamps) if (!lamp.disabled) sortedLights.push(lamp);
       const rankLamp = (L) => {
         const back = L.z + s;
         return abs(back) + (back > 70 ? forwardLampExtra * 2.7 : 0);
@@ -59186,7 +59525,10 @@ varying vec2 v;void main(){v=uv; gl_Position=vec4(position.xy,0.,1.);}`, fragmen
       const border = Math.max(u.fringe.value, u.softEdge.value) > 1e-3 ? 0.013 : 0;
       clipDrive(cockpit, 0.015 + border, outputRect ? null : crop);
       clipDrive(landscape, 0.08 + border, outputRect ? null : crop);
-      const t = st.t;
+      const t = st.t, outside = viewOf(st);
+      peek = outside !== "driver";
+      u.outsideView.value = outside === "orbit" || outside === "chase" || outside === "far" || outside === "bonnet" ? 1 : 0;
+      if (peek) followCar(st);
       setDriveFocal(prior.lensKmh ?? prior.speed * 3.6);
       cameraPose(prior);
       u.previous.value.multiplyMatrices(wc.projectionMatrix, wc.matrixWorldInverse);
@@ -59211,10 +59553,16 @@ varying vec2 v;void main(){v=uv; gl_Position=vec4(position.xy,0.,1.);}`, fragmen
       belowDash.visible = !peek;
       updRoad(t, st.s, wc);
       cacheFog(wc);
+      if (peek && outside !== "bumper") {
+        const live = liveCar?.();
+        modLook.brakeGlow.value = live ? sat(live.brake + (live.gear < 0 ? 0.3 : 0)) : 0;
+        carRigs.show(extras.car, st, bodyOrientation, live ? live.delta : 0);
+      }
       renderer.setRenderTarget(landscape);
       if (detail.trees && !exporting) updForest.renderFront(renderer, wc);
       else renderer.render(world, wc);
       belowDash.visible = false;
+      carRigs.hide();
       drawBonnet(peek);
       drawCockpit(t, peek);
       handShutter.draw();
@@ -61398,6 +61746,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         get("toast").hidden = false;
         toastTimer = setTimeout(() => get("toast").hidden = true, 1650);
       }, setMode = function(m) {
+        modLook.forceDriver = m === "mirrors" || m === "seat";
         nextRear = null;
         if (mode === "mirrors" && m !== "mirrors") {
           inspectMirror = 0;
@@ -61432,6 +61781,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         seatPanel.hidden = m !== "seat";
         panel.hidden = m !== "lens";
         get("tunePanel").hidden = m !== "tune";
+        modLook.showroom = m === "tune";
         get("toast").hidden = true;
         opts.querySelector("path").setAttribute("d", m === "run" ? "M8 5v14m8-14v14" : "M5 5h14M5 12h14M5 19h14");
         opts.querySelector("span").textContent = m === "run" ? "\u041F\u0430\u0443\u0437\u0430" : "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435";
@@ -61477,7 +61827,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         updateLanternWords.reset?.();
         clearKeys();
         resetFrames();
-        runSetup = tunePanel.preset;
+        runSetup = setupKey();
         setupChanged = false;
         shiftRequest = 0;
         driftScore.reset();
@@ -62618,6 +62968,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         const elapsed = driveClamp((now - clockLast) * 1e-3, 0, 0.083);
         clockLast = now;
         const input = inputState();
+        if (mode === "tune") dirty = true;
         if (!drag && abs(userYaw) + abs(lookUp) > 1e-4 && mode !== "pause" && !tuning(mode) && mode !== "crash") {
           userYaw *= exp(-5.2 * elapsed);
           lookUp *= exp(-5.2 * elapsed);
@@ -62668,7 +63019,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
             draw(sat(carry / stepSize));
             dirty = false;
           }
-        } else if (mode === "ready" || returnMode === "ready" && (mode === "pause" || mode === "audio" || mode === "tune")) {
+        } else if (mode === "ready" || returnMode === "ready" && (mode === "pause" || mode === "audio")) {
           if (mode === "ready" || dirty) titleFrame(now);
         } else {
           if (mode === "ready" && (input.steer || input.handbrake || abs(car.angle) > 1e-4 || abs(car.steerInput) > 1e-4 || car.hand > 1e-4 || car.hbPhase > 0 || car.gripMotion > 1e-3)) {
@@ -62908,7 +63259,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
       }, syncDesktopMenu = function(m) {
         languagePicker?.move(m);
         if (m !== "ready") hideQualityTip();
-        const home = m === "ready", startView = home || returnMode === "ready" && (m === "pause" || m === "audio" || m === "tune");
+        const home = m === "ready", startView = home || returnMode === "ready" && (m === "pause" || m === "audio");
         if (!startView) leaveTitle();
         if (m !== "run") closeDriveHints();
         frameDeadline = null;
@@ -63060,6 +63411,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
   <nav id="preferences" aria-label="\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0437\u0430\u0435\u0437\u0434\u0430"><button id="openControls" aria-controls="keySheet">\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435</button></nav>
   <div id="viewOptions"><button id="enterScreen">\u041D\u0430 \u0432\u0435\u0441\u044C \u044D\u043A\u0440\u0430\u043D</button></div>
   <div id="runActions"></div>
+  <a id="originalCredit" lang="en" href="https://www.instagram.com/mamon.xx" target="_blank" rel="noopener noreferrer">Original game: @mamon.xx</a>
  </div>
  <div id="keySheet" hidden><header class="menuHead"><h2>\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435</h2><button class="dismiss" id="backControls" aria-label="\u041D\u0430\u0437\u0430\u0434" title="\u041D\u0430\u0437\u0430\u0434 \xB7 Esc"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></header><dl></dl></div>`;
         get("menuHeading").append(get("menuTitle"));
@@ -63079,7 +63431,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         tuneButton.id = "openTune";
         tuneButton.lang = "en";
         tuneButton.setAttribute("aria-controls", "tunePanel");
-        tuneButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 5v4M9 15v4"/></svg><span>Tuning</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+        tuneButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 5v4M9 15v4"/></svg><span>Garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
         get("preferences").prepend(tuneButton);
         click("openTune", () => {
           setMode("tune");
@@ -63256,16 +63608,55 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
       let runSetup = "stock", setupChanged = false, shiftRequest = 0, tuneFromHome = false;
       const headTints = { original: [0, 0, 0], xenon: [-0.12, 0.2, 0.62], yellow: [0.22, 0.02, -0.72], blue: [-0.45, 0.02, 1.05], red: [0.45, -0.62, -0.62] };
       const dashTints = { original: null, blue: [0.25, 0.62, 1.7], green: [0.3, 1.5, 0.55], white: [1.1, 1.15, 1.25], red: [1.7, 0.16, 0.12], purple: [1, 0.35, 1.7] };
+      const paints = { red: [0.5, 0.012, 0.012], blue: [0.015, 0.07, 0.42], white: [0.72, 0.72, 0.7], black: [0.012, 0.012, 0.014], yellow: [0.72, 0.4, 0.015], green: [0.015, 0.2, 0.08], orange: [0.72, 0.13, 0.01], purple: [0.17, 0.03, 0.36] };
+      const unit = (x, y, z) => {
+        const l = Math.hypot(x, y, z);
+        return [x / l, y / l, z / l];
+      };
+      const dayTimes = {
+        night: null,
+        morning: { sun: [1.15, 0.72, 0.46], dir: unit(0.62, 0.26, -0.6), sky: [0.3, 0.33, 0.44], air: [0.5, 0.39, 0.36], top: [0.17, 0.26, 0.45], cabin: 0.9, clear: -7e-3 },
+        noon: { sun: [1.15, 1.1, 1], dir: unit(0.35, 0.85, 0.3), sky: [0.5, 0.57, 0.68], air: [0.6, 0.68, 0.78], top: [0.17, 0.36, 0.74], cabin: 2, clear: -9e-3 },
+        evening: { sun: [1.05, 0.42, 0.17], dir: unit(-0.55, 0.15, -0.7), sky: [0.19, 0.18, 0.29], air: [0.46, 0.22, 0.15], top: [0.075, 0.085, 0.21], cabin: 0.6, clear: -6e-3 }
+      };
+      const seasons = {
+        winter: { mix: 0 },
+        spring: { mix: 1, road: [0.12, 0.108, 0.096], grass: [0.105, 0.19, 0.055], leaf: [0.44, 0.63, 0.3], spray: [0.4, 0.34, 0.27], flake: [1.25, 0.8, 0.95], size: 1.5, count: 2700 },
+        summer: { mix: 1, road: [0.16, 0.142, 0.12], grass: [0.1, 0.165, 0.04], leaf: [0.32, 0.52, 0.22], spray: [0.6, 0.48, 0.34], flake: [1, 1, 1], size: 1, count: 2150 },
+        autumn: { mix: 1, road: [0.1, 0.088, 0.077], grass: [0.17, 0.125, 0.045], leaf: [0.82, 0.46, 0.15], spray: [0.4, 0.31, 0.22], flake: [1.3, 0.5, 0.12], size: 2.6, count: 2900 }
+      };
       function applyLook() {
-        modLook.headTint.value = headTints[extras.lamps] ?? headTints.original;
-        modLook.fogExtra.value = extras.weather === "fog" ? 0.034 : extras.weather === "heavy" ? 8e-3 : 0;
-        modLook.snowPower.value = extras.weather === "heavy" ? 1 : 0;
+        const L = modLook, day = dayTimes[extras.time], season = seasons[extras.season], w = extras.weather, rain = w === "rain", zero = [0, 0, 0];
+        const dull = rain || w === "heavy" || w === "fog" ? 0.45 : 1;
+        L.headTint.value = headTints[extras.lamps] ?? headTints.original;
+        L.fogExtra.value = (w === "fog" ? 0.034 : w === "heavy" ? 8e-3 : rain ? 6e-3 : 0) + (day && w !== "fog" ? day.clear : 0);
+        L.snowPower.value = w === "heavy" ? 1 : 0;
+        L.sunLight.value = day ? day.sun.map((v) => v * (dull < 1 ? 0.25 : 1)) : zero;
+        L.dayLight.value = day ? day.sky.map((v) => v * (dull < 1 ? 0.9 : 1)) : zero;
+        L.sunDir.value = day ? day.dir : [0, 1, 0];
+        const grey = day ? (day.air[0] + day.air[1] + day.air[2]) / 3 * 0.8 : 0;
+        L.airDay.value = day ? day.air.map((v) => mix(grey, v, dull)) : zero;
+        L.skyTop.value = day ? day.top.map((v) => mix(grey, v, dull)) : zero;
+        L.lampsOff = extras.time === "noon";
+        cabinDay.intensity = day ? day.cabin : 0;
+        L.groundMix.value = season.mix;
+        L.autumn.value = extras.season === "autumn" ? 1 : 0;
+        L.roadTone.value = (season.road ?? zero).map((v) => v * (rain ? 0.6 : 1));
+        L.grassTone.value = season.grass ?? zero;
+        L.leafTone.value = season.leaf ?? zero;
+        L.sprayTint.value = season.spray ?? [1, 1, 1];
+        const drifting = w === "original" && season.mix;
+        L.flakeTint.value = drifting ? season.flake : rain ? [0.75, 0.85, 1] : [1, 1, 1];
+        L.flakeSize.value = drifting ? season.size : rain ? 0.42 : 1;
+        L.rainMode.value = rain ? 1 : 0;
+        L.paint.value = paints[extras.paint] ?? paints.red;
         const dash = dashTints[extras.dash];
-        modLook.dashTint.value = dash ?? [1, 1, 1];
-        modLook.dashMix.value = dash ? 1 : 0;
-        snowfallCount?.(extras.weather);
+        L.dashTint.value = dash ?? [1, 1, 1];
+        L.dashMix.value = dash ? 1 : 0;
+        snowfallCount?.(rain ? "heavy" : drifting ? season.count : w === "fog" && season.mix ? "clear" : w);
         dirty = true;
       }
+      const setupKey = () => tunePanel.preset + (extras.car === "saloon" ? "" : "." + extras.car) + (extras.season === "winter" ? "" : "." + extras.season);
       const driftScore = (() => {
         const store = "tuned.drift." + (endless ? "rally" : "sprint");
         let total = 0, run = 0, time = 0, calm = 0, shown = "", record = 0, note = "", noteTime = 0;
@@ -63335,7 +63726,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
       const presetName = () => ({ stock: "Stock", drift: "Drift", fast: "Fast", custom: "Custom" })[tunePanel.preset];
       const driveName = () => tune.awd === 0 ? "RWD" : tune.awd === 100 ? "FWD" : "AWD";
       function paintMods() {
-        const text = [presetName(), driveName(), extras.manual ? "Manual" : "", tune.turbo ? "Turbo" : ""].filter(Boolean).join(" \xB7 ");
+        const text = [extras.car === "saloon" ? "" : ({ rally: "80s Rally", hatch: "Hatch", coupe: "Coupe" })[extras.car], presetName(), driveName(), extras.manual ? "Manual" : "", tune.turbo ? "Turbo" : ""].filter(Boolean).join(" \xB7 ");
         if (text !== setupText) get("setupTag").textContent = setupText = text;
         const gauge = get("boost");
         gauge.hidden = !tune.turbo;
@@ -63438,14 +63829,14 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           for (const b of segments) b.setAttribute("aria-pressed", String(b.value === String(b.dataset.extra ? extras[b.dataset.extra] : tune[b.dataset.tune])));
           get("homeTuneState").textContent = presetName();
           const moving = !!car && car.distance > 0 && returnMode !== "ready";
-          document.getElementById("tuneNote").textContent = setupChanged ? "Setup changed during this run, so it won't count as a best time. Restart to set a record." : moving ? "Changing anything now means this run won't count as a best time." : "Best times are saved separately for each preset.";
+          document.getElementById("tuneNote").textContent = setupChanged ? "Setup changed during this run, so it won't count as a best time. Restart to set a record." : moving ? "Changing anything now means this run won't count as a best time." : "Best times are saved separately for each car, preset and season.";
         }
         function changed() {
           if (car && car.distance > 0 && returnMode !== "ready") {
             setupChanged = true;
             if (!endless) practice = true;
           } else {
-            runSetup = preset;
+            runSetup = preset + (extras.car === "saloon" ? "" : "." + extras.car) + (extras.season === "winter" ? "" : "." + extras.season);
             personal();
           }
           try {
@@ -63479,6 +63870,7 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
           const k = b.dataset.extra;
           extras[k] = b.value === "true" ? true : b.value === "false" ? false : b.value;
           applyLook();
+          if (k === "car" || k === "season") changed();
           store2();
           movie.changed();
           paint();
@@ -63493,15 +63885,28 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         root.onpointerdown = (e) => {
           if (e.target === root) pause();
         };
-        return { get preset() {
+        const views = ["driver", "bonnet", "bumper", "chase", "far"], viewNames = { driver: "Driver view", bonnet: "Bonnet view", bumper: "Bumper view", chase: "Chase view", far: "Far chase view" };
+        for (const b of root.querySelectorAll("[data-tab]")) b.onclick = () => {
+          root.firstElementChild.dataset.open = b.dataset.tab;
+          for (const o of root.querySelectorAll("[data-tab]")) o.setAttribute("aria-pressed", String(o === b));
+          root.firstElementChild.scrollTop = 0;
+        };
+        return { nextView() {
+          extras.view = views[(views.indexOf(extras.view) + 1) % views.length];
+          store2();
+          movie.changed();
+          dirty = true;
+          flash(viewNames[extras.view]);
+        }, get preset() {
           return preset;
         }, show() {
           paint();
           root.firstElementChild.scrollTop = 0;
-          root.querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+          root.querySelector("[data-tab][aria-pressed=true]").focus({ preventScroll: true });
         } };
       })();
-      runSetup = tunePanel.preset;
+      runSetup = setupKey();
+      liveCar = () => car;
       get("homeTuneState").textContent = presetName();
       get("homeTune").onclick = () => {
         if (mode !== "ready") return;
@@ -63509,6 +63914,10 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         returnMode = "ready";
         setMode("tune");
         tunePanel.show();
+      };
+      get("viewButton").onpointerdown = (e) => {
+        e.preventDefault();
+        if (mode === "run") tunePanel.nextView();
       };
       for (const [id, way] of [["gearUp", 1], ["gearDown", -1]]) get(id).onpointerdown = (e) => {
         e.preventDefault();
@@ -63770,6 +64179,11 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
         if (e.target.tagName === "BUTTON" && (key === "Enter" || key === "Space")) return;
         if (drivingCodes.includes(key) || key === "Escape" || key === "Enter") e.preventDefault();
         if (e.repeat || desktopPad?.active && drivingCodes.includes(key)) return;
+        if (mode === "run" && key === "KeyC") {
+          e.preventDefault();
+          tunePanel.nextView();
+          return;
+        }
         if (mode === "run" && extras.manual && (key === "KeyX" || key === "KeyZ")) {
           e.preventDefault();
           shiftRequest = key === "KeyX" ? 1 : -1;
