@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="−34°">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>−34° · Ралли и спринт · v95 · Pioneer</title>
+<title>−34° · Ралли и спринт · v96 · Pioneer</title>
 <script>
 // Set up touch handling before parsing the game bundle and compiling shaders.
 (()=>{
@@ -1756,11 +1756,12 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
 }
 
 
-/* Fit into the existing pace-note slot. Keep the centre of the windscreen clear. */
+/* Centre just the turn cue. A transform here would also move the fixed map. */
 .north.drive #note.sprintNote{
- --tight:#ff8974;--medium:#f2bd84;--map-height:clamp(86px,12.8vh,138px);
+ --tight:#ff8974;--medium:#f2bd84;--map-height:clamp(86px,12.8dvh,138px);
  --road-fade:linear-gradient(to bottom,transparent,#0006 14%,#000b 36%,#000e 60%,#000 79%,#000e 85%,#0003 92%,transparent);
- top:clamp(6px,1.35vh,21px);gap:clamp(6px,.65vw,12px);direction:ltr;
+ left:0;right:0;width:max-content;margin-inline:auto;transform:none;
+ top:var(--track-top);gap:clamp(6px,.65vw,12px);direction:ltr;
  font-variant-numeric:tabular-nums;isolation:isolate
 }
 .north.drive #note.sprintNote:before{
@@ -1768,11 +1769,15 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
  background:radial-gradient(ellipse,#060a1047,#060a1024 42%,transparent 71%)
 }
 .north.drive #note.sprintNote .sprintMap{
+ /* The game crops the 16:9 view on narrow screens. Keep the route in view
+    when the left pillar itself is no longer visible. */
+ position:fixed;left:max(14%,calc(50% - max(19.2vw,34.13dvh)));
+ top:56%;transform:translate(-50%,-50%);pointer-events:none;
  height:var(--map-height);width:auto;aspect-ratio:100/116;overflow:hidden;
- filter:drop-shadow(0 1px 2px #01081185);flex:none;
+ filter:drop-shadow(0 1px 2px #010811a6);flex:none;
  -webkit-mask-image:var(--road-fade);mask-image:var(--road-fade)
 }
-.sprintMap .sprintEdge{stroke:#080e1885;stroke-width:4.5}
+.sprintMap .sprintEdge{stroke:#080e18a6;stroke-width:4.5}
 .sprintMap .sprintLine{stroke-width:2.2}
 .sprintMap stop.easy{stop-color:#e4edf7;stop-opacity:.73}
 .sprintMap stop.medium{stop-color:var(--medium);stop-opacity:.88}
@@ -1782,15 +1787,13 @@ html.handheld body.north.home.driverPage #intro h1[dir]{
 .north.drive #note.sprintNote>svg:not(.sprintMap){stroke-width:1.55;opacity:.88;width:clamp(26px,2.1vw,38px)}
 .north.drive #note.sprintNote[data-grade=tight]>svg:not(.sprintMap){color:var(--tight)}
 .north.drive #note.sprintNote[data-grade=medium]>svg:not(.sprintMap){color:var(--medium)}
-.north.drive #note.sprintNote>div{width:clamp(84px,6.4vw,112px)}
 .north.drive #note.sprintNote #noteDistance{font-weight:400;font-size:clamp(19px,1.42vw,28px);color:#eff5fbea}
 .north.drive #note.sprintNote #noteSpeed{font-size:clamp(12px,.89vw,17px);letter-spacing:.055em;color:#d8e2edb8}
 .north.drive #note.sprintNote.overPace #noteSpeed{color:#ffa18bd6;font-weight:450}
 @media(max-height:530px),(max-width:760px){
  .sprintMap .sprintLine{stroke-width:2.65}
  .sprintMap .sprintDiamond{stroke-width:2.1}
- .north.drive #note.sprintNote{--map-height:clamp(56px,17vh,76px);gap:4px;top:calc(var(--track-top) - 8px)}
- .north.drive #note.sprintNote>div{width:66px}
+ .north.drive #note.sprintNote{--map-height:clamp(56px,17dvh,76px);gap:4px}
  .north.drive #note.sprintNote>svg:not(.sprintMap){width:22px}
  .north.drive #note.sprintNote #noteDistance{font-size:15px}
  .north.drive #note.sprintNote #noteSpeed{font-size:11px;letter-spacing:0}
