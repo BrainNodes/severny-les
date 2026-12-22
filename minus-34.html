@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="−34°">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>−34° · Ралли и спринт · v93 · Pioneer</title>
+<title>−34° · Ралли и спринт · v94 · Pioneer</title>
 <script>
 // Set up touch handling before parsing the game bundle and compiling shaders.
 (()=>{
@@ -2031,7 +2031,7 @@ const onlineText={
  "Нет связи с рейтингом. Личные рекорды доступны на устройстве.":["Can’t reach the leaderboard. Your personal bests are still on this device.","Bestenliste nicht erreichbar. Deine persönlichen Rekorde sind auf diesem Gerät verfügbar.","Classement indisponible. Tes records personnels restent accessibles sur cet appareil.","No se puede acceder a la clasificación. Tus récords siguen disponibles en este dispositivo.","Ranking indisponível. Seus recordes pessoais continuam neste dispositivo.","تعذّر الاتصال بلوحة الترتيب. ما زالت أرقامك القياسية متاحة على هذا الجهاز.","ランキングに接続できません。自己ベストはこの端末で確認できます。","无法连接排行榜。你仍可在本机查看个人最佳成绩。"],
  "Здесь пока нет результатов.":["No results yet.","Noch keine Ergebnisse.","Pas encore de résultats.","Aún no hay resultados.","Ainda não há resultados.","لا توجد نتائج بعد.","まだ記録がありません。","暂无成绩。"],
  "Имя, флаг и рекорды видны всем. Для проверки спринта сервер получает запись управления машиной.":["Your name, flag and records are public. The server verifies sprints using a log of your driving inputs.", "Name, Flagge und Rekorde sind öffentlich. Der Server prüft Sprints anhand deiner aufgezeichneten Fahrbefehle.", "Ton nom, ton drapeau et tes records sont publics. Le serveur vérifie les sprints à partir de tes commandes de conduite enregistrées.", "Tu nombre, bandera y récords son públicos. El servidor recibe tus acciones al volante para verificar los sprints.", "Seu nome, bandeira e recordes são públicos. O servidor recebe o registro dos comandos de direção para verificar os sprints.", "يرى الجميع اسمك وعلمك وأرقامك القياسية. يتلقى الخادم سجلّ تحكّمك بالسيارة للتحقّق من نتيجة السباق القصير.", "名前・国旗・記録は公開されます。スプリントの検証のため、車の操作記録をサーバーに送信します。", "你的名字、旗帜和纪录将公开。车辆操控记录会发送至服务器，用于验证冲刺赛成绩。"],
- "Гостевые старты считаем анонимно. Результаты остаются на устройстве.":["Guest starts are counted anonymously. Results stay on this device.", "Gaststarts zählen wir anonym. Ergebnisse bleiben auf diesem Gerät.", "Les départs des invités sont comptés anonymement. Les résultats restent sur cet appareil.", "Las salidas de invitados se cuentan de forma anónima. Los resultados se guardan en este dispositivo.", "As largadas de visitantes são contadas de forma anônima. Os resultados ficam neste dispositivo.", "نحسب انطلاقات الضيوف بشكل مجهول. تبقى النتائج على هذا الجهاز.", "ゲストのスタート回数は匿名で集計します。記録はこの端末にのみ保存されます。", "游客的发车次数会匿名统计。成绩仅保存在本机。"],
+ "Старты и активность считаем анонимно. Гостевые рекорды остаются на устройстве.":["Starts and activity are counted anonymously. Guest records stay on this device.", "Starts und Aktivität zählen wir anonym. Gastrekorde bleiben auf dem Gerät.", "Départs et activité sont comptés anonymement. Les records des invités restent sur cet appareil.", "Contamos salidas y actividad de forma anónima. Los récords de invitados se guardan en este dispositivo.", "Contamos largadas e atividade de forma anônima. Os recordes dos visitantes ficam neste dispositivo.", "نحصي الانطلاقات والنشاط دون تحديد الهوية. تبقى أرقام الضيوف على هذا الجهاز.", "スタート数とプレイ状況を匿名で集計します。ゲストの記録は端末にのみ保存されます。", "匿名统计发车次数和游戏活跃情况。游客纪录仅保存在本机。"],
  "Публиковать мои рекорды":["Publish my records","Meine Rekorde veröffentlichen","Publier mes records","Publicar mis récords","Publicar meus recordes","نشر أرقامي القياسية","自己ベストを公開する","公开我的最佳成绩"],
  "Рекорды в этом браузере":["Records in this browser","Rekorde in diesem Browser","Records dans ce navigateur","Récords en este navegador","Recordes neste navegador","الأرقام القياسية في هذا المتصفح","このブラウザの記録","此浏览器中的成绩"],
  "Результат сохранён только на устройстве.":["Result saved on this device only.","Ergebnis nur auf diesem Gerät gespeichert.","Résultat enregistré uniquement sur cet appareil.","Resultado guardado solo en este dispositivo.","Resultado salvo apenas neste dispositivo.","حُفظت النتيجة على هذا الجهاز فقط.","記録はこの端末にのみ保存されました。","成绩仅保存在本机。"],
@@ -2153,7 +2153,7 @@ const phoneText={
    if(column>=0)for(const [k,row] of Object.entries(dictionary))words[k]=row[column];
    root.lang=languages[active][2];
    decimal=new Intl.NumberFormat(root.lang,{numberingSystem:'latn'}).formatToParts(1.1).find(x=>x.type==='decimal')?.value||'.';
-   document.title='−34° · '+tr('Ралли и спринт')+' · v93 · Pioneer';
+   document.title='−34° · '+tr('Ралли и спринт')+' · v94 · Pioneer';
    document.getElementById('load').textContent=tr('Подготовка трассы…');
  }
  function select(code){
@@ -47134,6 +47134,28 @@ void main() {
         clearTimeout(timeout);
       }
     }
+    const pingDelay = 6e4, pingKey = prefix + "lastActivity";
+    let nextPing = 0;
+    if (enabled) try {
+      const age = Date.now() - Number(sessionStorage.getItem(pingKey));
+      if (age >= 0 && age < pingDelay) nextPing = performance.now() + pingDelay - age;
+    } catch {
+    }
+    function active(now, mode) {
+      if (!enabled || now < nextPing) return;
+      const name = driverBook.name, guest = name === "";
+      if (!guest && (!name || consent() !== "yes")) {
+        nextPing = now + 1e3;
+        return;
+      }
+      nextPing = now + pingDelay;
+      try {
+        sessionStorage.setItem(pingKey, String(Date.now()));
+      } catch {
+      }
+      void request("active", { mode, guest }).catch(() => {
+      });
+    }
     function start(mode) {
       const name = driverBook.name;
       if (!enabled) return null;
@@ -47213,6 +47235,7 @@ void main() {
       consent,
       start,
       list,
+      active,
       get id() {
         return driverBook.name ? read("id") : null;
       },
@@ -47856,7 +47879,7 @@ float lampShadow(int i,vec3 p,vec3 n) {
       get("rankRefresh").onclick = () => paintBoard();
       more.onclick = () => paintBoard(true);
       function hint() {
-        note.textContent = tr(!driverBook.persistent ? "\u0420\u0435\u043A\u043E\u0440\u0434\u044B \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0434\u043E \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B." : onlineBoard.enabled && board.hidden ? "\u0413\u043E\u0441\u0442\u0435\u0432\u044B\u0435 \u0441\u0442\u0430\u0440\u0442\u044B \u0441\u0447\u0438\u0442\u0430\u0435\u043C \u0430\u043D\u043E\u043D\u0438\u043C\u043D\u043E. \u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435." : !board.hidden && world2 ? "\u041E\u0431\u0449\u0438\u0439 \u0440\u0435\u0439\u0442\u0438\u043D\u0433" : "\u0420\u0435\u043A\u043E\u0440\u0434\u044B \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.");
+        note.textContent = tr(!driverBook.persistent ? "\u0420\u0435\u043A\u043E\u0440\u0434\u044B \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0434\u043E \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B." : onlineBoard.enabled && board.hidden ? "\u0421\u0442\u0430\u0440\u0442\u044B \u0438 \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0441\u0442\u044C \u0441\u0447\u0438\u0442\u0430\u0435\u043C \u0430\u043D\u043E\u043D\u0438\u043C\u043D\u043E. \u0413\u043E\u0441\u0442\u0435\u0432\u044B\u0435 \u0440\u0435\u043A\u043E\u0440\u0434\u044B \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435." : !board.hidden && world2 ? "\u041E\u0431\u0449\u0438\u0439 \u0440\u0435\u0439\u0442\u0438\u043D\u0433" : "\u0420\u0435\u043A\u043E\u0440\u0434\u044B \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.");
       }
       const pin = get("rankPin"), top = get("rankTop"), body = get("recordRows"), scroll = get("rankingScroll");
       const viewport = get("rankWindow"), header = scroll.querySelector("th");
@@ -62246,6 +62269,9 @@ ${phoneLayout ? `         for(int i=0;i<6;i++){
             waitForTriggers = false;
             frameDeadline = null;
             frameStats.previous = null;
+          }
+          if (!exportingMovie && !car.crashing && (endless || !practice) && (car.speed > 0.5 || input.throttle > 0.05 || input.brake > 0.05) && !document.hidden) {
+            onlineBoard.active(now, endless ? "rally" : "sprint");
           }
           const paint = presentDue(now);
           if (paint) trackFrames(now);
