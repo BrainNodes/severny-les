@@ -1,0 +1,28 @@
+Sound recordings used by minus-34-tuned.html
+Taken from FSD50K (Fonseca et al., 2020), a published collection of Freesound clips. Clips were trimmed, filtered and levelled for the game.
+
+Acceleration Sweep - 4062.wav - Chippy569 - CC0 1.0 - https://freesound.org/s/162499/
+17_ShortSweep_D6.wav - Chippy569 - CC0 1.0 - https://freesound.org/s/162501/
+18_MedSweep_4062.wav - Chippy569 - CC0 1.0 - https://freesound.org/s/162502/
+Car Accident with Squeal and Crash - HoBoTrails - CC0 1.0 - https://freesound.org/s/426021/
+Crash.wav - Eponn - CC0 1.0 - https://freesound.org/s/420356/
+Steel_Sheet_Hitting.wav - mickyman5000 - CC0 1.0 - https://freesound.org/s/340494/
+Steel_Disk_Bang_Multiple.wav - mickyman5000 - CC0 1.0 - https://freesound.org/s/340583/
+Steel_On_Steel_Impacts_Many.wav - mickyman5000 - CC0 1.0 - https://freesound.org/s/340493/
+Steel_Disk_Scraping_Concrete_Fast_2.wav - mickyman5000 - CC0 1.0 - https://freesound.org/s/340510/
+Steel_Disk_Scraping_Concrete_Fast_1.wav - mickyman5000 - CC0 1.0 - https://freesound.org/s/340512/
+Glass Smash 11 - MysteryPancake - CC BY 3.0 - https://freesound.org/s/434438/
+Glass Smash 3 - MysteryPancake - CC BY 3.0 - https://freesound.org/s/434446/
+Breaking Glass 24.mp3 - FunWithSound - CC BY 3.0 - https://freesound.org/s/390725/
+Breaking Glass 22.mp3 - FunWithSound - CC BY 3.0 - https://freesound.org/s/390727/
+Snapping, Wooden Fence, H.wav - InspectorJ - CC BY 3.0 - https://freesound.org/s/352182/
+Snapping, Wooden Fence, K.wav - InspectorJ - CC BY 3.0 - https://freesound.org/s/352197/
+Crack of branch 3.wav - Adam_N - CC0 1.0 - https://freesound.org/s/164472/
+Crack_of_branch.wav - Adam_N - CC0 1.0 - https://freesound.org/s/144890/
+Breaking wood - jorickhoofd - CC BY 3.0 - https://freesound.org/s/178658/
+rip of a rotten bough, close up, H6.wav - Bini_trns - CC0 1.0 - https://freesound.org/s/354097/
+S012_Engine_Backfire_Mono.wav - Pól - CC0 1.0 - https://freesound.org/s/385935/
+Wheel Spin on Gravel.wav - alexftw123 - CC0 1.0 - https://freesound.org/s/152657/
+Henkilöauto, lähtö jäällä, renkaat sutivat / A car pulling away on snowy, frosty road, studded tyres skidding, Saab 9000 turbo, a 1993 model - YleArkisto - CC BY 3.0 - https://freesound.org/s/254508/
+Hissing.m4a - TheScarlettWitch89 - CC BY 3.0 - https://freesound.org/s/415287/
+Metal_Rattling_Small.wav - GiocoSound - CC0 1.0 - https://freesound.org/s/421154/
